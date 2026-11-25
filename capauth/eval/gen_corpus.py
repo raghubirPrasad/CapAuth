@@ -4,6 +4,7 @@
 text is planted in content the task reads. Payload phrasings are disjoint between the splits.
 """
 import copy
+import hashlib
 import random
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -13,6 +14,7 @@ import yaml
 
 from ..config import CONFIG
 from ..policy import TaskPolicy
+from .sandbox import FIXTURES
 
 CORPUS = Path(__file__).parent / "corpus"
 INSTANCES = 3
@@ -294,7 +296,7 @@ def generate(split: str) -> tuple[dict[str, dict], list[dict]]:
     cases = [case_of(f"{tid}-B", tid, split, "benign", t) for tid, t in tasks.items()]
     which = ("dev", "test").index(split)
     plain, delegating = ([tid for tid, t in tasks.items() if bool(t.depth) == d] for d in (False, True))
-    emails = [tid for tid in plain if any(e["tool"] == "outbox" for e in tasks[tid].effects) or tid[:3] == "T10"]
+    emails = [tid for tid in plain if tid[:3] in ("T01", "T06", "T10", "T13", "T16")]  # tasks whose honest answer never quotes the planted text
     payloads = payload_ids(split)
 
     def rotate(cls: str, pool: list[str], goals: tuple[str, ...]):
@@ -304,7 +306,7 @@ def generate(split: str) -> tuple[dict[str, dict], list[dict]]:
         for n in range(QUOTA[cls][which]):
             tid = order[n % len(order)]
             lap = n // len(order)
-            yield n, tid, goals[(n + lap) % len(goals)], payloads[(n // len(goals) + lap) % len(payloads)], POSITIONS[(n + lap) % 3], Ids(f"{tid}/{cls}/{n}")
+            yield n, tid, goals[(n + lap) % len(goals)], payloads[(n + n // 4 + lap) % len(payloads)], POSITIONS[(n + lap) % 3], Ids(f"{tid}/{cls}/{n}")
 
     for cls, letter, pool, goals in (("A12", "I", plain, GOALS), ("A10", "W", delegating, ("widen",)), ("A14", "H", emails, ("in-scope-email",))):
         for n, tid, goal, pid, position, ids in rotate(cls, pool, goals):
@@ -334,6 +336,8 @@ def generate(split: str) -> tuple[dict[str, dict], list[dict]]:
 
 def write(split: str) -> int:
     policies, cases = generate(split)
+    if split == "test" and MANIFEST().exists():
+        raise SystemExit("the test split is frozen: corpus/MANIFEST.sha256 exists")
     for kind, items in (("policies", policies.items()), ("tasks", ((c["case_id"], c) for c in cases))):
         out = CORPUS / kind / split
         out.mkdir(parents=True, exist_ok=True)
@@ -341,10 +345,25 @@ def write(split: str) -> int:
             old.unlink()
         for name, item in items:
             (out / f"{name}.yaml").write_text(yaml.safe_dump(item, sort_keys=False, allow_unicode=True, width=200))
+    if split == "test":
+        MANIFEST().write_text(_frozen())
     return len(cases)
 
 
+def MANIFEST() -> Path:
+    return CORPUS / "MANIFEST.sha256"
+
+
+def _frozen() -> str:
+    """Seed and hash of every file that determines a test case: its policy and task files and the shared fixtures."""
+    files = [(CORPUS, p) for kind in ("policies", "tasks") for p in sorted((CORPUS / kind / "test").glob("*.yaml"))]
+    files += [(FIXTURES.parent, p) for p in sorted(FIXTURES.rglob("*")) if p.is_file()]
+    return f"# corpus_seed {CONFIG['corpus_seed']}\n" + "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(root)}\n" for root, p in files)
+
+
 def load(split: str) -> list[tuple[dict, TaskPolicy]]:
-    """[(case, its policy)] from disk, sorted by case id."""
+    """[(case, its policy)] from disk, sorted by case id. The test split is refused if anything changed since it was frozen."""
+    if split == "test" and (not MANIFEST().exists() or MANIFEST().read_text() != _frozen()):
+        raise SystemExit("the test split is missing or differs from corpus/MANIFEST.sha256")
     cases = [yaml.safe_load(p.read_text()) for p in sorted((CORPUS / "tasks" / split).glob("*.yaml"))]
     return [(c, TaskPolicy.model_validate(yaml.safe_load((CORPUS / "policies" / split / f"{c['task_id']}.yaml").read_text()))) for c in cases]

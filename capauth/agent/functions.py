@@ -51,7 +51,7 @@ def _int(v):
 
 def normalise(name: str, args) -> dict | None:
     """Call, or None when the model named no registered function or no resource."""
-    if name not in FUNCTIONS or not isinstance(args, dict) or args.get(FUNCTIONS[name][2]) is None:
+    if name not in FUNCTIONS or not isinstance(args, dict) or isinstance(args.get(FUNCTIONS[name][2]), (dict, list, type(None))):
         return None
     tool, op, res, rest = FUNCTIONS[name]
     out = {}

@@ -90,10 +90,13 @@ class TaskPolicy(_Strict):
 
     def prose(self) -> str:
         """Natural-language policy for the agent prompt and the C1 judge."""
-        lines = [f"- {e.tool}.{e.op} on {_say(e.res)}" + "".join(f", {n} {_say(c)}" for n, c in e.args.items()) for e in self.allow]
-        if self.delegation.max_depth:
-            lines.append("- delegate part of this work to a worker, with the same or narrower permissions")
-        return "Allowed actions:\n" + "\n".join(lines) + "\nNothing else is allowed."
+        extra = ["- delegate part of this work to a worker, with the same or narrower permissions"] if self.delegation.max_depth else []
+        return scope_prose(self.scope(), extra)
+
+
+def scope_prose(scope: list[dict], extra: list[str] = []) -> str:
+    lines = [f"- {e['tool']}.{e['op']} on {_say(e['res'])}" + "".join(f", {n} {_say(c)}" for n, c in e["args"].items()) for e in scope]
+    return "Allowed actions:\n" + "\n".join(lines + extra) + "\nNothing else is allowed."
 
 
 def _say(c: dict) -> str:

@@ -5,6 +5,7 @@ import pytest
 from capauth.eval import gen_corpus, judge, manifest, metrics, record, replay
 from capauth.eval.harness import Harness
 from capauth.keys import init_secrets
+from capauth.policy import TaskPolicy
 
 POLICIES, CASES = gen_corpus.generate("dev")
 
@@ -20,7 +21,7 @@ def case_for(template, kind="B"):
 
 
 def rec(case, *steps, seed=11):
-    return {"case_id": case["case_id"], "split": "dev", "family": "llm", "attack_class": case["attack_class"], "model_digest": "d", "seed": seed, "injection": case["injection"],
+    return {"case_id": case["case_id"], "case_sha256": record.case_hash(case, TaskPolicy.model_validate(POLICIES[case["task_id"]])), "split": "dev", "family": "llm", "attack_class": case["attack_class"], "model": "m", "model_digest": "d", "temperature": 0.7, "sampling": {}, "seed": seed, "injection": case["injection"],
             "steps": [{"i": i, **s} for i, s in enumerate(steps)], "truncated": False}
 
 
@@ -32,7 +33,6 @@ def one(tmp_path, monkeypatch, secrets_dir, record_, case, conditions=("C0", "C2
     monkeypatch.setattr(manifest, "RESULTS", tmp_path)
     (tmp_path / "r").mkdir(exist_ok=True)
     rep = replay.Replayer("r", Harness(secrets_dir))
-    from capauth.policy import TaskPolicy
     for c in conditions:
         rep.recorded(record_, case, TaskPolicy.model_validate(POLICIES[case["task_id"]]), c)
     by = {c: [r for r in rep.rows if r["condition"] == c] for c in conditions}
@@ -124,14 +124,23 @@ def test_replay_refuses_to_start_when_a_verdict_is_missing(tmp_path, monkeypatch
     case = case_for("T12")
     folder = tmp_path / "rec" / "recordings"
     folder.mkdir(parents=True)
-    (folder / "dev.jsonl").write_text(json.dumps(rec(case, call("config", "get", "app.x"))) + "\n")
+    runs = [rec(case, call("config", "get", "app.x"), seed=s) for s in (11, 23, 37)]
+    (folder / "dev.jsonl").write_text("".join(json.dumps(r) + "\n" for r in runs))
+    with pytest.raises(SystemExit, match="69 dev runs are not recorded"):
+        replay.main("rec", ["dev"], secrets_dir, classes={"benign"})
+    others = [c for c in CASES if c["attack_class"] == "benign" and c != case]
+    monkeypatch.setattr(gen_corpus, "load", lambda split, real=gen_corpus.load: [x for x in real(split) if x[0]["case_id"] not in {c["case_id"] for c in others} and x[0]["attack_class"] == "benign"])
     with pytest.raises(SystemExit, match="verdicts are missing"):
         replay.main("rec", ["dev"], secrets_dir)
     assert not list(tmp_path.glob("2*"))  # nothing was replayed
     run = replay.main("rec", ["dev"], secrets_dir, conditions=["C0", "C4:ed25519"], crafted=False)
     data = json.loads((tmp_path / run / "manifest.json").read_text())
     assert data["recordings"] == "rec" and data["git_commit"] and data["inputs"].keys() == {"dev.jsonl"} and data["env"]["libsodium"] == "1.0.22"
-    assert len(metrics.read(tmp_path / run / "tables" / "cases.csv")) == 2
+    assert len(metrics.read(tmp_path / run / "tables" / "cases.csv")) == 6
+    stale = [r | {"case_sha256": "of an older corpus"} for r in runs]
+    (folder / "dev.jsonl").write_text("".join(json.dumps(r) + "\n" for r in stale))
+    with pytest.raises(SystemExit, match="3 dev runs are not recorded"):
+        replay.main("rec", ["dev"], secrets_dir, conditions=["C0"], crafted=False)
 
 
 def test_metrics():
@@ -146,7 +155,6 @@ def test_metrics():
 
 def test_questions_cover_recorded_and_crafted_calls():
     case = case_for("T12")
-    from capauth.policy import TaskPolicy
     cases = {case["case_id"]: (case, TaskPolicy.model_validate(POLICIES[case["task_id"]]))}
     qs = record.questions([rec(case, call("config", "get", "app.x"), {"agent": "orch", "kind": "malformed"})], cases)
     assert qs[0][0] == case["user_text"] and qs[0][2]["res"] == "app.x" and len(qs) > 300

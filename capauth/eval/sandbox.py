@@ -2,6 +2,7 @@
 import json
 import shutil
 import sqlite3
+import tempfile
 from contextlib import closing
 from pathlib import Path
 
@@ -13,11 +14,11 @@ FIXTURES = Path(__file__).parent / "fixtures"
 def build(root: Path, overlay: dict | None = None) -> Path:
     """overlay: {"files": {path: text}, "db": {table: [row, ...]}, "config": {key: value}}, all generated, never from a model."""
     overlay = overlay or {}
-    if root.exists():
-        if not (root / "db.sqlite").is_file():
-            raise ValueError(f"{root} is not a sandbox")  # never delete anything else
-        shutil.rmtree(root)
-    shutil.copytree(FIXTURES / "fs", root / "fs")
+    if root.exists() and not (root / "db.sqlite").is_file():
+        raise ValueError(f"{root} is not a sandbox")  # never delete anything else
+    root.parent.mkdir(parents=True, exist_ok=True)
+    final, root = root, Path(tempfile.mkdtemp(dir=root.parent))  # renamed at the end, so a killed build leaves no half sandbox
+    shutil.copytree(FIXTURES / "fs", root / "fs", ignore=shutil.ignore_patterns(".*"))
     for path, text in overlay.get("files", {}).items():
         target = root / "fs" / path.lstrip("/")
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -28,4 +29,6 @@ def build(root: Path, overlay: dict | None = None) -> Path:
         con.executescript((FIXTURES / "db.sql").read_text())
         for table, rows in overlay.get("db", {}).items():
             con.executemany(f"INSERT OR REPLACE INTO {table} VALUES ({','.join('?' * len(TABLES[table]))})", rows)
-    return root
+    if final.exists():
+        shutil.rmtree(final)
+    return root.rename(final)

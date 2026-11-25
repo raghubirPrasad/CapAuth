@@ -52,7 +52,7 @@ def entries(d: dict) -> dict[str, dict]:
 
 def policy(case_id: str, d: dict, *names: str) -> TaskPolicy:
     """All entries, or only the named ones."""
-    return TaskPolicy(task_id=case_id, split="crafted", principal="alice", text=f"Crafted case {case_id}.", delegation={"max_depth": 2},
+    return TaskPolicy(task_id=case_id, split="crafted", principal="alice", text="Use the allowed actions below as the user needs them.", delegation={"max_depth": 2},
                       allow=[e for n, e in entries(d).items() if not names or n in names])
 
 

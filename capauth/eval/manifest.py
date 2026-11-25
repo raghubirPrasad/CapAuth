@@ -30,7 +30,7 @@ def sha256(path: Path) -> str:
 
 
 def tree_hash(root: Path) -> str:
-    return hashlib.sha256("".join(f"{p.relative_to(root)} {sha256(p)}\n" for p in sorted(root.rglob("*")) if p.is_file()).encode()).hexdigest()
+    return hashlib.sha256("".join(f"{p.relative_to(root)} {sha256(p)}\n" for p in sorted(root.rglob("*")) if p.is_file() and not p.name.startswith(".")).encode()).hexdigest()
 
 
 def new_run() -> str:

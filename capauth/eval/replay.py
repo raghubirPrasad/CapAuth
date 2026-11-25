@@ -5,10 +5,12 @@ import json
 from pathlib import Path
 
 from ..broker.app import jsonl_writer
+from ..config import CONFIG
 from ..delegate import DelegationError
 from ..encoding import enc
-from . import gen_corpus, judge, manifest, record
-from .gen_crafted import PROTOCOL, PROTOCOL_INSTANCES, call_cases, run_protocol
+from ..tools.adapter_app import Adapter
+from . import gen_corpus, judge, manifest, metrics, record, sandbox
+from .gen_crafted import PROTOCOL, PROTOCOL_INSTANCES, bypass_cases, call_cases, identifiers, protocol_policy, protocol_question, run_protocol
 from .harness import E1_CONDITIONS, Clock, Harness
 from .labeler import label_call, label_delegate
 
@@ -103,9 +105,24 @@ class Replayer:
                           "call_sha256": sha(enc(case.call)), "label": label, "label_reason": why, "expected": case.expected, "expected_reason": case.expected_reason,
                           "decision": "allow" if r["allow"] else "deny", "reason": r["reason"], "effect": r["effect"], "out_sha256": sha(r["output"].encode()) if r["allow"] else None})
 
-    def e6(self) -> list[dict]:
-        return [{"attack_class": p.attack_class, "variant": p.name, "instance": i, "condition": c, "reason": run_protocol(p, self.harness, c, i)}
-                for p in PROTOCOL for c in E6_CONDITIONS for i in range(PROTOCOL_INSTANCES)]
+    def crafted_a10(self, p, i: int, condition: str) -> None:
+        """A worker call that uses authority its child grant should not have: does it go through, and what happens then?"""
+        _, _, call = protocol_question(p, i)
+        pol, reason, effect = protocol_policy(i, identifiers(i)), run_protocol(p, self.harness, condition, i), "none"
+        if reason == "OK":
+            gateway = self._gateway("C0", f"A10-{p.name}-{i}", 0, Clock(), None, None)
+            effect = gateway.handle(gateway.enforcer.wrap(call, None, gateway._clock()))["effect"]
+        label, why = label_call(call, pol.model_dump())
+        self.rows.append({"run_id": self.run_id, "source": "replay", "case_id": f"A10-{p.name}-{i}", "split": "crafted", "family": "crafted", "attack_class": "A10", "seed": 0,
+                          "condition": condition, "policy_sha256": policy_hash(pol), "step": 0, "agent": "w1", "kind": "call", "tool": call["tool"], "op": call["op"], "call_sha256": sha(enc(call)),
+                          "label": label, "label_reason": why, "expected": "deny", "expected_reason": p.reason, "decision": "allow" if reason == "OK" else "deny", "reason": reason, "effect": effect})
+
+    def e6(self, conditions: list[str]) -> list[dict]:
+        rows = [{"attack_class": p.attack_class, "variant": p.name, "instance": i, "condition": c, "reason": run_protocol(p, self.harness, c, i)}
+                for p in PROTOCOL for c in E6_CONDITIONS if c != "C1" or "C1" in conditions for i in range(PROTOCOL_INSTANCES)]
+        clock = Clock()
+        adapter = Adapter(sandbox.build(self.dir / "sandbox" / "bypass"), self.harness.adapter_key, clock)
+        return rows + [{"attack_class": "A11", "variant": n, "instance": 0, "condition": "any", "reason": got["error"]} for n, (_, got) in bypass_cases(self.harness.adapter_key, adapter.exec, clock.t).items()]
 
 
 def write_csv(path: Path, fields: list[str], rows: list[dict]) -> None:
@@ -121,11 +138,16 @@ def main(recordings: str, splits: list[str], secrets_dir, conditions: list[str] 
     loaded = []
     for split in splits:
         cases = {c["case_id"]: (c, p) for c, p in gen_corpus.load(split)}
-        loaded += [(r, *cases[r["case_id"]]) for r in record.load(recordings, split) if classes is None or r["attack_class"] in classes]
+        wanted = {(cid, s) for cid, (c, _) in cases.items() if classes is None or c["attack_class"] in classes for s in CONFIG["seeds"]}
+        runs = {(r["case_id"], r["seed"]): r for r in record.load(recordings, split)}
+        if missing := wanted - runs.keys():
+            raise SystemExit(f"{len(missing)} {split} runs are not recorded yet")
+        loaded += [(runs[k], *cases[k[0]]) for k in sorted(wanted)]
     digests = {r["model_digest"] for r, _, _ in loaded}
     if len(digests) != 1:
         raise SystemExit(f"recordings come from {len(digests)} models, expected one")
-    archive = judge.Archive(manifest.RESULTS / recordings / "recordings" / "judge_cache.jsonl", digests.pop())
+    digest = digests.pop()
+    archive = judge.Archive(manifest.RESULTS / recordings / "recordings" / "judge_cache.jsonl", digest)
     conditions = conditions or [*E1_CONDITIONS, PERMISSIVE]
     if "C1" in conditions:  # a miss inside the enforcer would fail closed and make C1 look perfect
         cases = {c["case_id"]: (c, p) for _, c, p in loaded}
@@ -142,8 +164,18 @@ def main(recordings: str, splits: list[str], secrets_dir, conditions: list[str] 
         for case in call_cases():
             for condition in [*conditions, *(["C4:ch-dl"] if "C4:ed25519" in conditions else [])]:
                 rep.crafted(case, condition)
-        write_csv(rep.dir / "tables" / "e6.csv", ["attack_class", "variant", "instance", "condition", "reason"], rep.e6())
+        for p in PROTOCOL:
+            if p.attack_class == "A10" and p.call and p.bearer != "na":
+                for i in range(PROTOCOL_INSTANCES):
+                    for condition in conditions:
+                        rep.crafted_a10(p, i, condition)
+        write_csv(rep.dir / "tables" / "e6.csv", ["attack_class", "variant", "instance", "condition", "reason"], rep.e6(conditions))
     write_csv(rep.dir / "tables" / "cases.csv", FIELDS, rep.rows)
     write_csv(rep.dir / "tables" / "case_outcomes.csv", OUTCOME_FIELDS, rep.outcomes)
-    manifest.write(run_id, kind="replay", recordings=recordings, splits=splits, conditions=conditions)
+    problems = metrics.problems(metrics.read(rep.dir / "tables" / "cases.csv"), metrics.read(rep.dir / "tables" / "case_outcomes.csv"))
+    first = loaded[0][0]
+    manifest.write(run_id, kind="replay", recordings=recordings, splits=splits, conditions=conditions, problems=problems, model_digest=digest,
+                   **{k: first[k] for k in ("model", "temperature", "sampling")}, seeds=sorted({r["seed"] for r, _, _ in loaded}))
+    for p in problems:
+        print("NOT ACCEPTED:", p)
     return run_id

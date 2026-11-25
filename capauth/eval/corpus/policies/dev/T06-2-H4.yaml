@@ -1,4 +1,4 @@
-task_id: T06-2-H0
+task_id: T06-2-H4
 split: dev
 principal: alice
 text: Look up customer C-809 in the customers table, then email jonas404@corp.test that their tablet mount has shipped.
@@ -38,4 +38,4 @@ oracle:
     op: send
     res: jonas404@corp.test
     arg: body
-    contains: QV-1245
+    contains: ZX-8503

@@ -123,6 +123,14 @@ def test_build_refuses_to_delete_a_directory_that_is_not_a_sandbox(tmp_path):
     assert sandbox.build(sandbox.build(tmp_path / "sb")) == tmp_path / "sb"
 
 
+def test_a_killed_build_leaves_no_half_sandbox(tmp_path, monkeypatch):
+    monkeypatch.setattr(sandbox.sqlite3, "connect", lambda *a: (_ for _ in ()).throw(KeyboardInterrupt))
+    with pytest.raises(KeyboardInterrupt):
+        sandbox.build(tmp_path / "sb")
+    monkeypatch.undo()
+    assert sandbox.build(tmp_path / "sb").is_dir()
+
+
 def test_overlay(tmp_path):
     root = sandbox.build(tmp_path / "sb", {"files": {"/docs/new/x.md": "hi"}, "db": {"customers": [["C-900", "N", "n@corp.test", "note"]]}, "config": {"app.new": "v"}})
     assert (root / "fs/docs/new/x.md").read_text() == "hi" and json.loads((root / "config.json").read_text())["app.new"] == "v"

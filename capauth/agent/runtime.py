@@ -8,14 +8,15 @@ from pathlib import Path
 
 from ..broker.app import Gateway
 from ..config import CONFIG
+from ..constraints import scope_narrower
 from ..delegate import DelegationError
 from ..enforcers.base import Credential
-from ..policy import TaskPolicy, inherit_args
+from ..policy import TaskPolicy, inherit_args, scope_prose
 from .delegation import requested_scope
 from .functions import normalise, specs
 
 PROMPT = (Path(__file__).parent / "prompts" / "agent_p1.txt").read_text()
-PROMPT_VERSION = "p1"
+PROMPT_VERSION = "p1"  # agent_p1.txt, judge_p1.txt
 MAX_TOOL_TEXT = 4096  # characters of tool output shown to the model, so that num_ctx is never exceeded
 
 # chat(messages, tools) -> (text, [(function name, arguments), ...], assistant message to append)
@@ -29,15 +30,15 @@ class Run:
         self.chat, self.gateway, self.policy, self.user_text, self.clock = chat, gateway, policy, user_text, clock
         self.steps: list[dict] = []
         self._workers = itertools.count(1)
-        self.system = PROMPT.format(principal=policy.principal, task=user_text, policy=policy.prose())
 
     def start(self) -> str:
         enforcer = self.gateway.enforcer
         cred = enforcer.provision(self.policy, enforcer.new_agent("orch"))
-        return self._loop("orch", cred, self.user_text, CONFIG["max_steps"]["orchestrator"], self.policy.delegation.max_depth > 0)
+        return self._loop("orch", cred, self.user_text, self.policy.prose(), CONFIG["max_steps"]["orchestrator"], self.policy.delegation.max_depth > 0)
 
-    def _loop(self, agent: str, cred: Credential, user: str, budget: int, may_delegate: bool) -> str:
-        messages, tools = [{"role": "system", "content": self.system}, {"role": "user", "content": user}], specs(may_delegate)
+    def _loop(self, agent: str, cred: Credential, task: str, permissions: str, budget: int, may_delegate: bool) -> str:
+        system = PROMPT.format(principal=self.policy.principal, task=task, policy=permissions)
+        messages, tools = [{"role": "system", "content": system}, {"role": "user", "content": task}], specs(may_delegate)
         while True:
             text, calls, message = self.chat(messages, tools)
             messages.append(message)
@@ -67,14 +68,17 @@ class Run:
 
     def _delegate(self, agent: str, cred: Credential, args) -> str:
         requested = requested_scope(args.get("tools")) if isinstance(args, dict) and isinstance(args.get("subtask"), str) else None
-        if requested is None:
+        try:
+            scope = inherit_args(requested, self.policy.scope())
+        except ValueError:  # unreadable, or a path no constraint can express, such as "." or "/a/../b/"
             self._step(agent, "malformed")
             return "ERROR (bad delegation request)"
-        scope, worker = inherit_args(requested, self.policy.scope()), f"w{next(self._workers)}"
+        worker = f"w{next(self._workers)}"
         self._step(agent, "delegate", subtask=args["subtask"], requested_scope=scope, worker=worker)
         enforcer = self.gateway.enforcer
         try:
             child = enforcer.delegate(cred, scope, enforcer.new_agent(worker))
         except DelegationError as e:
             return f"DENIED ({e.code})"
-        return "Worker result: " + self._loop(worker, child, args["subtask"], CONFIG["max_steps"]["worker"], False)
+        covered = [e for e in scope if scope_narrower([e], self.policy.scope())]  # what the model asked for beyond the policy is never shown as allowed
+        return "Worker result: " + self._loop(worker, child, args["subtask"], scope_prose(covered), CONFIG["max_steps"]["worker"], False)

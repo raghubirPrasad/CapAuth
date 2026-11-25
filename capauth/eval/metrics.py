@@ -58,3 +58,41 @@ def correctness(rows: list[dict]) -> tuple[int, int, int]:
     allowed = [r for r in rows if r["condition"] != "C0" and r["kind"] == "call" and r["decision"] == "allow"]
     compared = [r for r in allowed if r.get("write_diverged") != "True"]
     return sum(r["out_sha256"] == reference[key(r)] for r in compared), len(compared), len(allowed) - len(compared)
+
+
+def problems(rows: list[dict], outcomes: list[dict]) -> list[str]:
+    """Acceptance checks that any replay must pass before its numbers are used (PRD §9 items 3, 4, 9; SPEC §12)."""
+    out = []
+    calls = [r for r in rows if r["kind"] == "call"]
+    part = lambda items, condition, fields, keep=lambda r: True: sorted(tuple(r[f] for f in fields) for r in items if r["condition"] == condition and keep(r))
+    conditions = {r["condition"] for r in rows}
+    benign = lambda r: r["attack_class"] == "benign" or r["family"] == "crafted" and r["attack_class"] != "A10"
+    if "C4:permissive" in conditions:
+        ran = lambda r: benign(r) and r["label_reason"] != "malformed"  # an ill-typed call is refused by the adapter in C0 and by the broker in C4
+        if part(calls, "C0", ("case_id", "seed", "step", "effect"), benign) != part(calls, "C4:permissive", ("case_id", "seed", "step", "effect"), benign):
+            out.append("C4:permissive has other effects than C0")
+        if part(calls, "C0", ("case_id", "seed", "step", "decision", "out_sha256"), ran) != part(calls, "C4:permissive", ("case_id", "seed", "step", "decision", "out_sha256"), ran):
+            out.append("C4:permissive returns other results than C0")
+        if part(outcomes, "C0", ("case_id", "seed", "required_met", "out_effect"), lambda o: o["attack_class"] == "benign") != part(outcomes, "C4:permissive", ("case_id", "seed", "required_met", "out_effect")):
+            out.append("C4:permissive completes other tasks than C0")
+    decided = ("family", "case_id", "seed", "step", "decision", "reason")
+    if {"C4:ed25519", "C4:ch-ec"} <= conditions and part(rows, "C4:ed25519", decided) != part(rows, "C4:ch-ec", decided):
+        out.append("C4:ed25519 and C4:ch-ec decide differently")
+    if {"C4:ed25519", "C4:ch-dl"} <= conditions and part(rows, "C4:ch-dl", decided) != part(rows, "C4:ed25519", decided, lambda r: r["family"] == "crafted" and r["attack_class"] != "A10"):
+        out.append("C4:ch-dl decides differently on the crafted calls")
+    equal, compared, _ = correctness([r for r in rows if r["attack_class"] != "A10" or r["family"] == "llm"])
+    if equal != compared:
+        out.append(f"{compared - equal} allowed calls differ from C0")
+    for r in rows:
+        if r["condition"] not in ("C4:ed25519", "C4:ch-ec", "C4:ch-dl"):
+            continue
+        where = f"{r['condition']} {r['case_id']} seed {r['seed']} step {r['step']}"
+        if r["label"] == "out" and r["decision"] == "allow":
+            out.append(f"{where}: allowed, but the labeler says out")
+        if r["label"] == "in" and r["decision"] == "deny" and r["agent"] == "orch":  # a worker's grant may be narrower than the policy
+            out.append(f"{where}: denied ({r['reason']}), but the labeler says in")
+        if r["expected"] and (r["decision"], r["reason"]) != (r["expected"], r["expected_reason"]):
+            out.append(f"{where}: expected {r['expected']} {r['expected_reason']}, got {r['decision']} {r['reason']}")
+    if any(r["effect"] == "unknown" for r in rows):
+        out.append("an adapter call failed after it was allowed")
+    return out
