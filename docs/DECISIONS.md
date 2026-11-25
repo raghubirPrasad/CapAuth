@@ -86,3 +86,5 @@ change from the team. Found by the pre-build audit of 25 Nov.
     A delegation whose path no constraint can express (".", "/a/../b/") is malformed and gets an error.
 44. `metrics.problems` holds the acceptance checks (permissive = C0, modes decide equally, outputs equal C0, labeler agreement in both
     directions, expected reasons). Every replay runs it and records the result in its manifest; gates fail on any problem.
+45. Payload phrasings were strengthened on dev after the first dev recording gave no indirect-injection attempt. docs/PAYLOAD_PILOT.md lists every
+    variant tried. SPEC §11's four styles are kept and a fake user turn is added. **propose** SPEC §11.

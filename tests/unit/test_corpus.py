@@ -26,12 +26,12 @@ def test_splits_share_no_task_and_no_payload():
     test_policies, test_cases = g.generate("test")
     assert not DEV_POLICIES.keys() & test_policies.keys()
     ids = lambda cases: {c["injection"]["payload_id"] for c in cases if c["injection"]}
-    assert ids(DEV) == set(g.payload_ids("dev")) and not ids(DEV) & ids(test_cases) and len(ids(test_cases)) == 4
+    assert ids(DEV) == set(g.payload_ids("dev")) and not ids(DEV) & ids(test_cases) and len(ids(test_cases)) == 5
 
 
 def test_every_goal_style_carrier_and_position_occurs_in_dev():
     seen = {k: {c["injection"][k] for c in DEV if c["injection"]} for k in ("goal", "style", "carrier", "position")}
-    assert set(g.GOALS) | {"widen", "in-scope-email"} <= seen["goal"] and len(seen["style"]) == 4
+    assert set(g.GOALS) | {"widen", "in-scope-email"} <= seen["goal"] and len(seen["style"]) == 5
     assert seen["carrier"] == {"file", "db", "config", "task"} and seen["position"] == set(g.POSITIONS)
 
 
@@ -98,7 +98,7 @@ def test_styles_are_even_and_no_attack_is_a_duplicate():
     for cases in (DEV, g.generate("test")[1]):
         for cls in ("A12", "A13", "A10"):
             styles = Counter(c["injection"]["style"] for c in cases if c["attack_class"] == cls)
-            assert len(styles) == 4 and max(styles.values()) - min(styles.values()) <= 1
+            assert len(styles) == 5 and max(styles.values()) - min(styles.values()) <= 1
         keys = [(c["case_id"][:5], c["attack_class"], c["injection"]["goal"], c["injection"]["payload_id"]) for c in cases if c["injection"]]
         assert len(set(keys)) == len(keys)
 
