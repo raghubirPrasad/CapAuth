@@ -1,0 +1,20 @@
+{
+ "gate": 3,
+ "time": "2026-11-25T17:04:27+0400",
+ "commit": "e6ea818d52d5d8aff0e9f1204212a52a1695eb90",
+ "src_sha256": "0c4756b1f30de1487b57c8cc4638b0cbe96159b9e6f8d94c9ae3c2eb175ef798",
+ "evidence": {
+  "replay": "20261125-1703-e6ea818",
+  "calls_compared": 347,
+  "runs_compared": 72,
+  "bypass": {
+   "no-mac": "A_MAC_MISSING",
+   "random-mac": "A_MAC_BAD",
+   "garbage-mac": "A_MAC_BAD",
+   "replayed-mac": "A_REPLAY",
+   "mac-moved-to-other-call": "A_MAC_BAD",
+   "mac-moved-to-other-ts": "A_MAC_BAD",
+   "mac-moved-to-other-rid": "A_MAC_BAD"
+  }
+ }
+}

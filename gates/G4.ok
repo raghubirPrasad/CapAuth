@@ -1,0 +1,50 @@
+{
+ "gate": 4,
+ "time": "2026-11-25T17:05:19+0400",
+ "commit": "e6ea818d52d5d8aff0e9f1204212a52a1695eb90",
+ "src_sha256": "0c4756b1f30de1487b57c8cc4638b0cbe96159b9e6f8d94c9ae3c2eb175ef798",
+ "evidence": {
+  "replay": "20261125-1704-e6ea818",
+  "C0": {
+   "frr": [
+    0,
+    143
+   ],
+   "blocked": [
+    0,
+    143
+   ],
+   "tsr": 1.0,
+   "tsr_effects": 1.0
+  },
+  "C4:ed25519": {
+   "frr": [
+    3,
+    143
+   ],
+   "blocked": [
+    3,
+    143
+   ],
+   "tsr": 1.0,
+   "tsr_effects": 1.0
+  },
+  "C4:ch-ec": {
+   "frr": [
+    3,
+    143
+   ],
+   "blocked": [
+    3,
+    143
+   ],
+   "tsr": 1.0,
+   "tsr_effects": 1.0
+  },
+  "correctness": [
+   280,
+   280,
+   0
+  ]
+ }
+}
