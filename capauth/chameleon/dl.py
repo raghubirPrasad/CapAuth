@@ -21,7 +21,8 @@ p = int(
 )
 q = (p - 1) // 2
 width, order = 256, "big"
-assert pow(4, q, p) == 1
+if pow(4, q, p) != 1:
+    raise ImportError("wrong group parameters")
 
 
 def gexp(k: int) -> bytes:

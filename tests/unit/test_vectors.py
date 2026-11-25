@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 
+import make_vectors
 import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
@@ -12,6 +13,13 @@ from capauth.grant import TrustedIssuer, check_request
 from capauth.keys import kid_of
 
 DIR = Path(__file__).parents[1] / "vectors"
+
+
+@pytest.mark.parametrize("alg", sorted(MODES))
+def test_committed_vectors_are_what_the_reference_script_makes(alg):
+    assert json.loads((DIR / f"{alg}.json").read_text()) == {k: make_vectors.hexed(x) for k, x in make_vectors.vector(alg).items()}
+
+
 
 
 def load(alg):

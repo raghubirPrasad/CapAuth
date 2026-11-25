@@ -39,10 +39,15 @@ def _bytes(x, n=None) -> None:
     _need(type(x) is bytes and n in (None, len(x)))
 
 
+def _no_null(o) -> bool:
+    """null is legal only as a root's par."""
+    return o is not None and all(map(_no_null, o.values() if type(o) is dict else o if type(o) is list else ()))
+
+
 def check_call(call) -> None:
     _keys(call, "tool", "op", "res", "args")
     _text(call["tool"], call["op"], call["res"])
-    _need(type(call["args"]) is dict)
+    _need(type(call["args"]) is dict and _no_null(call["args"]))
 
 
 def check_scope(scope) -> None:
@@ -74,8 +79,12 @@ def check_grant(g, root: bool) -> None:
 
 
 def check_request(req) -> dict:
-    """Return req if it has exactly the SPEC §4.4 shape, else ValueError. Chain length is D1's E_SIZE check."""
-    _keys(req, "v", "rid", "ts", "aud", "call", "chain", "pop")
+    """Return req if it has exactly the SPEC §4.4 shape, else ValueError. Chain length is D1's E_SIZE check.
+
+    `bearer` is the one optional field: the C2/C3 credential, so that every condition parses the same map.
+    """
+    _keys(req, "v", "rid", "ts", "aud", "call", "chain", "pop", *(["bearer"] if type(req) is dict and "bearer" in req else []))
+    _bytes(req.get("bearer", b""))
     _need(type(req["v"]) is int and req["v"] == 1)
     _bytes(req["rid"], 16)
     _uint(req["ts"])

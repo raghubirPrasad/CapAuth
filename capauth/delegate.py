@@ -30,7 +30,10 @@ def chain_error(grants: list[dict]) -> str | None:
 
 def delegate(chain: list[dict], holder_sk, scope: list[dict], child) -> list[dict]:
     """Extend a chain for `child` (AgentKeys); DelegationError rather than minting a widening."""
-    check_scope(scope)
+    try:
+        check_scope(scope)
+    except ValueError:
+        raise DelegationError("E_PARSE") from None
     parent = chain[-1]["g"]
     if child.alg != parent["agt"]["alg"]:
         raise DelegationError("E_ALG")

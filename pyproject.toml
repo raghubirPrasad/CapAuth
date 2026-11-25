@@ -24,3 +24,7 @@ include = ["capauth*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["tests/property", "tests/vectors"]
+
+[tool.uv]
+constraint-dependencies = ["fonttools<4.69"]  # 4.69.0 was published with Python 3.11 wheels only

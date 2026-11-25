@@ -2,13 +2,16 @@
 import hashlib
 import os
 import secrets
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-SECRETS = Path("secrets")
+from .config import ROOT
+
+SECRETS = ROOT / "secrets"
 
 
 def kid_of(pk: bytes) -> bytes:
@@ -29,12 +32,15 @@ def init_secrets(directory: Path = SECRETS) -> list[str]:
     directory.mkdir(mode=0o700, exist_ok=True)
     made = []
     for name in ("issuer.key", "ba.key", "macaroon.key", "c2.key", "c3.key"):
-        try:
-            fd = os.open(directory / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-        except FileExistsError:
+        if (directory / name).exists():
             continue
+        fd, tmp = tempfile.mkstemp(dir=directory)  # mode 0600; linked into place whole, so no half-written key survives
         with os.fdopen(fd, "wb") as f:
             f.write(secrets.token_bytes(32))
+        try:
+            os.link(tmp, directory / name)  # unlike a rename, never replaces an existing key
+        finally:
+            os.unlink(tmp)
         made.append(name)
     return made
 

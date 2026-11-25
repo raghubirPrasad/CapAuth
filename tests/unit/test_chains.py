@@ -5,6 +5,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from capauth.chains import MODES
 from capauth.delegate import DelegationError, chain_error, delegate
+from capauth.grant import TrustedIssuer
 from capauth.issuer import Issuer
 from capauth.keys import AgentKeys, init_secrets, load_issuer_key, load_secret
 
@@ -74,7 +75,7 @@ def test_child_signed_by_non_holder(alg):
 
 @pytest.mark.parametrize("alg", sorted(MODES))
 def test_swapped_parent_and_truncated_chain(alg):
-    issuer, _, chain = build(alg)
+    issuer, agents, chain = build(alg)
     other = build(alg)[2]
     assert not valid(alg, issuer, [other[0], *chain[1:]])
     assert chain_error([other[0]["g"], *(link["g"] for link in chain[1:])]) == "E_CHAIN_LINK"
@@ -83,7 +84,7 @@ def test_swapped_parent_and_truncated_chain(alg):
     if alg == "macaroon":
         assert not valid(alg, issuer, shorter)
     else:
-        assert not MODES[alg].verify_pop(shorter[-1]["g"], {}, MODES[alg].pop(agent(alg).sk, shorter[-1]["g"], {}))
+        assert not MODES[alg].verify_pop(shorter[-1]["g"], {}, MODES[alg].pop(agents[-1].sk, shorter[-1]["g"], {}))
 
 
 @pytest.mark.parametrize("alg", HOLDER_BOUND)
@@ -145,9 +146,17 @@ def test_chain_error_codes():
     assert chain_error(g) == "E_WIDEN"
 
 
+def test_macaroon_mode_refuses_an_empty_root_key():
+    chain = MODES["macaroon"].mint_root(None, b"", build("macaroon")[2][0]["g"])
+    assert not MODES["macaroon"].verify_root(chain, TrustedIssuer(pk=b""))
+
+
 def test_secrets_are_private_and_never_overwritten(tmp_path):
     d = tmp_path / "secrets"
     assert len(init_secrets(d)) == 5 and init_secrets(d) == []
     assert all(p.stat().st_mode & 0o777 == 0o600 for p in d.iterdir())
+    assert len(list(d.iterdir())) == 5  # no temporary file left behind
+    (d / "ba.key").unlink()
+    assert init_secrets(d) == ["ba.key"]
     assert load_issuer_key(d).private_bytes_raw() == load_secret("issuer.key", d)
     assert "sk=" not in repr(agent("ed25519"))

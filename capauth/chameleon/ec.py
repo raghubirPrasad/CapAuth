@@ -35,4 +35,5 @@ def valid_pk(y: bytes) -> bool:
 
 
 # Older libsodium builds accept points of order 2q, which makes y^e depend on the parity of e.
-assert not valid_pk(crypto_core_ed25519_add(gexp(1), b"\xec" + b"\xff" * 30 + b"\x7f"))
+if valid_pk(crypto_core_ed25519_add(gexp(1), b"\xec" + b"\xff" * 30 + b"\x7f")):
+    raise ImportError("libsodium accepts points outside the prime-order subgroup; 1.0.22 or later is needed")

@@ -5,4 +5,4 @@ Where the code had to interpret the SPEC: `docs/DECISIONS.md`.
 
     make setup     # venv, dependencies (needs Homebrew libsodium), model, keys
     make test      # unit, property and conformance tests
-    .venv/bin/capauth gate 1
+    .venv/bin/capauth gate 2   # earns G1 and G2 on the committed code
