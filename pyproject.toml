@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "capauth"
+version = "0.1.0"
+requires-python = ">=3.11"
+# The three crypto/encoding libraries are pinned: their versions change signed bytes or timings.
+dependencies = [
+  "cryptography==50.0.2", "pynacl==1.6.2", "cbor2==6.3.0", "fastapi", "uvicorn", "httpx",
+  "pydantic>=2", "pyyaml", "ollama", "numpy", "scipy", "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "hypothesis"]
+gmp = ["gmpy2"]
+
+[project.scripts]
+capauth = "capauth.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["capauth*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

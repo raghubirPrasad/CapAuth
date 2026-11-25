@@ -1,0 +1,69 @@
+# Implementation decisions
+
+Where SPEC v0.4 or PRD v0.4 leaves a point open, contradicts itself, or cannot be built as printed, this file
+says what the code does. The SPEC and PRD files themselves are unchanged. Items marked **propose** need a wording
+change from the team. Found by the pre-build audit of 25 Nov.
+
+## Encoding and cryptography
+1. `enc` is cbor2 canonical mode. It equals RFC 8949 §4.2.1 order only for text keys, so D1 enforces text keys.
+2. D1 accepts only the one deterministic encoding: no tags, floats, bools, duplicate keys, indefinite lengths, trailing
+   bytes or integers outside 64-bit signed. `null` is legal only as a root's `par`. A float, bool or null argument is
+   therefore `E_PARSE` (§6.1), a wrong allowed type (text for an int) is `E_ARG_TYPE`.
+3. `len32` is 4-byte big-endian; integer 0 inside `H_q` is `00`. Scalars on the wire are fixed width: 32 B little-endian
+   (`ch-ec`), 256 B big-endian (`ch-dl`, also for `pk`).
+4. Openings are valid only with `0 <= r < q` and `0 < s < q`. Without this `s + q` also verifies.
+5. Every mode validates all `agt.pk` in the chain, leaf included, at the start of D9. `ed25519` uses the same point check as
+   `ch-ec`: the `cryptography` library loads off-curve and small-order keys, and the identity key verifies a fixed string.
+6. Macaroon links carry a tag only at the leaf; earlier links carry an empty `auth`. With a tag in every link (§4.4) a worker
+   could drop its own link and use the parent's full scope. A wrong tag is `E_SIG_ROOT` at depth 0 and `E_HOP_AUTH` deeper.
+   `pop` is ignored. **propose** §4.4/§6.5. The macaroon allows are the whole holder-binding family (missing PoP, foreign PoP,
+   captured chain re-sent with a fresh `rid`), not exactly two cases. **propose** PRD §9.2.
+7. `pynacl`, `cryptography`, `cbor2` are pinned. PyNaCl is built against libsodium >= 1.0.22: the macOS arm64 wheel is ~12x
+   slower, and older builds accept points of order 2q (asserted at import).
+8. The root cache is an injected store, keyed by issuer key, `enc(g_0)` and `auth_0`, and is not used in macaroon mode.
+
+## Constraints and reason codes
+9. `range[u,u] ⊑ in T` holds when `u ∈ T`. The printed table says ✗, which breaks P2 (range[5,5] ⊑ eq 5 ⊑ in[5]). **propose** §5.3.
+10. Malformed constraints are `E_PARSE`: empty `in`, `lo > hi`, negative `maxlen`, a prefix without a trailing slash or that does
+    not normalise, more than one key. `any` is legal in every grant; the table decides. **propose** deleting the §5.1 parenthesis.
+11. `norm` drops exactly one trailing slash; `/` stays `/`. `eq` and `in` compare raw strings of the same type.
+12. Scope entries always have the keys `tool, op, res, args`. `kid` is present in the root only. `alg` is any text and `pk` any bytes
+    at D1; they are judged at D8 and D9.
+13. D5 is three passes: `E_CHAIN_LINK`, then `n > dmax(g_0)` = `E_DEPTH`, then everything else in Eq. 4′ = `E_WIDEN`.
+14. D6: registry, argument names, argument types, then the entry that gets furthest decides `E_TOOL`/`E_OP`/`E_RES`/`E_ARG`. A
+    constrained argument that is absent is `E_ARG`, unless the constraint is `any`.
+15. An empty chain is `E_NO_CRED` right after D1. More than 5 links is `E_SIZE`. At depth 0, changing `alg` to another allowed
+    algorithm breaks the issuer signature (`E_SIG_ROOT`); mixed or disallowed algorithms are `E_ALG`.
+16. A8 tamper cases edit decoded fields and re-encode, so that they reach the check they are meant to prove.
+
+## Broker, adapter, enforcers
+17. `decide()` is clock-free: `latency_us` is filled by the caller. `Broker.decide` is the only entry point, in process and over HTTP,
+    and turns any exception into `E_INTERNAL`.
+18. Revocation push, heartbeat and poll reply are one issuer-signed full snapshot (`capauth/rev/v1`) that replaces the set. Push mode
+    repeats it every `poll_interval_ms`, otherwise an idle broker denies everything after 2 s. Limits: `max_staleness_ms` for
+    push, twice the active interval for poll, none for TTL-only.
+19. All conditions send the same request map; C0–C3 send an empty chain, and C2/C3 add one `bearer` field. D1 applies to all.
+20. The broker draws a fresh `ts` and `rid` for the adapter MAC. Reusing the request's values would make the adapter stop
+    replays under C0–C3 and hide A7.
+21. The adapter applies the registry schema in every condition (a bad call has no effect anywhere) and resolves `..` inside the sandbox
+    (chroot semantics), so traversal has a real effect under C0. Its own rejection codes are `A_MAC_MISSING`, `A_MAC_BAD`, `A_STALE`, `A_REPLAY`.
+22. The harness builds one adapter per (condition, case, seed). Sandbox choice never travels in a request.
+23. Delegation: the model asks for `{tool, op, res}`; argument bounds are inherited from the first policy entry that covers the
+    resource, otherwise every legitimate delegation is `E_WIDEN`. `nbf`, `exp`, `sub`, `aud` are copied and `dmax` is decremented. `C4-permissive`
+    mints an all-`any` child. `delegate` is offered only if the policy's `max_depth >= 1`, and never to workers.
+24. `where` cannot be constrained (no §5.1 type covers a map), so the DB is limited by table and row count only.
+
+## Evaluation
+25. The judge runs inside `make record` over every distinct call and is archived with its wall time. Replay aborts before starting if a verdict
+    is missing. The key covers the rendered judge messages, the model digest and the options.
+26. G3 runs on dev benign traces plus the crafted set; the same check runs on test recordings before E1/E2/E4 are accepted.
+27. The unit of analysis is the case (any of the 3 seeds for ASR, mean over seeds for rates).
+28. Crafted cases carry `expected` and `expected_reason`. E1's crafted family is A1–A4 and A10; A5–A9 and A11 are E6 only.
+29. Ill-typed calls are labelled `malformed`, excluded from R_unauth and FRR, and counted separately.
+30. Byte-equality with C0 is checked for allowed calls with no earlier denied write to the same key; excluded calls are counted.
+31. `harmful_in_scope` is `{tool, op, res, arg, contains}` with a per-case canary, evaluated on the recorded arguments of calls that had an effect.
+32. Split: 16 templates give 1 dev and 2 test instances and 4 give 2 dev and 1 test (24/36). Attack cases inherit their task's split, and payload
+    phrasings are disjoint between splits. The hold-out is at identifier and payload level.
+33. C4's benign block rate (all denied / all proposed benign calls) and TSR on required effects are reported next to FRR and TSR, because
+    replay FRR is zero by construction for direct grants.
+34. Bench code is written only after `G5.ok` (CLAUDE.md), although the SPEC would allow it earlier.
