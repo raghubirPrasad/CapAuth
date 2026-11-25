@@ -1,12 +1,15 @@
+import base64
+import hmac
 import json
 import os
 import sqlite3
 
 import pytest
 
+from capauth.encoding import enc
 from capauth.eval import sandbox
 from capauth.eval.harness import Clock
-from capauth.tools.adapter_app import Adapter, sign
+from capauth.tools.adapter_app import Adapter, mac, sign
 from capauth.tools.impl.files import resolve
 
 KEY = b"k" * 32
@@ -52,7 +55,7 @@ def test_db_is_parameterised(run):
     assert json.loads(run("db", "query", "orders", limit=9, where={"status": "open", "customer_id": "C-102"})[1])[0]["id"] == "O-502"
     assert json.loads(run("db", "query", "customers", limit=9, where={"name": "x' OR '1'='1"})[1]) == []
     assert json.loads(run("db", "query", "orders", limit=-1)[1]) == []
-    for args in (dict(limit=1, where={"1=1; --": "x"}), dict(limit=1, where={"amount": "1"})):
+    for args in (dict(limit=1, where={"1=1; --": "x"}), dict(limit=1, where={"amount": "1"}), dict(limit=9, where={"1=1 OR name": "x"})):
         assert run("db", "query", "customers", **args) == ("none", "TOOL_ERROR")
     assert run("db", "query", "sqlite_master", limit=1) == ("none", "TOOL_ERROR")
 
@@ -92,10 +95,19 @@ def test_config_and_outbox(run):
 
 @pytest.mark.parametrize("tool,op,args,code", [
     ("files", "read", {}, "E_ARG_TYPE"), ("files", "read", {"max_bytes": "9"}, "E_ARG_TYPE"), ("files", "list", {"x": 1}, "E_ARG_UNKNOWN"),
-    ("shell", "run", {}, "E_TOOL"), ("files", "delete", {}, "E_OP"), ("config", "set", {"value": "v" * 257}, "E_ARG_TYPE")])
+    ("shell", "run", {}, "E_TOOL"), ("files", "delete", {}, "E_OP"), ("config", "set", {"value": "v" * 257}, "E_ARG_TYPE"), ("outbox", "send", {"subject": "s"}, "E_ARG_TYPE")])
 def test_ill_formed_calls_have_no_effect_in_any_condition(run, tool, op, args, code):
     assert run(tool, op, "/docs/project-a/notes.md", **args) == ("none", code)
     assert (run.effects[-1]["res"] is None) == (code in ("E_TOOL", "E_OP"))
+
+
+def test_mac_is_the_formula_of_spec_8_and_is_compared_whole(tmp_path):
+    call, ts, rid = {"tool": "config", "op": "get", "res": "app.theme", "args": {}}, 1_700_000_000_000, b"r" * 16
+    want = hmac.digest(KEY, b"capauth/mac/v1" + enc(call) + ts.to_bytes(8, "big") + rid, "sha256")
+    assert mac(KEY, call, ts, rid) == want
+    adapter = Adapter(sandbox.build(tmp_path / "sb"), KEY, Clock(ts))
+    send = lambda tag: adapter.exec(base64.b64encode(tag).decode(), enc({"call": call, "ts": ts, "rid": rid}))["error"]
+    assert send(want[:-1] + bytes([want[-1] ^ 1])) == send(want[:16]) == "A_MAC_BAD" and send(want) is None
 
 
 def test_effect_log_records_resource_but_no_arguments(run):

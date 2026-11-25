@@ -32,7 +32,8 @@ G0, G1 = ("chain", 0, "g"), ("chain", 1, "g")
     put("call", "res", value=5), put("call", "args", value=[]), put("call", "extra", value=1), put("bearer", value="text"),
     put(*G0, "v", value=2), put(*G0, "gid", value=bytes(15)), put(*G0, "kid", value=bytes(7)), put(*G0, "par", value=bytes(16)), put(*G0, "exp", value=-1),
     put(*G0, "agt", "pk", value="x"), put(*G0, "agt", "extra", value=1), put(*G0, "scope", value=[{"tool": "files"}]), put(*G0, "scope", 0, "res", value={"regex": "."}),
-    put(*G1, "kid", value=bytes(8)), put(*G1, "par", value=None), put(*G1, "dmax", value="1"), put("chain", 1, "auth", value=None),
+    put(*G0, "scope", 0, "args", value={"x": {"regex": "."}}), put(*G0, "scope", 0, "op", value=1), put(*G0, "sub", value=1), put(*G0, "task", value=1),
+    put(*G0, "agt", "id", value=1), put(*G0, "agt", "alg", value=1), put(*G1, "kid", value=bytes(8)), put(*G1, "par", value=None), put(*G1, "dmax", value="1"), put("chain", 1, "auth", value=None),
 ])
 def test_every_malformed_field_is_refused(request_map, edit):
     assert parse(enc(request_map))[1] is None

@@ -26,7 +26,7 @@ class Gateway:
             try:
                 result = self._adapter.exec(*sign(self._key, d.call, self._clock()))  # a C1 judge may have taken longer than the MAC lives
             except Exception:  # the tool may have run, so the effect is not claimed to be none
-                d.allow, d.reason, result["effect"] = False, "E_INTERNAL", "unknown"
+                d.reason, result["effect"] = "E_INTERNAL", "unknown"
         # Names outside the registry are free text a model chose, so they are not logged.
         tool, op = (d.call["tool"], d.call["op"]) if d.call and (d.call["tool"], d.call["op"]) in OPS else (None, None)
         self._audit({"ts": t, **self._context, "chain_gids": d.chain_gids, "tool": tool, "op": op, "decision": "allow" if d.allow else "deny",

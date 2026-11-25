@@ -51,7 +51,7 @@ class Enforcer:
         try:
             decision = self._decide(data, now_ms)
         except Exception:
-            decision = Decision(False, "E_INTERNAL")
+            decision = Decision("E_INTERNAL")
         decision.latency_us = (time.perf_counter_ns() - start) / 1000
         return decision
 
@@ -59,7 +59,7 @@ class Enforcer:
         req, reason = parse(data)
         if reason is None:
             reason = self._reason(req, now_ms)
-        return Decision(reason == "OK", reason, call=req["call"] if req else None)
+        return Decision(reason, call=req["call"] if req else None)
 
     def _reason(self, req: dict, now_ms: int) -> str:
         raise NotImplementedError

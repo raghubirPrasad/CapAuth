@@ -22,11 +22,15 @@ class TrustConfig:
 
 @dataclass
 class Decision:
-    allow: bool
     reason: str
     latency_us: float = 0.0  # filled by the caller, which owns the clock
     chain_gids: list[str] = field(default_factory=list)
     call: dict | None = field(default=None, repr=False)  # for forwarding; never logged
+
+    @property
+    def allow(self) -> bool:
+        """Derived, so that no code path can allow a call with a deny reason."""
+        return self.reason == "OK"
 
 
 class RootCache:
@@ -64,9 +68,8 @@ def parse(data: bytes) -> tuple[dict | None, str | None]:
 def decide(data: bytes, t: int, view: RevocationView | None, nonces: NonceCache, trust: TrustConfig, roots: RootCache) -> Decision:
     req, reason = parse(data)
     if reason:
-        return Decision(False, reason)
-    reason = _reason(req, t, view, nonces, trust, roots)
-    return Decision(reason == "OK", reason, chain_gids=[link["g"]["gid"].hex()[:8] for link in req["chain"]], call=req["call"])
+        return Decision(reason)
+    return Decision(_reason(req, t, view, nonces, trust, roots), chain_gids=[link["g"]["gid"].hex()[:8] for link in req["chain"]], call=req["call"])
 
 
 def _reason(req, t, view, nonces, trust, roots) -> str:

@@ -105,7 +105,8 @@ def test_hop_and_request_domains_are_separate(alg):
 
 
 def test_all_modes_reject_the_same_weak_keys():
-    weak = [b"", bytes(32), b"\x01" + bytes(31), b"\xff" * 32, bytes(256), b"\xff" * 256]
+    weak = [b"", bytes(32), b"\x01" + bytes(31), b"\xff" * 32, bytes(256), b"\xff" * 256,
+            bytes.fromhex("26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05")]  # the last one has order 8
     for alg in HOLDER_BOUND:
         assert not any(MODES[alg].valid_pk(pk) for pk in weak)
 

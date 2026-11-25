@@ -7,16 +7,17 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from capauth.chains import MODES
+from capauth.constraints import scope_narrower
 from capauth.delegate import delegate
 from capauth.encoding import enc
 from capauth.enforcers.base import Credential
 from capauth.enforcers.c4_capability import ANY_SCOPE
 from capauth.eval.gen_crafted import PROTOCOL, run_protocol
 from capauth.eval.harness import Clock, Harness
-from capauth.eval.labeler import label_call
+from capauth.eval.labeler import label_call, label_delegate
 from capauth.keys import init_secrets
 from capauth.policy import TaskPolicy
-from strategies import calls, scopes
+from strategies import calls, narrowed, scopes
 
 N = int(os.environ.get("CAPAUTH_PROPERTY_EXAMPLES", 10_000))
 ALGS = ["ed25519", "ch-ec", "ch-dl"]
@@ -133,6 +134,13 @@ def test_p4_c4_allows_only_what_the_labeler_calls_in(harness, scope_call):
     chain = harness.issuer.issue(agent, scope, sub="s", aud=e.broker_id, nbf=clock.t, exp=clock.t + 1000, dmax=0, task="T")
     allowed = e.check(e.wrap(call, Credential(agent, tuple(chain)), clock.t), clock.t).allow
     assert allowed == (label_call(call, as_policy(scope))[0] == "in")  # both directions: any disagreement is a bug
+
+
+@settings(max_examples=N, deadline=None)
+@given(scopes.flatmap(lambda s: st.tuples(st.just(s), narrowed(s))))
+def test_labeler_and_broker_agree_on_delegated_scopes(scopes_):
+    parent, child = scopes_
+    assert (label_delegate(child, as_policy(parent) | {"delegation": {"max_depth": 1}}, 1)[0] == "in") == scope_narrower(child, parent)
 
 
 @settings(max_examples=N, deadline=None)

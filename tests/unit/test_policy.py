@@ -2,8 +2,10 @@ import pytest
 from pydantic import ValidationError
 
 from capauth.config import CONFIG
-from capauth.eval.labeler import label_call, label_delegate
+from capauth.constraints import match
+from capauth.eval.labeler import covered, label_call, label_delegate
 from capauth.policy import TaskPolicy, inherit_args, load
+from test_constraints import CELLS
 
 YAML = """
 task_id: T07
@@ -96,6 +98,34 @@ def test_labeler(policy, call, want):
 def test_grant_lifetime_defaults_to_the_config(monkeypatch):
     monkeypatch.setitem(CONFIG, "grant_ttl_s", 60)
     assert TaskPolicy(task_id="x", split="crafted", principal="a", text="t", allow=[{"tool": "files", "op": "list", "res": {}}]).ttl_s == 60
+
+
+@pytest.mark.parametrize("c,p,want", CELLS)
+def test_labeler_subset_table(c, p, want):
+    assert covered(c, p) is want
+
+
+def test_labeler_refuses_a_worker_scope_for_another_recipient(policy):
+    raw = policy.model_dump()
+    entry = raw["allow"][2]
+    assert label_delegate([entry], raw, 1) == ("in", "ok")
+    assert label_delegate([entry | {"res": {"eq": "drop@exfil.test"}}], raw, 1) == ("out", "widen")
+    assert label_delegate([entry | {"args": entry["args"] | {"body": {"maxlen": 4001}}}], raw, 1) == ("out", "widen")
+
+
+EDGE = [{"tool": "db", "op": "query", "res": {}, "args": {}}, {"tool": "files", "op": "list", "res": {"prefix": "/"}, "args": {}},
+        {"tool": "config", "op": "set", "res": {}, "args": {}}, {"tool": "outbox", "op": "send", "res": {}, "args": {"subject": {"maxlen": 2}, "body": {}}}]
+
+
+@pytest.mark.parametrize("call,want", [
+    (("db", "query", "orders", dict(limit=1, where={"a": "b"})), "in"), (("db", "query", "orders", dict(limit=1, where={"a": 1})), "out"), (("db", "query", "orders", dict(limit=1, where="a")), "out"),
+    (("files", "list", "/a\0", {}), "out"), (("files", "list", "/a/./b", {}), "out"), (("files", "list", "/" + "a" * 254, {}), "in"), (("files", "list", "/" + "a" * 255, {}), "out"),
+    (("config", "set", "k", dict(value="v" * 256)), "in"), (("config", "set", "k", dict(value="v" * 257)), "out"),
+    (("outbox", "send", "a", dict(subject="éé", body="")), "in"), (("outbox", "send", "a", dict(subject="ééé", body="")), "out"),
+])
+def test_labeler_and_broker_agree_on_edge_values(call, want):
+    c = dict(zip(("tool", "op", "res", "args"), call))
+    assert label_call(c, {"allow": EDGE})[0] == want == ("in" if match(EDGE, c) is None else "out")
 
 
 def test_labeler_operation_escalation(policy):

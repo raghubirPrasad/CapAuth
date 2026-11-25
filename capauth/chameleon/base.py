@@ -53,6 +53,6 @@ def check(G, y: bytes, C: int, m: bytes, opening: bytes) -> bool:
     r, s = rs
     try:
         got = (r - G.F(G.commit(y, challenge(G, m, r), s))) % G.q
-    except RuntimeError:  # libsodium refuses a zero scalar or an identity product
+    except RuntimeError:  # libsodium refuses a zero scalar and a multiple that is the identity
         return False
     return hmac.compare_digest(got.to_bytes(G.width, G.order), C.to_bytes(G.width, G.order))

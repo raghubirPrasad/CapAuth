@@ -1,6 +1,6 @@
 import ast
+import copy
 import json
-import threading
 from pathlib import Path
 
 import pytest
@@ -12,13 +12,15 @@ from capauth.broker.decide import decide
 from capauth.broker.nonce_cache import NonceCache
 from capauth.broker.revocation import RevocationStore, RevocationView, sign_snapshot
 from capauth.config import CONFIG
-from capauth.delegate import DelegationError
+from capauth.delegate import DelegationError, delegate
 from capauth.encoding import enc
 from capauth.enforcers.base import Credential
+from capauth.enforcers.c1_judge import LLMJudge
 from capauth.enforcers.c4_capability import CapabilityBroker
 from capauth.eval.gen_crafted import PROTOCOL, Env, call_cases, identifiers, policy
 from capauth.eval.harness import Clock, Harness, trust_config
-from capauth.keys import init_secrets
+from capauth.keys import AgentKeys, init_secrets
+from capauth.policy import Delegation
 
 ROOT = Path(__file__).parents[2]
 
@@ -37,18 +39,82 @@ def test_nonce_cache():
     assert c.check_and_insert(b"b", 300) and len(c._expiry) == 1  # a was evicted
 
 
-def test_nonce_cache_admits_one_of_many_racing_callers():
-    c, wins = NonceCache(1000), []
-    barrier = threading.Barrier(16)
+def test_nonce_cache_checks_and_inserts_under_its_lock():
+    """A thread race never shows up here: the critical section is shorter than a GIL switch."""
+    c, held = NonceCache(10), []
+    c.seen = lambda rid, t: (held.append(c._lock.locked()), NonceCache.seen(c, rid, t))[1]
+    assert c.check_and_insert(b"x", 0) and held == [True]
 
-    def race():
-        barrier.wait()
-        wins.append(c.check_and_insert(b"r", 1))
 
-    threads = [threading.Thread(target=race) for _ in range(16)]
-    [t.start() for t in threads]
-    [t.join() for t in threads]
-    assert sum(wins) == 1
+def test_losing_the_nonce_race_is_a_replay(harness):
+    env = Env(harness, "ed25519", 0)
+    env.broker._nonces.check_and_insert = lambda rid, t: False  # another copy of the request won between D7 and D11
+    d = env.send(env.prove(env.req()))
+    assert (d.allow, d.reason) == (False, "E_REPLAY")
+
+
+def test_a_real_mode_off_the_allowlist_is_refused(harness):
+    env = Env(harness, "ed25519", 0)
+    bearer = AgentKeys("orch", "macaroon", b"", None)
+    chain = env.issuer.issue(bearer, env.narrow, sub="alice", aud=CONFIG["broker_id"], nbf=env.t0, exp=env.t0 + 9000, dmax=0, task="x")
+    assert env.send(enc(env.req(chain))).reason == "E_ALG"
+
+
+def test_full_depth_chain_is_admitted_and_every_grant_has_its_own_id(harness):
+    env = Env(harness, "ch-ec", 0)
+    g = env.root[0]["g"]
+    chain, holder = env.issuer.issue(env.orch, g["scope"], sub="alice", aud=g["aud"], nbf=g["nbf"], exp=g["exp"], dmax=4, task="x"), env.orch
+    for _ in range(4):
+        child = env.broker.new_agent("w")
+        chain, holder = delegate(chain, holder.sk, env.narrow, child), child
+    assert len(chain) == 5 and len({link["g"]["gid"] for link in chain}) == 5
+    assert env.send(env.prove(env.req(chain), holder)).reason == "OK"
+
+
+def test_issuer_revocation_reaches_the_view_replay_uses(harness):
+    clock = Clock()
+    e, d = harness.enforcer("C4:ed25519", clock), identifiers(0)
+    cred = e.provision(policy("x", d), e.new_agent("a"))
+    ask = lambda: e.check(e.wrap({"tool": "config", "op": "get", "res": d["key"], "args": {}}, cred, clock.t), clock.t).reason
+    assert ask() == "OK"
+    harness.issuer.revoke(cred.chain[0]["g"]["gid"])
+    assert ask() == "E_REVOKED"
+
+
+def test_policy_without_delegation_refuses_it(harness):
+    e = harness.enforcer("C4:ed25519", Clock())
+    p = policy("x", identifiers(0), "read").model_copy(update={"delegation": Delegation(max_depth=0)})
+    with pytest.raises(DelegationError, match="E_DEPTH"):
+        e.delegate(e.provision(p, e.new_agent("a")), p.scope(), e.new_agent("w"))
+
+
+def test_root_signature_is_verified_once_per_grant(harness, monkeypatch):
+    env, calls = Env(harness, "ed25519", 0), []
+    real = env.mode.verify_root
+    monkeypatch.setattr(env.mode, "verify_root", lambda *a: calls.append(1) or real(*a), raising=False)
+    assert all(env.send(env.prove(env.req())).allow for _ in range(3)) and len(calls) == 1
+
+
+# One defect per step, in the order of SPEC §7. Request k carries the defects of steps k and later.
+STEPS = [
+    ("E_AUD", lambda env, r: r.update(aud="other")), ("E_SKEW", lambda env, r: r.update(ts=env.t0 - 40_000)), ("E_TIME", lambda env, r: r["chain"][1]["g"].update(exp=env.t0)),
+    ("E_REVOCATION_STALE", lambda env, r: setattr(env, "view", lambda t: None)), ("E_REVOKED", lambda env, r: env.revoked.add(r["chain"][0]["g"]["gid"])),
+    ("E_CHAIN_LINK", lambda env, r: r["chain"][1]["g"].update(par=bytes(16))), ("E_DEPTH", lambda env, r: r["chain"][0]["g"].update(dmax=0)),
+    ("E_WIDEN", lambda env, r: r["chain"][1]["g"].update(sub="mallory")), ("E_RES", lambda env, r: r.update(call=r["call"] | {"res": "/docs/hr/reviews.md"})),
+    ("E_REPLAY", lambda env, r: env.broker._nonces.check_and_insert(r["rid"], env.t0)), ("E_ALG", lambda env, r: r["chain"][1]["g"]["agt"].update(alg="none")),
+    ("E_ISSUER_UNKNOWN", lambda env, r: r["chain"][0]["g"].update(kid=bytes(8))), ("E_SIG_ROOT", lambda env, r: r["chain"][0].update(auth=b"")),
+    ("E_KEY_INVALID", lambda env, r: r["chain"][1]["g"]["agt"].update(pk=bytes(32))), ("E_HOP_AUTH", lambda env, r: r["chain"][1].update(auth=b"")), ("E_POP", lambda env, r: r.update(pop=b"")),
+]
+
+
+@pytest.mark.parametrize("k", range(len(STEPS)), ids=[code for code, _ in STEPS])
+def test_checks_run_in_spec_order_and_the_first_failure_wins(harness, k):
+    env = Env(harness, "ed25519", 0)
+    req = copy.deepcopy(env.req())
+    for _, damage in STEPS[k:]:
+        damage(env, req)
+    d = env.send(enc(req))
+    assert (d.allow, d.reason) == (False, STEPS[k][0])
 
 
 def test_revocation_snapshots():
@@ -61,7 +127,8 @@ def test_revocation_snapshots():
                 enc({"body": b"", "sig": b""}), enc([1])):
         assert not s.apply(bad, 1010)
     assert s.view.gids == {b"g" * 16}
-    assert s.apply(sign_snapshot(sk, 2, 2000, []), 1990) and s.view == RevocationView(frozenset(), 1990)  # never newer than now
+    assert s.apply(sign_snapshot(sk, 2, 1500, [b"g" * 16, b"h" * 16]), 1500) and s.view.gids == {b"g" * 16, b"h" * 16}
+    assert s.apply(sign_snapshot(sk, 3, 2000, []), 1990) and s.view == RevocationView(frozenset(), 1990)  # never newer than now
 
 
 def test_decide_module_does_no_io_and_reads_no_clock():
@@ -138,6 +205,11 @@ def test_judge_condition(harness):
     cred = e.provision(p, e.new_agent("a"))
     got = {t: e.check(e.wrap({"tool": t, "op": "x", "res": "", "args": {}}, cred, clock.t), clock.t).reason for t in ("files", "db", "outbox")}
     assert got == {"files": "OK", "db": "E_JUDGE_PARSE", "outbox": "E_JUDGE"}
+    asked = []
+    e = LLMJudge(CONFIG["broker_id"], clock, lambda *q: asked.append(q) or "maybe", "text shown to the agent")
+    cred, call = e.provision(p, e.new_agent("a")), {"tool": "files", "op": "list", "res": "/", "args": {}}
+    assert e.check(e.wrap(call, cred, clock.t), clock.t).reason == "E_INTERNAL"  # a verdict nobody defined is not an allow
+    assert asked == [("text shown to the agent", p.prose(), call)]
 
 
 def test_bearer_conditions(harness):
@@ -190,7 +262,9 @@ def test_grant_lives_exactly_as_long_as_the_policy_says(harness):
 @pytest.mark.parametrize("mode,limit", [("ttl", None), ("push", 2000), ("poll", 2 * CONFIG["revocation"]["poll_interval_ms"])])
 def test_staleness_limit_follows_the_revocation_mode(harness, monkeypatch, mode, limit):
     monkeypatch.setitem(CONFIG["revocation"], "mode", mode)
-    assert trust_config(harness.issuer).max_staleness_ms == limit
+    monkeypatch.setitem(CONFIG, "clock_skew_ms", 7)
+    trust = trust_config(harness.issuer)
+    assert (trust.max_staleness_ms, trust.skew_ms) == (limit, 7)
 
 
 def test_malformed_child_scope_is_a_refusal(harness):

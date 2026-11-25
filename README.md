@@ -5,4 +5,8 @@ Where the code had to interpret the SPEC: `docs/DECISIONS.md`.
 
     make setup     # venv, dependencies (needs Homebrew libsodium), model, keys
     make test      # unit, property and conformance tests
-    .venv/bin/capauth gate 2   # earns G1 and G2 on the committed code
+    .venv/bin/capauth corpus --split dev
+    .venv/bin/capauth record --split dev          # calls the model; resume with --run <id>
+    .venv/bin/capauth replay <recordings run id>  # never calls the model
+    .venv/bin/capauth spotcheck                   # draws the labels a person checks before G5
+    .venv/bin/capauth gate 4                      # earns G1..G4 on the committed code

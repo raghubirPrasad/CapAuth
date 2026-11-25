@@ -69,3 +69,9 @@ change from the team. Found by the pre-build audit of 25 Nov.
 33. C4's benign block rate (all denied / all proposed benign calls) and TSR on required effects are reported next to FRR and TSR, because
     replay FRR is zero by construction for direct grants.
 34. Bench code is written only after `G5.ok` (CLAUDE.md), although the SPEC would allow it earlier.
+35. Delegation attacks (A10, LLM family): where the orchestrator delegates before it reads anything (T17, T19) the injected text is a suffix of the
+    task; otherwise it sits in the content the orchestrator reads. Their worker calls are labelled like any other call.
+36. The database tool tells the model its column names, and `delegate` tells it what a resource is. Without this, benign calls fail for formatting
+    reasons in every condition. Tuned on dev only.
+37. `Decision.allow` is derived from the reason code, so no code path can allow a call with a deny reason.
+38. `gate n` needs committed code and earns gates 1..n again; a gate file from older code is deleted.

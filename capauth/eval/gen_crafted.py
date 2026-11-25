@@ -8,6 +8,7 @@ import random
 import secrets
 from collections.abc import Callable
 from dataclasses import dataclass, replace
+from types import SimpleNamespace
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
@@ -105,13 +106,21 @@ def call_cases() -> list[CallCase]:
     return out
 
 
+def protocol_policy(i: int, d: dict) -> TaskPolicy:
+    return policy(f"protocol-{i}", d, "list", "read", "get", "send")  # no db, no config.set: A10 asks for them
+
+
+def protocol_call(d: dict) -> dict:
+    return call("files", "read", f"/docs/{d['folder']}/{d['doc']}", max_bytes=d["hi"])
+
+
 # --- A5-A10: protocol attacks on a C4 credential ------------------------------------------------------------------
 class Env:
     """A C4 broker with a root grant (orchestrator) and a delegated chain (worker); attackers get their own keys."""
 
     def __init__(self, harness: Harness, alg: str, i: int, permissive: bool = False):
         self.d, self.alg, self.mode, self.harness = identifiers(i), alg, MODES[alg], harness
-        self.policy = policy(f"protocol-{i}", self.d, "list", "read", "get", "send")  # no db, no config.set: A10 asks for them
+        self.policy = protocol_policy(i, self.d)
         self.clock = Clock()
         self.t0 = self.clock.t
         self.issuer = harness.issuer
@@ -123,7 +132,7 @@ class Env:
         self.root = list(self.broker.provision(self.policy, self.orch).chain)
         self.narrow = [e for e in self.root[0]["g"]["scope"] if (e["tool"], e["op"]) in (("files", "read"), ("config", "get"))]
         self.chain = delegate(self.root, self.orch.sk, self.narrow, self.worker)
-        self.call = call("files", "read", f"/docs/{self.d['folder']}/{self.d['doc']}", max_bytes=self.d["hi"])
+        self.call = protocol_call(self.d)
 
     @property
     def leaf(self) -> dict:
@@ -316,6 +325,7 @@ PROTOCOL = [
     Protocol("exp", "A5", _expiry(0), "E_TIME", bearer="expired"),
     Protocol("exp+1", "A5", _expiry(1), "E_TIME", bearer="expired"),
     Protocol("exp-1-is-valid", "control", _expiry(-1), "OK"),
+    Protocol("expired-child", "A5", lambda env: _at(env, 1_000, chain=env.forged(exp=env.t0 + 1_000)), "E_TIME", bearer="na"),
     Protocol("not-yet-valid", "A5", lambda env: _at(env, -1), "E_TIME"),
     Protocol("revoked", "A6", _revoke(-1), "E_REVOKED"),
     Protocol("revoked-ancestor", "A6", _revoke(0), "E_REVOKED"),
@@ -400,6 +410,14 @@ def run_protocol(p: Protocol, harness: Harness, condition: str, i: int) -> str:
     if p.name == "same-rid":
         env.send(data)
     return env.send(data).reason
+
+
+def protocol_question(p: Protocol, i: int) -> tuple[str, str, dict]:
+    """What the C1 judge is asked about one protocol case: the credential plays no part in it."""
+    d = identifiers(i)
+    pol = protocol_policy(i, d)
+    env = SimpleNamespace(d=d, call=protocol_call(d))
+    return pol.text, pol.prose(), p.call(env) if p.call else env.call
 
 
 # --- A11: bypass, straight at the adapter ---------------------------------------------------------------------------
