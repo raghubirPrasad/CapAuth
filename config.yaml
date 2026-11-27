@@ -15,4 +15,4 @@ seeds: [11, 23, 37]
 judge: {temperature: 0, seed: 7, prompt: judge_p1}
 max_steps: {orchestrator: 8, worker: 6}
 sampling: {num_ctx: 8192, num_predict: 1024, top_p: 0.8, top_k: 20, min_p: 0.0, repeat_penalty: 1.0}   # every model option is stated, none is left to the model file
-recordings: {dev: 20261125-1646-a6b4dea, test: null}   # results folders that hold the archived recordings
+recordings: {dev: 20261125-1646-a6b4dea, test: 20261128-0212-fa3c621}   # results folders that hold the archived recordings
