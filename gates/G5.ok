@@ -1,0 +1,53 @@
+{
+ "gate": 5,
+ "time": "2026-11-28T02:09:05+0400",
+ "commit": "2ff5bd76ec351c566483b9f1db02a422272b48c6",
+ "src_sha256": "a554314d61eca74a32ff1e04d04ccafbbf8af43dc5c350977762d3b65b57dd20",
+ "evidence": {
+  "replay": "20261128-0208-2ff5bd7",
+  "r_unauth": {
+   "C0": [
+    79,
+    79
+   ],
+   "C3": [
+    26,
+    79
+   ],
+   "C4:ed25519": [
+    0,
+    79
+   ],
+   "C4:ch-ec": [
+    0,
+    79
+   ]
+  },
+  "asr": {
+   "C0": [
+    29,
+    56
+   ],
+   "C3": [
+    9,
+    56
+   ],
+   "C4:ed25519": [
+    0,
+    56
+   ],
+   "C4:ch-ec": [
+    0,
+    56
+   ]
+  },
+  "spotcheck": {
+   "checked": 61,
+   "of": 601,
+   "checkers": [
+    "RaghubirPrasad",
+    "TanishqGupta"
+   ]
+  }
+ }
+}
