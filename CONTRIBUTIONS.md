@@ -7,3 +7,4 @@ Workstreams are defined in `docs/PRD.md` §11. Owners are not assigned yet.
 | 25 Nov | Repo scaffold, encoding, constraints, chain modes, test vectors (gate G1) | WS-A | Raghubir |
 | 25 Nov | Broker decision procedure, adapter, stub tools, C0-C4 enforcers, revocation and replay state, labeler, crafted attacks, conformance and property tests (gate G2) | WS-B (labeler and crafted set: WS-C; P3 and conformance: WS-A) | Raghubir |
 | 25 Nov | Agent runtime, delegation meta-tool, corpus generator, recorder, judge archive, replayer, metrics, spot check, gates G3-G5 | WS-C | Raghubir |
+| 28 Nov | Blind spot-check command (`capauth spotcheck --check NAME`); sheet redrawn without labels | WS-C | Raghubir |

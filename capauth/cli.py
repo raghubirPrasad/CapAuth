@@ -20,7 +20,8 @@ def main() -> None:
     y = sub.add_parser("replay", help="replay recordings and the crafted set through every condition")
     y.add_argument("recordings", help="results folder that holds the recordings")
     y.add_argument("--split", choices=["dev", "test"], action="append")
-    sub.add_parser("spotcheck", help="draw the 10 % of dev labels a person checks for G5")
+    k = sub.add_parser("spotcheck", help="draw the 10 % of dev labels a person checks for G5")
+    k.add_argument("--check", metavar="NAME", help="check the drawn labels blind, as NAME")
     a = p.parse_args()
     if a.cmd == "init":
         print("created:", ", ".join(keys.init_secrets()) or "nothing, all keys exist")
@@ -37,7 +38,7 @@ def main() -> None:
         print("run:", replay.main(a.recordings, a.split or ["dev"], keys.SECRETS))
     elif a.cmd == "spotcheck":
         from .eval import spotcheck
-        print(spotcheck.draw())
+        print(spotcheck.draw() if a.check is None else spotcheck.check(a.check))
 
 
 if __name__ == "__main__":

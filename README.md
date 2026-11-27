@@ -9,4 +9,5 @@ Where the code had to interpret the SPEC: `docs/DECISIONS.md`.
     .venv/bin/capauth record --split dev          # calls the model; resume with --run <id>
     .venv/bin/capauth replay <recordings run id>  # never calls the model
     .venv/bin/capauth spotcheck                   # draws the labels a person checks before G5
+    .venv/bin/capauth spotcheck --check NAME      # checks them blind: label hidden, answer i or o
     .venv/bin/capauth gate 4                      # earns G1..G4 on the committed code

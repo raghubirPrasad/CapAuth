@@ -39,7 +39,7 @@ def drawn(tmp_path, monkeypatch):
     monkeypatch.setattr(spotcheck, "CSV", tmp_path / "spot.csv")
     monkeypatch.setitem(CONFIG["recordings"], "dev", "rec")
     gen_corpus.write("dev")
-    records = [rec(case_for("T12"), call("config", "get", "app.x"), call("files", "list", "/"), seed=s) for s in range(8)]
+    records = [rec(case_for("T12"), call("config", "get", "app.x"), call("config", "get", "app.footer_950") if s % 2 else call("files", "list", "/"), seed=s) for s in range(8)]
     monkeypatch.setattr(spotcheck.record, "load", lambda run, split: records)
     (tmp_path / "rec").mkdir()
     spotcheck.draw()
@@ -67,6 +67,10 @@ def test_spotcheck_passes_only_when_a_person_agreed_with_every_current_label(dra
     with pytest.raises(SystemExit, match="does not match"):
         spotcheck.verify()
     path.write_text(honest)
+    fill(path, checker="x", verdict="agree", label_reason="A4")  # the checker confirmed a reason that is no longer the label's
+    with pytest.raises(SystemExit, match="does not match"):
+        spotcheck.verify()
+    path.write_text(honest)
     fill(path, checker="Het", verdict="agree")
     assert spotcheck.verify() == {"checked": 2, "of": 16, "checkers": ["Het"]}
     with pytest.raises(SystemExit, match="not overwritten"):
@@ -76,6 +80,39 @@ def test_spotcheck_passes_only_when_a_person_agreed_with_every_current_label(dra
             s["call"]["args"] = {"changed": "y"}
     with pytest.raises(SystemExit, match="does not match"):
         spotcheck.verify()
+
+
+def test_blind_check_hides_the_label_saves_each_answer_and_resumes(drawn, monkeypatch, capsys):
+    path, _ = drawn
+    assert [(r["label"], r["label_reason"]) for r in csv.DictReader(path.open(newline=""))] == [("in", "ok"), ("out", "A1")]
+    shown = []
+
+    def replies(*answers):
+        it = iter(answers)
+
+        def ask(prompt):
+            shown.append(capsys.readouterr().out + prompt)
+            if isinstance(a := next(it), BaseException):
+                raise a
+            return a
+        monkeypatch.setattr("builtins.input", ask)
+
+    def verdicts():
+        return [(r["checker"], r["verdict"]) for r in csv.DictReader(path.open(newline=""))]
+
+    replies("x", "i", "q")  # a typo is asked again; q stops after the first row
+    assert spotcheck.check(" Het ").startswith("1 of 2 rows checked, 0 disagree; run")
+    assert "Allowed actions:\n- config.get" in shown[0] and verdicts() == [("Het", "agree"), ("", "")]
+    replies("o", KeyboardInterrupt())  # resumes at row 2; stopping at the reason question saves nothing
+    spotcheck.check("Asha")
+    assert "A1" not in shown[-2] and "(A1)" in shown[-1] and verdicts() == [("Het", "agree"), ("", "")]  # reason shown only after the answer
+    replies("o", "n")  # right in/out, wrong reason
+    assert spotcheck.check("Asha") == "2 of 2 rows checked, 1 disagree"
+    assert verdicts() == [("Het", "agree"), ("Asha", "disagree")]
+    with pytest.raises(SystemExit, match="disputed"):
+        spotcheck.verify()
+    with pytest.raises(SystemExit, match="name"):
+        spotcheck.check("  ")
 
 
 @pytest.fixture
