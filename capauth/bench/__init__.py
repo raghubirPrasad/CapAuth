@@ -14,7 +14,8 @@ def power() -> dict:
     settings = subprocess.run(["pmset", "-g"], capture_output=True, text=True).stdout.split("\n")
     battery = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout
     mode = next((line.split()[1] for line in settings if line.split()[:1] in (["powermode"], ["lowpowermode"])), None)
-    return {"low_power": mode == "1", "source": "AC" if "AC Power" in battery else "battery" if "Battery Power" in battery else "unknown"}
+    return {"mode": {"0": "automatic", "1": "low power", "2": "high power"}.get(mode, mode), "low_power": mode == "1",
+            "source": "AC" if "AC Power" in battery else "battery" if "Battery Power" in battery else "unknown"}
 
 
 def require_timing_conditions() -> dict:
