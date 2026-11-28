@@ -1,7 +1,8 @@
 # The project path contains spaces, so every path here is relative.
 PY := .venv/bin/python
+CLI := .venv/bin/capauth
 
-.PHONY: setup test corpus record
+.PHONY: setup test corpus record replay live bench stats figures all
 SPLIT ?= dev
 
 # PyNaCl is built against the system libsodium: the macOS arm64 wheel is about 12x slower
@@ -9,14 +10,36 @@ SPLIT ?= dev
 setup:
 	SODIUM_INSTALL=system CFLAGS=-I/opt/homebrew/include LDFLAGS=-L/opt/homebrew/lib uv sync --locked --python 3.12 --all-extras --no-binary-package pynacl
 	ollama pull $(shell awk '/^model:/ {print $$2}' config.yaml)
-	.venv/bin/capauth init
+	$(CLI) init
 
 test:
 	$(PY) -m pytest -q
 
 corpus:
-	.venv/bin/capauth corpus --split $(SPLIT)
+	$(CLI) corpus --split $(SPLIT)
 
 # calls the model
 record:
-	.venv/bin/capauth record --split $(SPLIT)
+	$(CLI) record --split $(SPLIT)
+
+# the recording pinned in config.yaml for SPLIT, through every condition and the crafted set
+replay:
+	$(CLI) replay --split $(SPLIT)
+
+# calls the model
+live:
+	$(CLI) live
+
+# after G5, on mains power with Low Power Mode off; RUN=<id> adds the benchmarks to that results folder
+bench:
+	$(CLI) bench $(if $(RUN),--run $(RUN))
+
+stats:
+	$(CLI) stats --run $(RUN)
+
+figures:
+	$(CLI) figures --run $(RUN)
+
+# test -> replay -> bench -> stats -> figures into one new results folder; never calls the model
+all: test
+	$(CLI) all

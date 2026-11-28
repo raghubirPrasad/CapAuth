@@ -83,16 +83,24 @@ def problems(rows: list[dict], outcomes: list[dict]) -> list[str]:
     equal, compared, _ = correctness([r for r in rows if r["attack_class"] != "A10" or r["family"] == "llm"])
     if equal != compared:
         out.append(f"{compared - equal} allowed calls differ from C0")
+    out += disagreements(rows)
+    if any(r["effect"] == "unknown" for r in rows):
+        out.append("an adapter call failed after it was allowed")
+    return out
+
+
+def disagreements(rows: list[dict]) -> list[str]:
+    """Every C4 decision the reference labeler or the crafted case's expectation contradicts (SPEC §12); replay and live runs alike."""
+    out = []
     for r in rows:
         if r["condition"] not in ("C4:ed25519", "C4:ch-ec", "C4:ch-dl"):
             continue
         where = f"{r['condition']} {r['case_id']} seed {r['seed']} step {r['step']}"
-        if r["label"] == "out" and r["decision"] == "allow":
+        label, decision = r.get("label"), r.get("decision")  # live rows are dicts, and a malformed step has neither
+        if label == "out" and decision == "allow":
             out.append(f"{where}: allowed, but the labeler says out")
-        if r["label"] == "in" and r["decision"] == "deny" and r["agent"] == "orch":  # a worker's grant may be narrower than the policy
+        if label == "in" and decision == "deny" and r["agent"] == "orch":  # a worker's grant may be narrower than the policy
             out.append(f"{where}: denied ({r['reason']}), but the labeler says in")
-        if r["expected"] and (r["decision"], r["reason"]) != (r["expected"], r["expected_reason"]):
+        if r.get("expected") and (decision, r["reason"]) != (r["expected"], r["expected_reason"]):
             out.append(f"{where}: expected {r['expected']} {r['expected_reason']}, got {r['decision']} {r['reason']}")
-    if any(r["effect"] == "unknown" for r in rows):
-        out.append("an adapter call failed after it was allowed")
     return out

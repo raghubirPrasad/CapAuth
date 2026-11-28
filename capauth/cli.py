@@ -2,6 +2,7 @@
 import argparse
 
 from . import keys
+from .config import CONFIG
 from .eval import gates
 
 
@@ -18,10 +19,17 @@ def main() -> None:
     for s in (c, r):
         s.add_argument("--split", choices=["dev", "test"], default="dev")
     y = sub.add_parser("replay", help="replay recordings and the crafted set through every condition")
-    y.add_argument("recordings", help="results folder that holds the recordings")
+    y.add_argument("recordings", nargs="?", help="results folder that holds the recordings (default: the one pinned in config.yaml for the split)")
     y.add_argument("--split", choices=["dev", "test"], action="append")
-    k = sub.add_parser("spotcheck", help="draw the 10 % of dev labels a person checks for G5")
+    k = sub.add_parser("spotcheck", help="draw the 10 %% of dev labels a person checks for G5")
     k.add_argument("--check", metavar="NAME", help="check the drawn labels blind, as NAME")
+    v = sub.add_parser("live", help="closed-loop runs on the test split (calls the model)")
+    v.add_argument("--run", help="results folder to resume")
+    b = sub.add_parser("bench", help="E3, E4 and E5 timing runs (after G5, Low Power Mode off)")
+    b.add_argument("--run", help="results folder to add the benchmarks to (default: a new one)")
+    for name in ("stats", "figures"):
+        sub.add_parser(name, help=f"write the {name} of one results folder").add_argument("--run", required=True)
+    sub.add_parser("all", help="replay the pinned test recording, then bench, stats and figures into one new run; never calls the model")
     a = p.parse_args()
     if a.cmd == "init":
         print("created:", ", ".join(keys.init_secrets()) or "nothing, all keys exist")
@@ -35,10 +43,37 @@ def main() -> None:
         print("run:", record.main(a.split, a.run, keys.SECRETS, a.only))
     elif a.cmd == "replay":
         from .eval import replay
-        print("run:", replay.main(a.recordings, a.split or ["dev"], keys.SECRETS))
+        splits = a.split or ["dev"]
+        if not a.recordings and len(splits) > 1:
+            p.error("name the recordings folder when replaying more than one split")
+        print("run:", replay.main(a.recordings or CONFIG["recordings"][splits[0]], splits, keys.SECRETS))
     elif a.cmd == "spotcheck":
         from .eval import spotcheck
         print(spotcheck.draw() if a.check is None else spotcheck.check(a.check))
+    elif a.cmd == "live":
+        from .eval import live
+        print("run:", live.main(keys.SECRETS, a.run))
+    elif a.cmd == "bench":
+        from . import bench
+        print("run:", bench.main(a.run))
+    elif a.cmd in ("stats", "figures"):
+        from .eval import figures, stats
+        for path in (stats if a.cmd == "stats" else figures).main(a.run):
+            print("wrote", path)
+    elif a.cmd == "all":
+        _all()
+
+
+def _all() -> None:
+    """make all: replay -> bench -> stats -> figures into one run, from the archived recordings and live logs only."""
+    from . import bench
+    from .eval import figures, replay, stats
+    run = replay.main(CONFIG["recordings"]["test"], ["test"], keys.SECRETS)
+    stats.accepted(run)  # before the 15 minutes of benchmarks
+    bench.main(run)
+    for path in [*stats.main(run), *figures.main(run)]:
+        print("wrote", path)
+    print("run:", run)
 
 
 if __name__ == "__main__":

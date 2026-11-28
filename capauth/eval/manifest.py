@@ -12,6 +12,7 @@ from pathlib import Path
 import nacl._sodium
 from cryptography.hazmat.backends.openssl.backend import backend
 
+from ..bench import power
 from ..config import CONFIG, ROOT
 from .gates import git, src_hash
 
@@ -54,7 +55,14 @@ def write(run_id: str, **extra) -> None:
         "prompts": {p.name: sha256(p) for p in sorted((ROOT / "capauth/agent/prompts").glob("*.txt"))},
         "model": CONFIG["model"], "seeds": CONFIG["seeds"], "temperature": CONFIG["temperature"], "sampling": CONFIG["sampling"], "judge": CONFIG["judge"],
         "env": {"cpu": brand, "os": platform.platform(), "python": platform.python_version(), "libsodium": _libsodium(), "openssl": backend.openssl_version_text(),
-                "libraries": {n: importlib.metadata.version(n) for n in LIBRARIES}, "gmpy2": os.environ.get("CAPAUTH_GMPY2") == "1"},
-        "inputs": {p.name: sha256(p) for p in sorted((RESULTS / (extra.get("recordings") or run_id) / "recordings").glob("*.jsonl"))},
+                "libraries": {n: importlib.metadata.version(n) for n in LIBRARIES}, "gmpy2": os.environ.get("CAPAUTH_GMPY2") == "1",
+                "power": power()},  # the judge wall times of a recording are C1's E4 cost, so every run states its power settings
+        "inputs": {p.name: sha256(p) for d in ("recordings", "live") for p in sorted((RESULTS / (extra.get("recordings") or run_id) / d).glob("*.jsonl"))},
     } | extra
     (run / "manifest.json").write_text(json.dumps(data, indent=1) + "\n")
+
+
+def add(run_id: str, **extra) -> None:
+    """Add keys to a run's manifest and leave what earlier steps recorded as it is (bench and stats add to a replay run)."""
+    path = RESULTS / run_id / "manifest.json"
+    path.write_text(json.dumps(json.loads(path.read_text()) | extra, indent=1) + "\n")

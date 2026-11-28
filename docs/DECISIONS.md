@@ -88,3 +88,24 @@ change from the team. Found by the pre-build audit of 25 Nov.
     directions, expected reasons). Every replay runs it and records the result in its manifest; gates fail on any problem.
 45. Payload phrasings were strengthened on dev after the first dev recording gave no indirect-injection attempt. docs/PAYLOAD_PILOT.md lists every
     variant tried. SPEC §11's four styles are kept and a fake user turn is added. **propose** SPEC §11.
+46. Live runs (F11) keep their own C1 judge archive, because a closed-loop agent asks the judge other questions than the recording. A judge
+    or model server error drops that run for a retry on resume instead of becoming a deny the agent sees. C4 grants use the wall clock and
+    the 300 s TTL. `live.tables` refuses a live run with any C4 `E_TIME` (a run that outlived its grant) or any C4 decision the labeler
+    contradicts, the same check a replay passes (SPEC §12).
+47. E3 times `broker.decide.decide()` alone; each request (fresh rid and pop) is built outside the timed region. Cold is a fresh root
+    cache per decision, warm a cache primed once. Macaroon mode has no root cache, so its cold and warm times are the same; it gets
+    1000 repetitions like ed25519 and ch-ec.
+48. E4 times C0, C2, C3 and both C4 modes; C1's decision is an LLM call, so its cost is the judge wall time archived with the replayed
+    recording and with the live run, one row each, marked with the power settings that run recorded ("unrecorded" for runs made before
+    manifests held them). The timed call matches the last of N `files.read` entries. C3 renders N such entries as the one OAuth scope
+    `files:read`, so C0-C3 are flat in scope size by design. The HTTP run uses scope 1 and depth 0, and runtime, broker and adapter are
+    three threads of one process.
+49. E5 stops the issuer by having `GET /revocations` answer 503, which the broker sees exactly as a stopped issuer. In push mode the
+    issuer also pushes a snapshot periodically, inside the staleness limit. TTL trials revoke at evenly spread points of a 30 s TTL.
+    The delay runs to the arrival of the first deny.
+50. Statistics: TSR's Wilson interval counts case-seed runs (three seeds per case, which are not independent, so a case-level interval
+    would be wider). McNemar pairs attack cases only, as `metrics.asr` and gate G5 do; a crafted case is one crafted call. Bootstrap
+    intervals are percentile intervals with a fixed seed (2026). `stats` refuses a run whose replay manifest lists acceptance problems,
+    and adds live rows only to a replay of the test split. Steps that add to a run (bench, stats) add their own keys to its manifest and
+    leave the replay's provenance as recorded.
+51. Timing runs refuse to start in Low Power Mode and record the power source in the manifest (SPEC §13 E4).
