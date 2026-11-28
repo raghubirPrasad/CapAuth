@@ -12,5 +12,7 @@ Where the code had to interpret the SPEC: `docs/DECISIONS.md`.
     .venv/bin/capauth spotcheck --check NAME      # checks them blind: label hidden, answer i or o
     .venv/bin/capauth gate 4                      # earns G1..G4 on the committed code
     make live                                     # closed-loop runs on the test split; calls the model, pin the run in config.yaml
-    make bench                                    # E3-E5 timing, after G5 and with Low Power Mode off
+    make bench RUN=<replay run id>                # E3-E5 timing into that run, after G5 and with Low Power Mode off
     make all                                      # test, replay, bench, stats, figures into one results folder; never calls the model
+
+Shortcut debt (`/ponytail-debt`, 28 Nov): none. No `shortcut:` marker is left in the code.

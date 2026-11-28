@@ -27,17 +27,13 @@ def require_timing_conditions() -> dict:
     return p
 
 
-def main(run_id: str | None = None) -> str:
-    """E3, E4 and E5 into results/<run_id>/bench/, a new run unless one is named."""
+def main(run_id: str) -> str:
+    """E3, E4 and E5 into results/<run_id>/bench/ of a replay run, whose stats then hold the timing tables too."""
     from ..eval import manifest
     from ..keys import SECRETS
     from . import e3_delegation, e4_latency, e5_revocation
+    manifest.require(run_id, kind="replay")
     settings = require_timing_conditions()
-    if run_id is None:
-        run_id = manifest.new_run()
-        manifest.write(run_id, kind="bench")  # before the first timing, so a failed run still says what it is
-    elif not (manifest.RESULTS / run_id / "manifest.json").is_file():
-        raise SystemExit(f"results/{run_id} has no manifest")
     run = manifest.RESULTS / run_id
     summary = {"e3": e3_delegation.run(run, secrets_dir=SECRETS), "e4": e4_latency.run(run, secrets_dir=SECRETS),
                "e5": e5_revocation.run(run, secrets_dir=SECRETS)}

@@ -30,9 +30,9 @@ replay:
 live:
 	$(CLI) live
 
-# after G5, on mains power with Low Power Mode off; RUN=<id> adds the benchmarks to that results folder
+# after G5, on mains power with Low Power Mode off; RUN=<id> names the replay run the benchmarks are added to
 bench:
-	$(CLI) bench $(if $(RUN),--run $(RUN))
+	$(CLI) bench --run $(RUN)
 
 stats:
 	$(CLI) stats --run $(RUN)

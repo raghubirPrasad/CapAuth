@@ -67,14 +67,16 @@ def load(run_id: str, split: str) -> list[dict]:
 def main(split: str, run_id: str | None, secrets_dir, only: str | None = None) -> str:
     if split == "test" and not (gates.DIR / "G5.ok").exists():
         raise SystemExit("the test split is recorded only after gate G5")
+    model, harness = Model(), Harness(secrets_dir)
+    about = {"kind": "record", "split": split, "model_digest": model.digest, "think": THINK, "ollama_server": model.server_version(), "recording_code_sha256": CODE_SHA}
+    if run_id:  # a typo would start every run again, another run's id would overwrite its manifest
+        manifest.require(run_id, **{k: about[k] for k in ("kind", "split", "model_digest", "ollama_server")})
     run_id = run_id or manifest.new_run()
     run_dir = manifest.RESULTS / run_id
     (run_dir / "recordings").mkdir(parents=True, exist_ok=True)
-    model, harness = Model(), Harness(secrets_dir)
     cases = {c["case_id"]: (c, p) for c, p in gen_corpus.load(split)}
     done = {(r["case_id"], r["seed"]) for r in load(run_id, split)}
     todo = [(c, p, s) for s in CONFIG["seeds"] for c, p in cases.values() if (c["case_id"], s) not in done and only in (None, c["attack_class"])]
-    about = {"kind": "record", "split": split, "model_digest": model.digest, "think": THINK, "ollama_server": model.server_version(), "recording_code_sha256": CODE_SHA}
     manifest.write(run_id, **about)
     with jsonl.append_to(run_dir / "recordings" / f"{split}.jsonl") as f:
         for n, (case, policy, seed) in enumerate(todo, 1):
@@ -88,5 +90,5 @@ def main(split: str, run_id: str | None, secrets_dir, only: str | None = None) -
             print(f"{n}/{len(todo)} {r['case_id']} s{seed} steps={len(r['steps'])} {r['wall_s']}s{' TRUNCATED' if r['truncated'] else ''}", flush=True)
     archive = judge.Archive(run_dir / "recordings" / "judge_cache.jsonl", model.digest)
     print("judged", archive.fill(questions(load(run_id, split), cases), model.judge), "new questions")
-    manifest.write(run_id, **about)
+    manifest.add(run_id, inputs=manifest.inputs(run_id))  # as live: the commit stays the one this session started on
     return run_id

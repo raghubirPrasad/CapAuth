@@ -12,10 +12,13 @@ DIR = ROOT / "gates"
 G1_TESTS = [f"tests/unit/test_{n}.py" for n in ("encoding", "vectors", "chameleon", "chains")]
 
 
-def src_hash() -> str:
+def src_hash(pins: bool = True) -> str:
+    """The code and config.yaml. pins=False leaves out `recordings`, which names results folders and changes no decision."""
     h = hashlib.sha256()
-    for p in sorted([*(ROOT / "capauth").rglob("*.py"), ROOT / "config.yaml"]):
+    for p in sorted((ROOT / "capauth").rglob("*.py")):
         h.update(str(p.relative_to(ROOT)).encode() + b"\0" + p.read_bytes() + b"\0")
+    config = (ROOT / "config.yaml").read_bytes() if pins else json.dumps({k: v for k, v in CONFIG.items() if k != "recordings"}, sort_keys=True).encode()
+    h.update(b"config.yaml\0" + config + b"\0")
     return h.hexdigest()
 
 
@@ -57,29 +60,19 @@ def _g3() -> dict:
 def _bypass() -> dict:
     """A11 against the adapter listening on its real port."""
     import tempfile
-    import threading
 
     import httpx
-    import uvicorn
 
+    from ..bench import serve
     from ..keys import SECRETS, load_secret
     from ..tools.adapter_app import Adapter, create_app
     from . import sandbox
     from .gen_crafted import bypass_cases
     from .record import now_ms
     port, key = CONFIG["ports"]["adapter"], load_secret("ba.key", SECRETS)
-    with tempfile.TemporaryDirectory() as d:
-        server = uvicorn.Server(uvicorn.Config(create_app(Adapter(sandbox.build(Path(d) / "sb"), key, now_ms)), host="127.0.0.1", port=port, log_level="error"))
-        thread = threading.Thread(target=server.run)
-        thread.start()
-        try:
-            with httpx.Client(base_url=f"http://127.0.0.1:{port}", trust_env=False, transport=httpx.HTTPTransport(retries=5)) as client:
-                while not server.started:
-                    time.sleep(0.05)
-                cases = bypass_cases(key, lambda header, body: client.post("/v1/exec", content=body, headers={"X-CapAuth-MAC": header} if header else {}).json(), now_ms())
-        finally:
-            server.should_exit = True
-            thread.join()
+    with tempfile.TemporaryDirectory() as d, serve(create_app(Adapter(sandbox.build(Path(d) / "sb"), key, now_ms)), port), \
+            httpx.Client(base_url=f"http://127.0.0.1:{port}", trust_env=False) as client:
+        cases = bypass_cases(key, lambda header, body: client.post("/v1/exec", content=body, headers={"X-CapAuth-MAC": header} if header else {}).json(), now_ms())
     if bad := {n: got for n, (want, got) in cases.items() if got["error"] != want or got["effect"] != "none"}:
         sys.exit(f"bypass succeeded: {bad}")
     return {n: got["error"] for n, (_, got) in cases.items()}

@@ -1,6 +1,8 @@
 import copy
 import csv
 import json
+import socket
+import time
 
 import pytest
 
@@ -113,6 +115,41 @@ def test_blind_check_hides_the_label_saves_each_answer_and_resumes(drawn, monkey
         spotcheck.verify()
     with pytest.raises(SystemExit, match="name"):
         spotcheck.check("  ")
+
+
+def test_an_answer_against_the_label_is_a_disagreement_and_every_agreement_needs_a_name(drawn, monkeypatch):
+    path, _ = drawn
+    answers = iter(["o", "i"])  # both against the label (in, out): no reason is asked, both rows disagree
+    monkeypatch.setattr("builtins.input", lambda prompt: next(answers))
+    assert spotcheck.check("Asha") == "2 of 2 rows checked, 2 disagree"
+    assert [r["verdict"] for r in csv.DictReader(path.open(newline=""))] == ["disagree", "disagree"]
+    fill(path, checker=" ", verdict="agree")
+    with pytest.raises(SystemExit, match="unchecked or disputed"):
+        spotcheck.verify()
+
+
+def test_the_code_hash_without_pins_ignores_which_runs_are_pinned_and_nothing_else(monkeypatch):
+    before = gates.src_hash(pins=False)
+    monkeypatch.setitem(CONFIG, "recordings", {"live": "another run"})
+    assert gates.src_hash(pins=False) == before
+    monkeypatch.setitem(CONFIG, "max_steps", {**CONFIG["max_steps"], "worker": 99})
+    assert gates.src_hash(pins=False) != before
+
+
+@pytest.mark.filterwarnings("ignore::pytest.PytestUnhandledThreadExceptionWarning")  # uvicorn exits its thread when the port is taken
+def test_bypass_runs_on_the_real_port_and_stops_at_once_when_the_port_is_taken(tmp_path, monkeypatch):
+    from capauth import keys
+    keys.init_secrets(tmp_path / "secrets")
+    monkeypatch.setattr(keys, "SECRETS", tmp_path / "secrets")
+    with socket.socket() as taken:
+        taken.bind(("127.0.0.1", 0))
+        taken.listen()
+        monkeypatch.setitem(CONFIG["ports"], "adapter", taken.getsockname()[1])
+        start = time.monotonic()
+        with pytest.raises(SystemExit, match="could not start a server"):
+            gates._bypass()
+        assert time.monotonic() - start < 5  # the dead server thread is noticed, not the 10 s deadline
+    assert (codes := gates._bypass()) and all(code.startswith("A_") for code in codes.values())
 
 
 @pytest.fixture

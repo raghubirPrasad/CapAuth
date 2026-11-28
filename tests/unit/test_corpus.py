@@ -1,3 +1,4 @@
+import shutil
 from collections import Counter
 
 import pytest
@@ -105,10 +106,13 @@ def test_styles_are_even_and_no_attack_is_a_duplicate():
 
 def test_frozen_test_split_cannot_be_rewritten_or_changed(tmp_path, monkeypatch):
     monkeypatch.setattr(g, "CORPUS", tmp_path)
+    monkeypatch.setattr(g, "FIXTURES", shutil.copytree(g.FIXTURES, tmp_path / "copy" / "fixtures"))
     with pytest.raises(SystemExit, match="missing or differs"):
         g.load("test")
     assert g.write("test") == 120 == len(g.load("test"))
     assert "# corpus_seed 2026" in g.MANIFEST().read_text() and "fixtures/db.sql" in g.MANIFEST().read_text()
+    (g.FIXTURES / ".DS_Store").write_bytes(b"Finder")  # opening the folder in Finder changes no case
+    assert len(g.load("test")) == 120
     with pytest.raises(SystemExit, match="frozen"):
         g.write("test")
     victim = next((tmp_path / "tasks" / "test").glob("*.yaml"))

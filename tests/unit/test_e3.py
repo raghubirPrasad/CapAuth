@@ -1,8 +1,9 @@
 import pytest
 
+from capauth import bench
 from capauth.bench import e3_delegation as e3
 from capauth.chains.ed25519 import Ed25519Mode, SignedRoot
-from capauth.eval import metrics
+from capauth.eval import manifest, metrics
 from capauth.keys import init_secrets
 
 REPS = 1  # ch-dl decisions take a tenth of a second or more each, so the module runs once at the smallest count
@@ -85,3 +86,12 @@ def test_one_denied_decision_invalidates_the_run(tmp_path, secrets_dir, monkeypa
     with pytest.raises(RuntimeError, match="denied"):
         e3.run(tmp_path, secrets_dir, reps=1, warmup=0)
     assert len(calls) == 5 * 3 and not (tmp_path / "bench").exists()
+
+
+def test_benchmarks_go_into_a_replay_run_only(tmp_path, monkeypatch):
+    monkeypatch.setattr(manifest, "RESULTS", tmp_path)
+    (tmp_path / "live").mkdir()
+    (tmp_path / "live" / "manifest.json").write_text('{"kind": "live"}')
+    for run, why in (("typo", "no manifest"), ("live", "kind")):  # stats makes tables only from a replay run
+        with pytest.raises(SystemExit, match=why):
+            bench.main(run)

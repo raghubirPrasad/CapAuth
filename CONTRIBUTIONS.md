@@ -12,3 +12,4 @@ Workstreams are defined in `docs/PRD.md` §11. Owners are not assigned yet.
 | 28 Nov | Pre-run freeze: test split generated, frozen and tagged `prerun-freeze`; test split recorded and replayed | WS-C | Raghubir |
 | 28 Nov | Closed-loop live runs (`capauth live`), statistics and figures (`capauth stats`, `capauth figures`), `make all` | WS-C | Raghubir |
 | 28 Nov | Benchmarks: E3 delegation mechanism (WS-A), E4 broker overhead and E5 revocation delay (WS-B), `capauth bench` | WS-A, WS-B | Raghubir |
+| 28 Nov | Pre-v1.0 audit fixes: hidden files outside the test-split freeze hash, gate G3 server with a start deadline, `--run` checked for kind and code, McNemar pairs without in-scope crafted controls, `bench` only into a replay run; tests for crafted A10 replay rows, each acceptance check and the blind spot check | WS-C (bench: WS-A, WS-B) | Raghubir |

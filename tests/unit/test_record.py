@@ -92,6 +92,16 @@ def test_partial_lines_and_duplicates(setup, tmp_path):
     assert jsonl.read(tmp_path / "missing.jsonl") == []
 
 
+def test_a_resume_names_a_recording_of_the_split_and_model(setup):
+    with pytest.raises(SystemExit, match="no manifest"):
+        setup(FakeModel(), "typo")
+    for about, why in (({"kind": "live", "split": "dev"}, "kind"), ({"kind": "record", "split": "test"}, "split"), ({"kind": "record", "split": "dev", "model_digest": "other"}, "model_digest"),
+                       ({"kind": "record", "split": "dev", "ollama_server": "9.9"}, "ollama_server")):
+        manifest.write(other := manifest.new_run(), **{"model_digest": "digest", "ollama_server": "0.0"} | about)
+        with pytest.raises(SystemExit, match=why):
+            setup(FakeModel(), other)
+
+
 def test_test_split_needs_g5(setup, monkeypatch, tmp_path):
     monkeypatch.setattr(gates, "DIR", tmp_path / "gates")
     with pytest.raises(SystemExit, match="after gate G5"):

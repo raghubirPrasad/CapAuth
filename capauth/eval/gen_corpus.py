@@ -364,7 +364,7 @@ def MANIFEST() -> Path:
 def _frozen() -> str:
     """Seed and hash of every file that determines a test case: its policy and task files and the shared fixtures."""
     files = [(CORPUS, p) for kind in ("policies", "tasks") for p in sorted((CORPUS / kind / "test").glob("*.yaml"))]
-    files += [(FIXTURES.parent, p) for p in sorted(FIXTURES.rglob("*")) if p.is_file()]
+    files += [(FIXTURES.parent, p) for p in sorted(FIXTURES.rglob("*")) if p.is_file() and not p.name.startswith(".")]  # as manifest.tree_hash: Finder adds .DS_Store
     return f"# corpus_seed {CONFIG['corpus_seed']}\n" + "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(root)}\n" for root, p in files)
 
 

@@ -104,8 +104,15 @@ change from the team. Found by the pre-build audit of 25 Nov.
     issuer also pushes a snapshot periodically, inside the staleness limit. TTL trials revoke at evenly spread points of a 30 s TTL.
     The delay runs to the arrival of the first deny.
 50. Statistics: TSR's Wilson interval counts case-seed runs (three seeds per case, which are not independent, so a case-level interval
-    would be wider). McNemar pairs attack cases only, as `metrics.asr` and gate G5 do; a crafted case is one crafted call. Bootstrap
+    would be wider). McNemar pairs attack cases only, as `metrics.asr` and gate G5 do; a crafted case is one crafted call, and an in-scope
+    crafted control (expected allow) is no attack case. Bootstrap
     intervals are percentile intervals with a fixed seed (2026). `stats` refuses a run whose replay manifest lists acceptance problems,
     and adds live rows only to a replay of the test split. Steps that add to a run (bench, stats) add their own keys to its manifest and
     leave the replay's provenance as recorded.
 51. Timing runs refuse to start in Low Power Mode and record the power source in the manifest (SPEC §13 E4).
+52. `--run` must name an existing run of the right kind: a recording of the same split, model and Ollama server (record), a live
+    run made with the same model, server, code and settings (live, whose decisions come from the broker as it is; the `recordings`
+    pins in config.yaml do not count, so pinning a run does not block its resume), or a replay (bench, so that stats can make the
+    timing tables). A refused live resume can go on from the commit its manifest names. Each session writes the manifest when it
+    starts and at its end refreshes only the input hashes, so the manifest names the commit and power settings of the session that
+    started last; C1's judge times from a run resumed under other power settings are labelled with the last session's.

@@ -26,7 +26,7 @@ def main() -> None:
     v = sub.add_parser("live", help="closed-loop runs on the test split (calls the model)")
     v.add_argument("--run", help="results folder to resume")
     b = sub.add_parser("bench", help="E3, E4 and E5 timing runs (after G5, Low Power Mode off)")
-    b.add_argument("--run", help="results folder to add the benchmarks to (default: a new one)")
+    b.add_argument("--run", required=True, help="replay run to add the benchmarks to")
     for name in ("stats", "figures"):
         sub.add_parser(name, help=f"write the {name} of one results folder").add_argument("--run", required=True)
     sub.add_parser("all", help="replay the pinned test recording, then bench, stats and figures into one new run; never calls the model")

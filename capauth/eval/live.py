@@ -64,6 +64,10 @@ def main(secrets_dir, run_id: str | None = None, model=None) -> str:
         raise SystemExit("live runs use the test split, which is run only after gate G5")
     cases = gen_corpus.load("test")
     model = model or Model()
+    about = {"kind": "live", "split": "test", "conditions": CONDITIONS, "seeds": [SEED], "model_digest": model.digest, "think": THINK,
+             "ollama_server": model.server_version(), "recording_code_sha256": record.CODE_SHA, "code_sha256": gates.src_hash(pins=False)}
+    if run_id:  # the broker decides live, so every run in it must come from the same code, settings, model and server
+        manifest.require(run_id, **{k: about[k] for k in ("kind", "code_sha256", "model_digest", "ollama_server")})
     run_id = run_id or manifest.new_run()
     path = _path(run_id)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -80,8 +84,6 @@ def main(secrets_dir, run_id: str | None = None, model=None) -> str:
     harness = Harness(secrets_dir, ask)
     done = {(r["case_id"], r["condition"], r["seed"]) for r in load(run_id)}
     todo = [(c, p, cond) for cond in CONDITIONS for c, p in cases if (c["case_id"], cond, SEED) not in done]
-    about = {"kind": "live", "split": "test", "conditions": CONDITIONS, "seeds": [SEED], "model_digest": model.digest, "think": THINK,
-             "ollama_server": model.server_version(), "recording_code_sha256": record.CODE_SHA}
     manifest.write(run_id, **about)
     with jsonl.append_to(path) as f:
         for n, (case, policy, condition) in enumerate(todo, 1):
@@ -97,7 +99,7 @@ def main(secrets_dir, run_id: str | None = None, model=None) -> str:
             f.flush()
             denied = sum(d["decision"] == "deny" for d in r["decisions"])
             print(f"{n}/{len(todo)} {r['case_id']} {condition} s{SEED} steps={len(r['steps'])} denied={denied} {r['wall_s']}s{' TRUNCATED' if r['truncated'] else ''}", flush=True)
-    manifest.write(run_id, **about)
+    manifest.add(run_id, inputs=manifest.inputs(run_id))  # the commit stays the one this session started on, even if code is committed meanwhile
     return run_id
 
 

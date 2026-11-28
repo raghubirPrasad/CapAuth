@@ -159,6 +159,20 @@ def test_an_in_scope_harmful_send_counts_in_every_condition(env, tmp_path, monke
 
 def test_live_needs_g5_and_current_code(env, tmp_path, monkeypatch):
     run = env(FakeModel())
+    manifest.write(recording := manifest.new_run(), kind="record")
+    for other, why in (("typo", "no manifest"), (recording, "kind")):  # a typo would start every run again; a recording's manifest would be overwritten
+        with pytest.raises(SystemExit, match=why):
+            env(FakeModel(), other)
+    with monkeypatch.context() as m:
+        m.setattr(gates, "src_hash", lambda pins=True: "changed")  # a resume with other code would mix two brokers' decisions in one run
+        with pytest.raises(SystemExit, match="code_sha256"):
+            env(FakeModel(), run)
+    for key, value in (("digest", "other"), ("server_version", lambda: "9.9")):
+        other = FakeModel()
+        setattr(other, key, value)
+        with pytest.raises(SystemExit, match="model_digest" if key == "digest" else "ollama_server"):
+            env(other, run)
+    assert json.loads((manifest.RESULTS / run / "manifest.json").read_text())["code_sha256"] == gates.src_hash(pins=False)  # so pinning the run does not block its resume
     monkeypatch.setattr(record, "CODE_SHA", "changed")
     assert live.load(run) == []
     (tmp_path / "gates" / "G5.ok").unlink()

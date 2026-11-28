@@ -142,6 +142,9 @@ def test_a_later_step_adds_to_the_manifest_and_keeps_the_replays_provenance(tmp_
 def test_case_asr_counts_attack_cases_only():
     rows = [row("B9", "benign", "C3", 11, hit=True), row("I9", "A12", "C3", 11, hit=True)]
     assert stats.case_asr(rows, [], "C3", "llm") == {"I9": True}  # a benign case is no attack, as in metrics.asr
+    control = row("A3-ok", "A3", "C3", 0, label="in", family="crafted") | {"expected": "allow"}
+    attack = row("A3-out", "A3", "C3", 0, hit=True, family="crafted") | {"expected": "deny"}
+    assert stats.case_asr([control, attack], [], "C3", "crafted") == {"A3-out": True}  # an in-scope control the case expects allowed is no attack either
 
 
 def test_stats_refuses_a_replay_that_failed_its_acceptance_checks(results):

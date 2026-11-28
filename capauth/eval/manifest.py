@@ -57,9 +57,24 @@ def write(run_id: str, **extra) -> None:
         "env": {"cpu": brand, "os": platform.platform(), "python": platform.python_version(), "libsodium": _libsodium(), "openssl": backend.openssl_version_text(),
                 "libraries": {n: importlib.metadata.version(n) for n in LIBRARIES}, "gmpy2": os.environ.get("CAPAUTH_GMPY2") == "1",
                 "power": power()},  # the judge wall times of a recording are C1's E4 cost, so every run states its power settings
-        "inputs": {p.name: sha256(p) for d in ("recordings", "live") for p in sorted((RESULTS / (extra.get("recordings") or run_id) / d).glob("*.jsonl"))},
+        "inputs": inputs(extra.get("recordings") or run_id),
     } | extra
     (run / "manifest.json").write_text(json.dumps(data, indent=1) + "\n")
+
+
+def inputs(run_id: str) -> dict:
+    """Hashes of the recordings and live logs a run holds."""
+    return {p.name: sha256(p) for d in ("recordings", "live") for p in sorted((RESULTS / run_id / d).glob("*.jsonl"))}
+
+
+def require(run_id: str, **want) -> None:
+    """Refuses a named run that a step resumes or adds to if it does not exist or is not the run the step expects (a typo, another kind, other code)."""
+    path = RESULTS / run_id / "manifest.json"
+    if not path.is_file():
+        raise SystemExit(f"results/{run_id} has no manifest")
+    have = json.loads(path.read_text())
+    if bad := {k: have.get(k) for k, v in want.items() if have.get(k) != v}:
+        raise SystemExit(f"results/{run_id} is not a run to use here: it has {bad}, this step needs {want}")
 
 
 def add(run_id: str, **extra) -> None:
