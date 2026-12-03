@@ -80,7 +80,7 @@ For crypto, write the test first:
 - **Logging.** Never log prompts, document text, argument values, keys or full grants. Log reason codes and the first 8 hex characters of grant ids.
 - **Labeler independence.** The reference labeler (`capauth/eval/labeler.py`) must not import anything from `capauth.constraints` or `capauth.broker`.
 - **Test split.** Never read, print or tune on test-split files. The runner checks `corpus/MANIFEST.sha256`.
-- **LLM calls.** Only `make record` and `make live` call the LLM. `make all` must reproduce every table and figure from the archived recordings without calling the model.
+- **LLM calls.** Only `make record`, `make live` and the Live agent step of `make demo` (only when its Run button is pressed; nothing written to `results/`) call the LLM. `make all` must reproduce every table and figure from the archived recordings without calling the model.
 - **Figures.**
   - Grayscale by default; colour only for multi-curve line plots (with distinct markers and line styles as well).
   - Serif font.

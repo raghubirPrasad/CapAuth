@@ -2,7 +2,7 @@
 PY := .venv/bin/python
 CLI := .venv/bin/capauth
 
-.PHONY: setup test corpus record replay live bench stats figures all
+.PHONY: setup test corpus record replay live bench stats figures all demo
 SPLIT ?= dev
 
 # PyNaCl is built against the system libsodium: the macOS arm64 wheel is about 12x slower
@@ -43,3 +43,8 @@ figures:
 # test -> replay -> bench -> stats -> figures into one new results folder; never calls the model
 all: test
 	$(CLI) all
+
+# the demo as a local web page on http://127.0.0.1:8720/ (each script also runs alone: $(PY) demo/broker.py);
+# only its Live agent step calls the model, through Ollama, each time its Run button is pressed
+demo:
+	$(PY) demo/app.py

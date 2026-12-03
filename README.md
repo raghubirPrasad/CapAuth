@@ -14,5 +14,6 @@ Where the code had to interpret the SPEC: `docs/DECISIONS.md`.
     make live                                     # closed-loop runs on the test split; calls the model, pin the run in config.yaml
     make bench RUN=<replay run id>                # E3-E5 timing into that run, after G5 and with Low Power Mode off
     make all                                      # test, replay, bench, stats, figures into one results folder; never calls the model
+    make demo                                     # the demo as a local web page on http://127.0.0.1:8720/; only its Live agent step calls the model, on Run
 
 Shortcut debt (`/ponytail-debt`, 28 Nov): none. No `shortcut:` marker is left in the code.

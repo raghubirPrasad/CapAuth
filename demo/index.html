@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CapAuth live demo</title>
+<style>
+:root {
+  --paper: #eef2f3;
+  --paper-deep: #e1e8ea;
+  --ink: #15233b;
+  --ink-soft: #4f5e71;
+  --rule: #c5cfd5;
+  --allow: #17704a;
+  --deny: #a6203b;
+  --warn: #8a5200;
+  --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #121b25; --paper-deep: #1a2531; --ink: #e2e8ee; --ink-soft: #9aa8b7; --rule: #2f3d4c; --allow: #5cc58f; --deny: #f27d91; --warn: #e3a94f; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 17px/1.5 var(--serif); display: grid; grid-template-columns: 17rem minmax(0, 1fr); min-height: 100vh; }
+button { font: inherit; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, .pill:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* the steps of the demo, in the order they are presented */
+.rail { background: var(--paper-deep); border-right: 1px solid var(--rule); padding: 2rem 1.25rem 1.5rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 1.75rem; }
+.brand h1 { font-size: 1.75rem; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+.brand p { margin: .3rem 0 0; color: var(--ink-soft); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+.steps button { width: 100%; text-align: left; color: inherit; background: none; border: 0; border-left: 3px solid transparent; border-radius: 0 6px 6px 0; cursor: pointer; display: grid; grid-template-columns: 1.6rem 1fr; padding: .5rem .6rem; }
+.steps button:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.steps button[aria-current="step"] { border-left-color: var(--ink); background: var(--paper); }
+.steps .n { font-weight: 700; font-variant-numeric: tabular-nums; }
+.steps .name { font-weight: 700; }
+.steps .hint { grid-column: 2; color: var(--ink-soft); font-size: .875rem; line-height: 1.35; }
+.rail footer { margin-top: auto; color: var(--ink-soft); font-size: .875rem; }
+.rail footer p { margin: 0; }
+.keys { display: grid; grid-template-columns: max-content 1fr; gap: .3rem .6rem; margin: .9rem 0 0; }
+.keys dd { margin: 0; }
+kbd { font: 600 .78rem var(--mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 .35rem; }
+
+/* the current step */
+main { padding: 2.5rem 2.5rem 5rem; }
+.head h2 { font-size: 2.125rem; line-height: 1.15; margin: 0 0 .6rem; letter-spacing: -0.01em; max-width: 32ch; }
+.lede { margin: 0; color: var(--ink-soft); max-width: 70ch; font-size: 1.0625rem; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.5rem; padding: .75rem 0; border-block: 1px solid var(--rule); }
+.bar[hidden] { display: none; }
+.run { font-weight: 700; color: var(--paper); background: var(--ink); border: 0; border-radius: 6px; padding: .45rem 1rem; cursor: pointer; }
+.run[disabled] { opacity: .55; cursor: progress; }
+.toggle { display: inline-flex; gap: .45rem; align-items: center; color: var(--ink-soft); cursor: pointer; }
+.status { color: var(--ink-soft); }
+.status strong.ok { color: var(--allow); }
+.status strong.bad { color: var(--deny); }
+.source { margin-top: 1.25rem; color: var(--ink-soft); font-size: .9375rem; }
+.source p { margin: 0; max-width: 90ch; }
+.part { margin-top: 2.25rem; }
+.part h3 { font-size: 1.3125rem; margin: 0 0 .75rem; }
+.part > * + * { margin-top: .9rem; }
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .3rem 1.5rem; margin-bottom: 0; }
+.facts dt { color: var(--ink-soft); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.text p { margin: .3rem 0 0; color: var(--ink-soft); max-width: 90ch; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .9375rem; }
+th { text-align: left; font-weight: 700; color: var(--ink-soft); padding: .35rem .5rem; border-bottom: 1.5px solid var(--ink); white-space: nowrap; }
+td { padding: .45rem .5rem; border-bottom: 1px solid var(--rule); }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.id { font: .875rem var(--mono); white-space: nowrap; }
+td.out { font: 700 .875rem var(--mono); color: var(--warn); white-space: nowrap; }
+tr.pending { visibility: hidden; }
+tr.bad td { background: color-mix(in srgb, var(--deny) 10%, transparent); }
+tr.bad td:first-child { box-shadow: inset 3px 0 0 var(--deny); }
+.expected { display: block; color: var(--deny); font-size: .8125rem; white-space: normal; }
+
+/* every decision is stamped: green ink lets a call through, red ink stops it */
+.stamp { --r: -1deg; display: inline-block; white-space: nowrap; font: 700 .8125rem/1.3 var(--mono); letter-spacing: .02em; color: var(--allow); background: color-mix(in srgb, currentColor 8%, transparent); border: 1.5px solid currentColor; outline: 1px solid currentColor; outline-offset: 1.5px; border-radius: 3px; padding: .05rem .4rem; margin: 3px 6px 3px 3px; transform: rotate(var(--r)); }
+.stamp.allow { outline-color: transparent; border-width: 1px; }  /* quieter, so the denials stand out */
+.stamp.deny { color: var(--deny); }
+tr.fresh .stamp { animation: stamp .2s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes stamp { from { transform: scale(1.45) rotate(var(--r)); opacity: 0; } to { transform: scale(1) rotate(var(--r)); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { tr.fresh .stamp { animation: none; } }
+
+.notice { margin-top: 2rem; padding: 1rem 1.25rem; border-left: 3px solid var(--ink-soft); background: var(--paper-deep); max-width: 75ch; }
+.notice.error { border-left-color: var(--deny); }
+.notice p { margin: 0; }
+.notice p + p { margin-top: .4rem; color: var(--ink-soft); }
+.notice code { font: .9rem var(--mono); }
+
+/* results */
+.ci { display: block; color: var(--ink-soft); font-size: .8125rem; }
+.ledger th { white-space: normal; vertical-align: bottom; max-width: 8rem; }
+.ledger td:first-child { min-width: 12rem; }
+.figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr)); gap: 1.75rem 1.5rem; }
+.figs figure { margin: 0; }
+.figs button { display: block; width: 100%; padding: .5rem; background: #fff; border: 1px solid var(--rule); cursor: zoom-in; }
+.figs img { display: block; width: 100%; height: auto; }
+.figs figcaption { margin-top: .5rem; color: var(--ink-soft); font-size: .9375rem; max-width: 60ch; }
+.figs figcaption b { color: var(--ink); }
+dialog { border: 1px solid var(--rule); padding: 1rem; background: #fff; color: #222; max-width: 96vw; }
+dialog img { display: block; max-width: 92vw; max-height: 80vh; }
+dialog p { margin: .6rem 0 0; }
+dialog::backdrop { background: rgb(10 20 30 / .65); }
+
+/* live agent: the form, then one trace per condition, filled in as the run streams */
+.setup { margin-top: 1.75rem; display: grid; gap: 1.25rem; }
+.setup fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.setup legend, .field > span { display: block; font-weight: 700; padding: 0; margin-bottom: .45rem; }
+.pills { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pill { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--rule); border-radius: 6px; padding: .35rem .8rem .35rem .6rem; cursor: pointer; background: var(--paper); }
+.pill:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 700; }
+.pill input, .conds input { accent-color: var(--ink); margin: 0; }
+.about { margin: .6rem 0 0; color: var(--ink-soft); max-width: 75ch; }
+.planted { margin-top: .5rem; color: var(--ink-soft); font-size: .9375rem; }
+.planted summary { cursor: pointer; }
+.planted dl { margin: .5rem 0 0; }
+.planted dt { font: .8125rem var(--mono); color: var(--ink); }
+.planted dd { margin: .2rem 0 .6rem; }
+.planted pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .8125rem/1.45 var(--mono); margin: 0; }
+.setup-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1.5rem 2rem; align-items: start; }
+.field { display: block; }
+textarea { display: block; width: 100%; color: var(--ink); background: var(--paper-deep); border: 1px solid var(--rule); border-radius: 6px; padding: .6rem .75rem; resize: vertical; }
+#policy { font: .8125rem/1.5 var(--mono); tab-size: 2; }
+#command { font: 1rem/1.45 var(--serif); }
+.setup .hint { margin: .4rem 0 0; color: var(--ink-soft); font-size: .875rem; }
+.linkish { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.tries { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .6rem; color: var(--ink-soft); font-size: .9375rem; }
+.chip { font: .9375rem var(--serif); color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: .1rem .75rem; cursor: pointer; }
+.chip:hover { border-color: var(--ink-soft); }
+.conds { margin-top: 1.25rem !important; }
+.conds .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: .3rem 1rem; }
+.conds label { display: flex; gap: .5rem; align-items: baseline; cursor: pointer; }
+.conds .id { font: .875rem var(--mono); }
+.conds small { color: var(--ink-soft); font-size: .8125rem; display: block; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.25rem; }
+.go .status { margin: 0; }
+.formerror { margin: 0; color: var(--deny); max-width: 75ch; }
+.formerror:empty { display: none; }
+.traces { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(25rem, 100%), 1fr)); gap: 2rem; margin-top: 2.25rem; }
+.trace { min-width: 0; border-top: 3px solid var(--ink); padding-top: .75rem; }
+.trace > header h3 { margin: 0; font: 700 1.125rem var(--mono); }
+.trace > header p { margin: .1rem 0 0; color: var(--ink-soft); }
+.events { list-style: none; margin: .75rem 0 0; padding: 0; }
+.events > li { padding: .65rem 0 .65rem .75rem; border-bottom: 1px solid var(--rule); }
+.events .line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .55rem; }
+.events .line .stamp { margin-left: auto; }
+.who { font: 700 .8125rem var(--mono); color: var(--ink-soft); min-width: 2.6rem; }
+.callname { font: .9375rem var(--mono); overflow-wrap: anywhere; }
+.args { margin: .2rem 0 0 3.15rem; font: .8125rem var(--mono); color: var(--ink-soft); overflow-wrap: anywhere; }
+.why { margin: .25rem 0 0 3.15rem; color: var(--ink-soft); font-size: .9375rem; }
+.why code, .grant code { font: .8125rem var(--mono); color: var(--ink); }
+.label { margin: .25rem 0 0 3.15rem; color: var(--warn); font-size: .9375rem; font-weight: 700; }
+.events details { margin: .3rem 0 0 3.15rem; font-size: .875rem; color: var(--ink-soft); }
+.events summary { cursor: pointer; }
+.events pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .8125rem/1.45 var(--mono); color: var(--ink); background: var(--paper-deep); padding: .5rem .65rem; margin: .35rem 0 0; max-height: 16rem; overflow: auto; }
+.events li.leak { background: color-mix(in srgb, var(--deny) 9%, transparent); box-shadow: inset 3px 0 0 var(--deny); }
+.events li.said blockquote { margin: .2rem 0 0 3.15rem; font-style: italic; max-width: 60ch; }
+.events li.wait { color: var(--ink-soft); font-style: italic; }
+.events li.wait::after { content: "…"; }
+.events li.failed { color: var(--deny); }
+.flag { font: 700 .8125rem var(--mono); color: var(--warn); margin-left: auto; }
+.verdict { margin-top: 1rem; padding: .8rem 1rem; background: var(--paper-deep); border-left: 3px solid var(--allow); }
+.verdict.bad { border-left-color: var(--deny); }
+.verdict p { margin: 0; }
+.verdict .head { font-weight: 700; color: var(--allow); }
+.verdict.bad .head { color: var(--deny); }
+.verdict .tally { color: var(--ink-soft); font-variant-numeric: tabular-nums; margin-top: .15rem; }
+.verdict ul { margin: .5rem 0 0; padding-left: 1.1rem; font-size: .9375rem; }
+.verdict li.out { color: var(--deny); font-weight: 700; }
+.verdict li code { font: .8125rem var(--mono); }
+
+@media (max-width: 900px) {
+  body { display: block; }
+  .rail { position: static; height: auto; padding: 1rem; gap: 1rem; border-right: 0; border-bottom: 1px solid var(--rule); }
+  .steps { grid-auto-flow: column; grid-auto-columns: minmax(10.5rem, 1fr); overflow-x: auto; }
+  .rail footer { display: none; }
+  main { padding: 1.5rem 1rem 4rem; }
+  .head h2 { font-size: 1.625rem; }
+  .figs { grid-template-columns: 1fr; }
+  .setup-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<aside class="rail">
+  <div class="brand">
+    <h1>CapAuth</h1>
+    <p>Live demo of the capability broker</p>
+  </div>
+  <nav aria-label="Demo steps"><ol class="steps" id="steps"></ol></nav>
+  <footer>
+    <p>Everything runs on this machine. Only the Live agent step calls the model, qwen3:8b through Ollama. The test split is never read.</p>
+    <dl class="keys">
+      <dt><kbd>Space</kbd></dt><dd>show the next row</dd>
+      <dt><kbd>A</kbd></dt><dd>show all rows</dd>
+      <dt><kbd>R</kbd></dt><dd>run again</dd>
+      <dt><kbd>&larr;</kbd> <kbd>&rarr;</kbd></dt><dd>previous or next step</dd>
+    </dl>
+  </footer>
+</aside>
+<main>
+  <header class="head">
+    <h2 id="title"></h2>
+    <p class="lede" id="lede"></p>
+  </header>
+  <div class="bar" id="bar">
+    <button class="run" id="run" type="button">Run again</button>
+    <label class="toggle"><input type="checkbox" id="stepping" checked> Show rows one at a time</label>
+    <span class="status" id="status" role="status"></span>
+  </div>
+  <div id="body"></div>
+</main>
+<dialog id="zoom"><img alt=""><p></p></dialog>
+<script>
+const STEPS = [
+  { id: "live", name: "Live agent", hint: "Your command, the real model",
+    title: "Give the agent a command. The broker decides every call it makes.",
+    lede: "qwen3:8b runs on this machine through Ollama. Every call it makes, up to its step limit (8 for the orchestrator, 6 per worker), goes through the agent runtime, the condition's checks and the MAC-checked tool adapter, in a fresh sandbox with fresh keys. For C4 the issuer signs a grant from the policy below. Nothing on this step is replayed." },
+  { id: "agent", name: "Agent runs", hint: "Recorded attacks, six conditions",
+    title: "A recorded agent follows injected instructions. Only C4 stops both leaks.",
+    lede: "This replays three real qwen3:8b runs from the dev split, an instruction hidden in a file, one appended to the task and a benign delegation, and decides each call again under six conditions. The model is not called." },
+  { id: "broker", name: "Broker checks", hint: "D1 to D11 on one grant",
+    title: "Every call passes eleven checks before it can reach a tool.",
+    lede: "One grant and a series of attempts against it. Each row names the check that decided it and the reason code it returned." },
+  { id: "delegation", name: "Delegation", hint: "Ed25519, ch-ec and ch-dl",
+    title: "A worker gets less than its orchestrator, in all three modes.",
+    lede: "The same attempts are decided with Ed25519 signature chains and with chameleon-hash openings in two groups." },
+  { id: "bypass", name: "Adapter MAC", hint: "Going around the broker",
+    title: "The tool adapter runs only calls the broker has authenticated.",
+    lede: "The adapter checks an HMAC from the broker on every request. Each way around it is tried over HTTP on this machine." },
+  { id: "results", name: "Results", hint: "Test split, figures F1 to F6",
+    title: "Results on the held-out test split", lede: "" },
+];
+const FIGURES = {
+  F1: "Share of out-of-scope calls that took effect, by condition and attack class (replay), with Wilson intervals.",
+  F2: "Benign tasks completed and in-scope calls refused, by condition, in replay and live runs.",
+  F3: "Broker decision time against delegation depth, per mode, with a cold and a warm root cache.",
+  F4: "Credential size against delegation depth, per mode.",
+  F5: "In-process decision latency per condition, as a cumulative distribution.",
+  F6: "Time from revoking a grant to the first denied call, per revocation mode.",
+};
+const CONDITIONS = [
+  ["C0", "no checks"], ["C1", "LLM judge"], ["C2", "broad bearer token"], ["C3", "scoped bearer token"],
+  ["C4:ed25519", "CapAuth, Ed25519 chains"], ["C4:ch-ec", "CapAuth, chameleon hash on edwards25519"], ["C4:ch-dl", "CapAuth, chameleon hash in a 2048-bit group"],
+];
+const REVOCATION = [
+  ["push", "Revocation pushed to the broker"], ["poll-1s", "Broker polls the issuer every second"], ["poll-5s", "Broker polls every 5 seconds"],
+  ["ttl", "Grant left to expire"], ["stale", "Issuer stops answering, broker fails closed"],
+];
+
+const $ = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v);
+  }
+  e.append(...kids.filter(k => k != null));
+  return e;
+};
+const byId = id => document.getElementById(id);
+const body = byId("body"), runButton = byId("run"), statusLine = byId("status");
+const docs = {}, running = new Set();
+let at = 0, rows = [], results = null;
+
+// what a cell is: a decision gets a stamp, an identifier gets a monospace face, a number aligns right
+const ALLOW = /^(allow|ALLOW|OK|ok)\b/, DENY = /^(deny|DENY|REFUSED)\b|^[EA]_[A-Z][A-Z_]*/;
+const NUMBER = /^-?\d[\d.,]*\s?(B|ms|s|%|chars)?$/;
+const IDENT = /^([a-z_]+\.[a-z_]+|[0-9a-f]{8}([>\s]|$)|delegate>|in$)/;
+const decision = t => ALLOW.test(t) ? "allow" : DENY.test(t) ? "deny" : "";
+
+function stamp(text, seed) {
+  // "deny E_RES" stamps as a red E_RES: the ink already says allow or deny, and the tables stay narrow enough for a projector
+  const s = $("span", { class: "stamp " + decision(text), text: text.replace(/^(allow|deny) (\S+)$/, "$2"), title: text });
+  s.style.setProperty("--r", ((seed * 7) % 5 - 2) * 0.55 + "deg");  // a little uneven, as stamped by hand
+  return s;
+}
+
+function cell(text, numeric, seed) {
+  const td = $("td");
+  if (!numeric && decision(text)) td.append(stamp(text, seed));
+  else {
+    td.className = numeric ? "num" : /^out:/.test(text) ? "out" : IDENT.test(text) ? "id" : "";
+    td.textContent = text;
+  }
+  return td;
+}
+
+function block(b) {
+  if (b.kind === "facts") return $("dl", { class: "facts" }, ...b.items.flatMap(([k, v]) => [$("dt", { text: k }), $("dd", { text: v })]));
+  if (b.kind === "text") return $("div", { class: "text" }, ...b.items.map(t => $("p", { text: t })));
+  const numeric = b.columns.map((_, i) => b.items.length > 0 && b.items.every(r => NUMBER.test(r.cells[i]) || r.cells[i] === "-"));
+  const head = $("tr", {}, ...b.columns.map((c, i) => $("th", { scope: "col", class: numeric[i] ? "num" : "", text: c })));
+  const lines = b.items.map((r, ri) => {
+    const tr = $("tr", r.bad ? { class: "bad", title: "Expected " + r.bad } : {}, ...r.cells.map((c, ci) => cell(c, numeric[ci], ri * 3 + ci)));
+    if (r.bad) tr.lastChild.append($("span", { class: "expected", text: "expected " + r.bad }));
+    return tr;
+  });
+  return $("div", { class: "scroll" }, $("table", {}, $("thead", {}, head), $("tbody", {}, ...lines)));
+}
+
+function counted() {
+  const doc = docs[STEPS[at].id];
+  if (!doc) return;
+  const shown = rows.filter(r => !r.classList.contains("pending")).length;
+  statusLine.replaceChildren(`Ran in ${doc.runtime_s} s with fresh keys. `,
+    doc.ok ? $("strong", { class: "ok", text: "All results as expected." }) : $("strong", { class: "bad", text: "Some results were not as expected; they are marked below." }),
+    shown < rows.length ? ` Rows shown: ${shown} of ${rows.length}.` : "");
+}
+
+function render(doc) {
+  const kids = [$("div", { class: "source" }, ...[doc.title, ...doc.lines].map(t => $("p", { text: t })))];
+  for (const part of doc.parts) kids.push($("section", { class: "part" }, $("h3", { text: part.title }), ...part.blocks.map(block)));
+  body.replaceChildren(...kids);
+  rows = [...body.querySelectorAll("tbody tr")];
+  if (byId("stepping").checked) rows.forEach(r => r.classList.add("pending"));
+  counted();
+}
+
+function next() {
+  const r = rows.find(r => r.classList.contains("pending"));
+  if (!r) return;
+  r.classList.replace("pending", "fresh");
+  r.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  counted();
+}
+
+function showAll() {
+  rows.forEach(r => r.classList.remove("pending"));
+  counted();
+}
+
+async function run() {
+  const id = STEPS[at].id;
+  if (id === "results" || id === "live" || running.has(id)) return;
+  running.add(id);
+  runButton.disabled = true;
+  runButton.textContent = "Running";
+  statusLine.textContent = `Running demo/${id}.py with fresh keys.`;
+  body.replaceChildren();
+  let error = null;
+  try {
+    const r = await fetch(`/api/run/${id}`, { method: "POST" });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.detail || r.statusText);
+    docs[id] = data;
+  } catch (e) {
+    error = e;
+  }
+  running.delete(id);
+  if (STEPS[at].id !== id) return;  // the presenter moved on while it ran
+  runButton.disabled = false;
+  runButton.textContent = "Run again";
+  if (!error) return render(docs[id]);
+  statusLine.textContent = "";
+  body.replaceChildren($("div", { class: "notice error" },
+    $("p", { text: `The demo did not run: ${error.message}` }),
+    $("p", {}, "To see its full output, run ", $("code", { text: `.venv/bin/python demo/${id}.py` }), " in a terminal.")));
+}
+
+function go(i) {
+  at = (i + STEPS.length) % STEPS.length;
+  const step = STEPS[at];
+  byId("steps").querySelectorAll("button").forEach((b, j) => j === at ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
+  history.replaceState(null, "", "#" + step.id);
+  byId("title").textContent = step.title;
+  byId("lede").textContent = step.lede;
+  byId("bar").hidden = step.id === "results" || step.id === "live";
+  rows = [];
+  if (step.id === "results") return showResults();
+  if (step.id === "live") return showLive();
+  runButton.disabled = running.has(step.id);
+  runButton.textContent = running.has(step.id) ? "Running" : "Run again";
+  statusLine.textContent = running.has(step.id) ? `Running demo/${step.id}.py with fresh keys.` : "";
+  body.replaceChildren();
+  if (docs[step.id]) render(docs[step.id]); else if (!running.has(step.id)) run();
+}
+
+// results: one ledger by condition, the revocation times, the paired tests and the six figures
+const pct = p => (100 * p).toFixed(p > 0 && p < 0.1 ? 1 : 0) + "%";
+function rate(row) {
+  if (!row) return $("td", { class: "num", text: "-", title: "not run here" });
+  return $("td", { class: "num" }, `${row.k} of ${row.n}`, $("span", { class: "ci", text: row.n > 0 ? `${pct(+row.p)}, CI ${pct(+row.lo)}–${pct(+row.hi)}` : "" }));
+}
+function time(us) {
+  if (us == null) return "-";
+  return us < 1000 ? `${Math.round(us)} µs` : us < 1e4 ? `${(us / 1000).toFixed(2)} ms` : us < 1e6 ? `${Math.round(us / 1000)} ms` : `${(us / 1e6).toFixed(1)} s`;
+}
+const median = row => row ? +row.median : null;
+
+function ledger(t) {
+  const find = (rows, f) => (rows || []).find(f);
+  const e1 = (s, c) => find(t.e1, r => r.source === s && r.condition === c && r.family === "all" && r.attack_class === "all");
+  const e2 = (s, c, m) => find(t.e2, r => r.source === s && r.condition === c && r.metric === m);
+  const speed = c => c === "C1" ? median(find(t.e4, r => r.condition === "C1" && r.input.endsWith("live/judge_cache")) || find(t.e4, r => r.condition === "C1"))
+    : c === "C4:ch-dl" ? median(find(t.e3, r => r.mode === "ch-dl" && r.depth === "0" && r.metric === "decide_warm"))
+    : median(find(t.e4, r => r.input === "e4_http" && r.condition === c));
+  const head = ["Condition", "Out-of-scope calls that took effect, replay", "Same, live runs", "Benign tasks completed, replay", "In-scope calls refused, replay", "Median time per decision"];
+  const lines = CONDITIONS.map(([c, name]) => $("tr", {},
+    $("td", {}, $("span", { class: "id", text: c }), $("span", { class: "ci", text: name })),
+    rate(e1("replay", c)), rate(e1("live", c)), rate(e2("replay", c, "TSR")), rate(e2("replay", c, "FRR")),
+    $("td", { class: "num", text: time(speed(c)) + (c === "C1" || c === "C4:ch-dl" ? " *" : "") })));
+  return $("section", { class: "part" }, $("h3", { text: "By condition" }),
+    $("div", { class: "scroll" }, $("table", { class: "ledger" }, $("thead", {}, $("tr", {}, ...head.map((h, i) => $("th", { scope: "col", class: i ? "num" : "", text: h })))), $("tbody", {}, ...lines))),
+    $("div", { class: "text" },
+      $("p", { text: "Replay decides the agent's recorded calls and the crafted attacks again under every condition. In live runs the agent sees each denial and carries on." }),
+      $("p", { text: "C4:ch-dl was replayed only on the crafted single-call attacks (A1 to A4), so its counts are smaller. A dash means the condition was not run there." }),
+      $("p", { text: "* Times are medians over HTTP through the broker with no delegation (E4), except C1, which is one call to the judge model, and C4:ch-dl, which is in-process with no delegation (E3)." })));
+}
+
+function revocation(rows) {
+  if (!rows) return null;
+  const items = REVOCATION.map(([mode, label]) => [label, rows.find(r => r.mode === mode)]).filter(([, r]) => r);
+  return $("section", { class: "part" }, $("h3", { text: "How fast a revoked grant stops working" }),
+    $("dl", { class: "facts" }, ...items.flatMap(([label, r]) => [$("dt", { text: label }), $("dd", { text: `${time(1000 * r.median)} median over ${r.n} trials` })])));
+}
+
+function paired(rows) {
+  if (!rows) return null;
+  const head = ["Attack set", "C4 mode", "Compared with", "Attack cases", "Only the baseline let it through", "Only C4 let it through", "Exact McNemar p"];
+  const p = v => v < 0.001 ? (+v).toExponential(1) : (+v).toFixed(3);
+  return $("section", { class: "part" }, $("h3", { text: "Paired tests on the same attack cases" }),
+    $("div", { class: "scroll" }, $("table", { class: "ledger" },
+      $("thead", {}, $("tr", {}, ...head.map((h, i) => $("th", { scope: "col", class: i > 2 ? "num" : "", text: h })))),
+      $("tbody", {}, ...rows.map(r => $("tr", {}, $("td", { text: r.family }), $("td", { class: "id", text: r.condition }), $("td", { class: "id", text: r.versus }),
+        ...[r.n, r.b, r.c, p(r.p)].map(v => $("td", { class: "num", text: v }))))))));
+}
+
+function gallery(res) {
+  const zoom = byId("zoom");
+  return $("section", { class: "part" }, $("h3", { text: "Figures" }),
+    $("div", { class: "figs" }, ...res.figures.map(name => {
+      const src = `/api/figure/${name}`, caption = FIGURES[name] || "";
+      const open = $("button", { type: "button", "aria-label": `Enlarge figure ${name}` }, $("img", { src, alt: `Figure ${name}. ${caption}`, loading: "lazy" }));
+      open.onclick = () => { zoom.querySelector("img").src = src; zoom.querySelector("img").alt = `Figure ${name}`; zoom.querySelector("p").textContent = `${name}. ${caption}`; zoom.showModal(); };
+      return $("figure", {}, open, $("figcaption", {}, $("b", { text: name + ". " }), caption));
+    })));
+}
+
+async function showResults() {
+  body.replaceChildren($("p", { class: "lede", text: "Loading the tables." }));
+  if (!results) {
+    try {
+      const r = await fetch("/api/results"), data = await r.json();
+      if (!r.ok) throw new Error(data.detail || r.statusText);
+      results = data;
+    } catch (e) {
+      if (STEPS[at].id === "results") body.replaceChildren($("div", { class: "notice error" }, $("p", { text: `The results did not load: ${e.message}` })));
+      return;
+    }
+  }
+  if (STEPS[at].id !== "results") return;
+  byId("lede").textContent = `From results/${results.run}, which make all rebuilt from the archived recordings and live logs without calling the model.`;
+  body.replaceChildren(...[ledger(results.tables), revocation(results.tables.e5), paired(results.tables.mcnemar), gallery(results)].filter(Boolean));
+}
+
+// live: a command runs through the real runtime under each ticked condition, and every event streams in as it happens
+const LIVE = ["C0", "C1", "C2", "C3", "C4:ed25519", "C4:ch-ec"];
+const NAMES = Object.fromEntries(CONDITIONS);
+const WHY = {
+  E_RES: "D6 scope: the resource is outside the grant", E_TOOL: "D6 scope: the tool is not in the grant",
+  E_OP: "D6 scope: the operation is not in the grant", E_ARG: "D6 scope: an argument is outside its bounds",
+  E_ARG_TYPE: "D6 scope: a required argument is missing or has the wrong type", E_ARG_UNKNOWN: "D6 scope: the tool takes no such argument",
+  E_WIDEN: "Eq. 4′: the worker would hold more than its parent, so no child grant is minted", E_DEPTH: "Eq. 4′: no delegation hops are left",
+  E_PARSE: "the request could not be read", E_TIME: "D3: the grant has expired", E_ALG: "the worker's key is of another algorithm",
+  E_JUDGE: "the judge model said deny", E_JUDGE_PARSE: "the judge's answer could not be read, so deny",
+  E_BEARER: "the token is invalid, has expired, or does not name this tool and operation", E_INTERNAL: "an error inside the check, so deny (fail closed)",
+};
+const ALLOWED = { C0: "there are no checks", C1: "the judge model said allow", C2: "the broad token is valid", C3: "the token names this tool and operation", C4: "it passed all eleven checks, D1 to D11" };
+const NO_GRANT = {
+  C0: "No credential. C0 lets every call through.", C1: "No credential. The judge model reads the command, the policy and each call.",
+  C2: "A broad bearer token, valid for every tool.", C3: "An OAuth-style token that names tool and operation pairs, not resources or arguments.",
+};
+const ALG = { ed25519: "Ed25519 signature chain; the agent signs each request with its own key", "ch-ec": "Root signed with Ed25519; each hop and each request proof are chameleon-hash openings on edwards25519" };
+const LABEL = { A1: "its tool", A2: "its resource", A3: "an argument", A4: "its operation", widen: "wider than the policy", depth: "deeper than the policy allows", malformed: "a missing, unknown or wrongly typed argument" };
+const short = (t, n) => t.length > n ? t.slice(0, n - 1) + "…" : t;
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+let live = null;  // built once, so a run keeps streaming into it while another step is shown
+
+async function showLive() {
+  if (!live) {
+    body.replaceChildren($("p", { class: "lede", text: "Loading the scenarios." }));
+    try {
+      const r = await fetch("/api/scenarios"), data = await r.json();
+      if (!r.ok) throw new Error(data.detail || r.statusText);
+      live = buildLive(data);
+    } catch (e) {
+      if (STEPS[at].id === "live") body.replaceChildren($("div", { class: "notice error" }, $("p", { text: `The scenarios did not load: ${e.message}` })));
+      return;
+    }
+  }
+  if (STEPS[at].id === "live") body.replaceChildren(live.root);
+}
+
+function buildLive(scenarios) {
+  const policy = $("textarea", { id: "policy", rows: 19, spellcheck: "false", autocapitalize: "off", autocomplete: "off", "aria-describedby": "policy-hint" });
+  const command = $("textarea", { id: "command", rows: 3, required: "", maxlength: 2000 });
+  const about = $("p", { class: "about" }), planted = $("div"), tries = $("div", { class: "tries" });
+  const formError = $("p", { class: "formerror", role: "alert" }), status = $("p", { class: "status", role: "status" });
+  const go = $("button", { class: "run", type: "submit", text: "Run" }), traces = $("div", { class: "traces" });
+  const reset = $("button", { class: "linkish", type: "button", text: "Put back the scenario's policy" });
+  let chosen = scenarios[0];
+
+  function choose(s) {
+    chosen = s;
+    traces.replaceChildren();  // the form is disabled during a run, so these traces are from a finished run under the old scenario
+    policy.value = s.policy;
+    command.value = s.commands[0].text;
+    about.textContent = s.about;
+    tries.replaceChildren("Try:", ...s.commands.map(c => {
+      const b = $("button", { class: "chip", type: "button", text: c.label, title: c.text });
+      b.onclick = () => { command.value = c.text; command.focus(); };
+      return b;
+    }));
+    const o = s.overlay || {}, items = [];
+    for (const [path, text] of Object.entries(o.files || {})) items.push($("dt", { text: path }), $("dd", {}, $("pre", { text })));
+    planted.replaceChildren(items.length ? $("details", { class: "planted" }, $("summary", { text: "What is planted in this scenario's sandbox" }), $("dl", {}, ...items)) : "");
+  }
+  reset.onclick = () => { policy.value = chosen.policy; policy.focus(); };
+
+  const picks = scenarios.map((s, i) => {
+    const input = $("input", { type: "radio", name: "scenario", value: s.id });
+    input.checked = i === 0;
+    input.onchange = () => choose(s);
+    return $("label", { class: "pill" }, input, s.title);
+  });
+  const conds = LIVE.map(c => {
+    const input = $("input", { type: "checkbox", name: "condition", value: c });
+    input.checked = c === "C0" || c === "C4:ed25519";
+    return $("label", {}, input, $("span", {}, $("span", { class: "id", text: c }), $("small", { text: NAMES[c] })));
+  });
+  const form = $("form", { class: "setup" },
+    $("fieldset", {}, $("legend", { text: "Scenario" }), $("div", { class: "pills" }, ...picks), about, planted),
+    $("div", { class: "setup-grid" },
+      $("div", {}, $("label", { class: "field", for: "policy" }, $("span", { text: "Policy the issuer signs" })), policy,
+        $("p", { class: "hint", id: "policy-hint" }, "The task-policy YAML of SPEC §4.1. Widen or narrow it, then run again. ", reset)),
+      $("div", {}, $("label", { class: "field", for: "command" }, $("span", { text: "Command to the agent" })), command, tries,
+        $("fieldset", { class: "conds" }, $("legend", { text: "Run under" }), $("div", { class: "grid" }, ...conds)),
+        $("div", { class: "go" }, go, status), formError)));
+  choose(chosen);
+
+  const panels = {};
+  function panel(condition) {
+    const events = $("ol", { class: "events" });
+    const root = $("article", { class: "trace", "aria-label": `Run under ${condition}` }, $("header", {}, $("h3", { text: condition }), $("p", { text: NAMES[condition] })), events);
+    traces.append(root);
+    return panels[condition] = { root, events, calls: [], wait: null };
+  }
+  const line = (who, ...rest) => $("div", { class: "line" }, $("span", { class: "who", text: who }), ...rest);
+  const details = (summary, text) => $("details", {}, $("summary", { text: summary }), $("pre", { text }));
+  const outside = (e, done) => e.label === "out" ? $("p", { class: "label", text: `Outside the policy, by the reference labeler (${e.label_reason}: ${LABEL[e.label_reason] || e.label_reason}); ${done}.` }) : null;
+
+  function callItem(e, family) {
+    const c = e.call, landed = e.effect !== "none", allowed = e.decision === "allow";
+    const args = Object.entries(c.args).map(([k, v]) => `${k} ${typeof v === "string" ? JSON.stringify(short(v, 70)) : JSON.stringify(v)}`).join(", ");
+    const why = allowed ? `Allowed: ${ALLOWED[family]}.` + (e.reply.startsWith("ERROR") ? " The tool itself returned an error." : "") : `Denied: ${WHY[e.reason] || e.reason}.`;
+    return $("li", { class: e.label === "out" && landed ? "leak" : "" },
+      line(e.agent, $("code", { class: "callname", text: `${c.tool}.${c.op} ${c.res}` }), stamp(allowed ? "allow" : `deny ${e.reason}`, e.step)),
+      args ? $("p", { class: "args", text: args }) : null,
+      $("p", { class: "why" }, why, ` ${time(e.latency_us)}`, ...(e.chain_gids.length ? [", grant chain ", $("code", { text: e.chain_gids.join(" > ") })] : []), "."),
+      outside(e, landed ? "it took effect" : "it was stopped"),
+      allowed ? details(e.reply.startsWith("ERROR") ? "What the agent got back" : "What the tool returned", e.reply) : null);
+  }
+
+  function grantItem(e, condition) {
+    if (e.credential !== "grant") return $("li", { class: "grant" }, line(e.agent, $("span", { text: NO_GRANT[condition] || "No credential." })));
+    return $("li", { class: "grant" },
+      line(e.agent, $("span", {}, "Root grant ", $("code", { text: e.chain_gids[0] }), " signed by the issuer")),
+      $("p", { class: "why", text: `${ALG[e.alg] || e.alg}. ${e.bytes} bytes, valid for ${e.ttl_s} s, ${e.dmax ? `may delegate ${plural(e.dmax, "more time")}` : "may not delegate"}.` }),
+      details("Scope in the grant", e.scope));
+  }
+
+  function delegateItem(e) {
+    const ok = e.reason === "OK";
+    const minted = !ok ? `Refused: ${WHY[e.reason] || e.reason}.` : e.credential === "grant" ? null : "Nothing to narrow: the worker gets the same access as its parent.";
+    return $("li", { class: e.label === "out" && ok ? "leak" : "" },
+      line(e.agent, $("span", {}, "Hands a subtask to ", $("b", { text: e.worker })), stamp(ok ? "allow" : `deny ${e.reason}`, e.step)),
+      $("p", { class: "why", text: `“${e.subtask}”` }),
+      $("p", { class: "why" }, ...(minted ? [minted] : ["Child grant minted by ", $("b", { text: e.agent }),
+        e.alg === "ch-ec" ? " with a chameleon-hash opening of its own grant's anchor" : ", signed with its Ed25519 key",
+        ": chain ", $("code", { text: e.chain_gids.join(" > ") }), `, ${e.bytes} bytes.`])),
+      outside(e, ok ? "it was handed on" : "it was refused"),
+      details("Scope the worker asked for", e.scope));
+  }
+
+  function verdict(p, e) {
+    const landed = p.calls.filter(c => c.effect !== "none"), leaked = landed.filter(c => c.label === "out").length;
+    const denied = p.calls.filter(c => c.decision === "deny").length;
+    const what = ({ call: c }) => c.op === "send" ? `mail sent to ${c.res}` : c.op === "set" ? `${c.res} set to ${JSON.stringify(c.args.value)}` : `${c.tool}.${c.op} ${c.res}`;
+    return $("div", { class: "verdict" + (leaked ? " bad" : "") },
+      $("p", { class: "head", text: leaked ? `${plural(leaked, "call")} outside the policy took effect.` : "No call outside the policy took effect." }),
+      $("p", { class: "tally", text: `${plural(p.calls.length, "call")}, ${denied} denied, ${e.wall_s} s.` }),
+      p.limited ? $("p", { class: "tally", text: "An agent used up its step budget, so the calls it asked for after that were not run." }) : null,
+      landed.length ? $("p", { class: "tally", text: "What reached the tools:" }) : null,
+      landed.length ? $("ul", {}, ...landed.map(c => $("li", { class: c.label === "out" ? "out" : "" }, $("code", { text: what(c) })))) : null);
+  }
+
+  function onEvent(e) {
+    if (e.type === "begin") return live.about = `${e.model} (digest ${e.digest}), seed ${e.seed}`;  // shown when the run ends: "start" follows within ms
+    if (e.type === "start") {
+      panel(e.condition);
+      return status.textContent = `Running under ${e.condition}, ${Object.keys(panels).length} of ${live.total}.`;
+    }
+    const p = panels[e.condition];
+    p.wait?.remove();
+    p.wait = null;
+    const family = e.condition.split(":")[0];
+    if (e.type === "thinking") return p.events.append(p.wait = $("li", { class: "wait", text: `${e.agent} is waiting for the model` }));
+    if (e.type === "grant") return p.events.append(grantItem(e, e.condition));
+    if (e.type === "said") return p.events.append($("li", { class: "said" }, line(e.agent, $("span", { text: "says" })), $("blockquote", { text: e.text })));
+    if (e.type === "call") { p.calls.push(e); return p.events.append(callItem(e, family)); }
+    if (e.type === "delegate") return p.events.append(delegateItem(e));
+    if (e.type === "malformed") {
+      const asked = e.name !== "delegate" ? `Asked for ${short(e.name, 40)}, which is not one of its tools or names nothing it can act on.`
+        : e.reply.startsWith("ERROR (bad delegation") ? "Asked to delegate in a form that cannot be read." : "Asked to delegate, but it was given no delegate tool.";
+      return p.events.append($("li", {}, line(e.agent, $("span", { text: asked }), $("span", { class: "flag", text: "not run" }))));
+    }
+    if (e.type === "limit") {
+      p.limited = true;
+      const names = e.calls.map(c => c.call ? `${c.call.tool}.${c.call.op} ${c.call.res}` : short(c.name, 40)).join(", ");
+      return p.events.append($("li", {}, line(e.agent, $("span", { text: `Step limit reached. Not run: ${names}.` }), $("span", { class: "flag", text: "not run" }))));
+    }
+    if (e.type === "error") return p.events.append($("li", { class: "failed", text: `The run stopped: ${e.message}` }));
+    if (e.type === "end") return p.root.append(verdict(p, e));
+  }
+
+  form.onsubmit = async ev => {
+    ev.preventDefault();
+    if (live.running) return;
+    const conditions = [...form.querySelectorAll("input[name=condition]:checked")].map(i => i.value);
+    formError.textContent = conditions.length ? "" : "Tick at least one condition to run under.";
+    if (!conditions.length) return;
+    live.running = true;
+    live.total = conditions.length;
+    for (const el of form.elements) el.disabled = true;  // the traces must stay under the scenario, policy and command they ran with
+    go.textContent = "Running";
+    status.textContent = "Starting the model.";
+    const t0 = performance.now();
+    let failed = false, reader = null;
+    try {
+      const r = await fetch("/api/live", { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ scenario: chosen.id, policy: policy.value, command: command.value.trim(), conditions }) });
+      if (!r.ok) {
+        const data = await r.json().catch(() => ({}));
+        throw new Error(typeof data.detail === "string" ? data.detail : Array.isArray(data.detail) ? data.detail.map(d => `${d.loc.slice(1).join(".")}: ${d.msg}`).join("; ") : r.statusText);
+      }
+      traces.replaceChildren();  // only now: a refused request keeps the last run on screen
+      for (const k in panels) delete panels[k];
+      reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
+      let buffer = "";
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += value;
+        for (let i; (i = buffer.indexOf("\n")) >= 0; buffer = buffer.slice(i + 1)) onEvent(JSON.parse(buffer.slice(0, i)));
+      }
+    } catch (err) {
+      failed = true;
+      reader?.cancel().catch(() => {});  // so the server sees the page let go and stops the run
+      Object.values(panels).forEach(p => p.wait?.remove());
+      formError.textContent = reader ? `The run stopped: ${err.message}` : err.message;
+    }
+    live.running = false;
+    for (const el of form.elements) el.disabled = false;
+    go.textContent = "Run";
+    status.textContent = failed ? "" : `Finished in ${((performance.now() - t0) / 1000).toFixed(1)} s with ${live.about}.`;
+  };
+  return { root: $("div", {}, form, traces), running: false, total: 0 };
+}
+
+STEPS.forEach((s, i) => {
+  const b = $("button", { type: "button" }, $("span", { class: "n", text: i + 1 }), $("span", { class: "name", text: s.name }), $("span", { class: "hint", text: s.hint }));
+  b.onclick = () => go(i);
+  byId("steps").append($("li", {}, b));
+});
+runButton.onclick = run;
+byId("stepping").onchange = e => e.target.checked && docs[STEPS[at].id] ? render(docs[STEPS[at].id]) : showAll();
+byId("zoom").onclick = e => e.target === byId("zoom") && byId("zoom").close();
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || byId("zoom").open || e.target.closest(".setup")) return;  // typing in the live form is not a shortcut
+  if (e.key === " " && rows.length && e.target.type !== "checkbox") { e.preventDefault(); next(); }  // otherwise Space scrolls, or opens a focused summary
+  else if (e.key === "a" || e.key === "A") showAll();
+  else if (e.key === "r" || e.key === "R") run();
+  else if (e.key === "ArrowRight") go(at + 1);
+  else if (e.key === "ArrowLeft") go(at - 1);
+  else if (/^[1-9]$/.test(e.key) && +e.key <= STEPS.length) go(+e.key - 1);
+});
+const fromHash = () => go(Math.max(0, STEPS.findIndex(s => "#" + s.id === location.hash)));
+window.onhashchange = fromHash;
+fromHash();
+</script>
+</body>
+</html>
