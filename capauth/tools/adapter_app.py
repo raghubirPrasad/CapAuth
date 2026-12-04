@@ -34,9 +34,10 @@ def sign(key: bytes, call: dict, ts: int) -> tuple[str, bytes]:
 class Adapter:
     """One instance serves one sandbox; which sandbox that is never travels in a request."""
 
-    def __init__(self, root: Path, key: bytes, clock: Callable[[], int], log_effect: Callable[[dict], None] = lambda e: None):
+    def __init__(self, root: Path, key: bytes, clock: Callable[[], int], log_effect: Callable[[dict], None] = lambda e: None,
+                 nonce_db_path: str | Path | None = None):
         self.root, self._key, self._clock, self._log = root, key, clock, log_effect
-        self._rids = NonceCache(2 * MAX_AGE_MS)
+        self._rids = NonceCache(2 * MAX_AGE_MS, nonce_db_path, namespace="adapter")
 
     def _refuse(self, header: str | None, body: bytes) -> tuple[str | None, dict]:
         if not header:
@@ -55,8 +56,11 @@ class Adapter:
         now = self._clock()
         if abs(now - ts) > MAX_AGE_MS:
             return "A_STALE", {}
-        if not self._rids.check_and_insert(rid, now):
-            return "A_REPLAY", {}
+        try:
+            if not self._rids.check_and_insert(rid, now):
+                return "A_REPLAY", {}
+        except Exception:
+            return "A_INTERNAL", {}
         return None, call
 
     def exec(self, header: str | None, body: bytes) -> dict:

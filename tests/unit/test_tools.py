@@ -84,6 +84,28 @@ def test_a_replayed_mac_is_refused_for_as_long_as_its_timestamp_is_fresh(tmp_pat
     assert adapter.exec(header, body)["error"] == "A_REPLAY"
 
 
+def test_adapter_replay_state_survives_adapter_recreation(tmp_path):
+    clock, effects = Clock(), []
+    root, db = sandbox.build(tmp_path / "sb"), tmp_path / "adapter.sqlite3"
+    call = {"tool": "config", "op": "set", "res": "app.theme", "args": {"value": "dark"}}
+    header, body = sign(KEY, call, clock.t)
+    first = Adapter(root, KEY, clock, effects.append, nonce_db_path=db)
+    assert first.exec(header, body)["error"] is None
+    restarted = Adapter(root, KEY, clock, effects.append, nonce_db_path=db)
+    assert restarted.exec(header, body)["error"] == "A_REPLAY"
+    assert len(effects) == 2 and effects[1]["effect"] == "none"
+
+
+def test_adapter_nonce_store_failure_fails_closed(tmp_path):
+    effects = []
+    adapter = Adapter(sandbox.build(tmp_path / "sb"), KEY, Clock(), effects.append)
+    adapter._rids.check_and_insert = lambda rid, t: (_ for _ in ()).throw(OSError("store unavailable"))
+    call = {"tool": "config", "op": "set", "res": "app.theme", "args": {"value": "dark"}}
+    result = adapter.exec(*sign(KEY, call, 1_767_225_600_000))
+    assert result["error"] == "A_INTERNAL" and result["effect"] == "none"
+    assert len(effects) == 1 and effects[0]["effect"] == "none"
+
+
 def test_config_and_outbox(run):
     assert run("config", "get", "app.theme") == ("read", '"light"')
     assert run("config", "set", "app.theme", value="dark") == ("write", "ok") and run("config", "get", "app.theme") == ("read", '"dark"')

@@ -1,5 +1,6 @@
 """C4: the capability broker. Eq. 3′ at check, Eq. 4′ at delegation."""
 from collections.abc import Callable
+from pathlib import Path
 
 from ..broker.decide import Decision, RootCache, TrustConfig, decide
 from ..broker.nonce_cache import NonceCache
@@ -16,13 +17,14 @@ ANY_SCOPE = [{"tool": tool, "op": op, "res": {}, "args": {}} for tool, op in OPS
 
 class CapabilityBroker(Enforcer):
     def __init__(self, broker_id, clock, issuer: Issuer, trust: TrustConfig, alg: str,
-                 view: Callable[[int], RevocationView | None], nonce_window_ms: int = 120_000, permissive: bool = False):
+                 view: Callable[[int], RevocationView | None], nonce_window_ms: int = 120_000, permissive: bool = False,
+                 nonce_db_path: str | Path | None = None):
         super().__init__(broker_id, clock)
         if nonce_window_ms < 2 * trust.skew_ms:
             raise ValueError("a nonce must outlive every timestamp it could be replayed under")
         self.alg, self.name = alg, f"C4:{alg}" + (":permissive" if permissive else "")
         self._issuer, self._trust, self._view, self._permissive = issuer, trust, view, permissive
-        self._nonces, self._roots = NonceCache(nonce_window_ms), RootCache()
+        self._nonces, self._roots = NonceCache(nonce_window_ms, nonce_db_path, namespace=f"broker:{broker_id}"), RootCache()
 
     def provision(self, policy, agent) -> Credential:
         now = self.clock()

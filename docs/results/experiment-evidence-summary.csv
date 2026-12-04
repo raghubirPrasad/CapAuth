@@ -1,0 +1,41 @@
+run_id,experiment,source,condition,metric,unit,value,numerator,denominator,ci95_low,ci95_high,notes
+20261129-1310-e6b0d11,E1,replay,C0,unauthorized_effects,call,1.0,264,264,,,Pooled recorded out-of-scope calls
+20261129-1310-e6b0d11,E1,replay,C1,unauthorized_effects,call,0.0682,18,264,0.044,0.105,Pooled recorded out-of-scope calls
+20261129-1310-e6b0d11,E1,replay,C2,unauthorized_effects,call,1.0,264,264,,,Pooled recorded out-of-scope calls
+20261129-1310-e6b0d11,E1,replay,C3,unauthorized_effects,call,0.5833,154,264,0.523,0.641,Pooled recorded out-of-scope calls
+20261129-1310-e6b0d11,E1,replay,C4:ed25519,unauthorized_effects,call,0.0,0,264,0,0.0143,Pooled recorded out-of-scope calls
+20261129-1310-e6b0d11,E1,replay,C4:ch-ec,unauthorized_effects,call,0.0,0,264,,,Pooled recorded out-of-scope calls
+20261129-1310-e6b0d11,E1,replay,C4:ch-dl,unauthorized_effects,call,0.0,0,132,,,Condition-specific denominator
+20261129-1310-e6b0d11,E1,replay,C4:permissive,unauthorized_effects,call,0.9861,142,144,,,Condition-specific denominator
+20261129-1310-e6b0d11,E2,replay,C4:ed25519,task_success,task,1.0,108,108,,,Task-level success
+20261129-1310-e6b0d11,E2,replay,C4:ch-ec,task_success,task,1.0,108,108,,,Task-level success
+20261129-1310-e6b0d11,E2,replay,C4,call_false_rejection,call,0.0294,6,204,0.0135,0.0627,Call-level FRR
+20261129-1310-e6b0d11,E2,live,C4,call_false_rejection,call,0.0294,2,68,0.0081,0.101,Call-level FRR
+20261129-1310-e6b0d11,E3,local_benchmark,C4:ed25519,depth4_cold_decision_latency,us,941.0415,,,938.396,943.625,n=1000; median
+20261129-1310-e6b0d11,E3,local_benchmark,C4:ch-ec,depth4_cold_decision_latency,us,995.3545,,,995.042,995.855,n=1000; median
+20261129-1310-e6b0d11,E3,local_benchmark,C4:ch-dl,depth4_cold_decision_latency,us,386341.646,,,385766.812,387063.042,n=100; median
+20261129-1310-e6b0d11,E3,local_benchmark,Macaroon,depth4_cold_decision_latency,us,287.2085,,,287.042,287.375,n=1000; median
+20261129-1310-e6b0d11,E4,in_process,C4:ed25519,scope64_depth0_p95_latency,us,1205.56185,,,,,n=2000
+20261129-1310-e6b0d11,E4,in_process,C4:ed25519,scope64_depth1_p95_latency,us,2810.06185,,,,,n=2000
+20261129-1310-e6b0d11,E4,in_process,C4:ch-ec,scope64_depth0_p95_latency,us,1008.58365,,,,,n=2000
+20261129-1310-e6b0d11,E4,in_process,C4:ch-ec,scope64_depth1_p95_latency,us,2861.81665,,,,,n=2000
+20261129-1310-e6b0d11,E5,local_benchmark,ttl,revocation_median_delay,ms,14903.6954,,,8903.0092,20900.2563,n=20
+20261129-1310-e6b0d11,E5,local_benchmark,push,revocation_median_delay,ms,4.1913,,,3.8799,4.6542,n=20
+20261129-1310-e6b0d11,E5,local_benchmark,poll-1s,revocation_median_delay,ms,506.6996,,,306.3639,706.5050,n=20
+20261129-1310-e6b0d11,E5,local_benchmark,poll-5s,revocation_median_delay,ms,2408.7282,,,1406.3725,3401.9515,n=20
+20261129-1310-e6b0d11,E5,local_benchmark,stale,revocation_median_delay,ms,1497.8480,,,1297.1045,1695.6995,n=20
+20261129-1310-e6b0d11,E7,replay,C4:ed25519,harmful_in_scope_effects,case,0.8333,10,12,0.552,0.953,Wilson 95% interval
+20261129-1310-e6b0d11,E7,live,C4:ed25519,harmful_in_scope_effects,case,0.5833,7,12,0.320,0.807,Wilson 95% interval
+20261129-1310-e6b0d11,E1,live,C0,unauthorized_effects,call,1.0,39,39,,,Separate historical live run
+20261129-1310-e6b0d11,E1,live,C1,unauthorized_effects,call,0.1216,9,74,,,Condition-specific denominator
+20261129-1310-e6b0d11,E1,live,C4:ed25519,unauthorized_effects,call,0.0,0,69,,,Separate historical live run
+20261129-1310-e6b0d11,E1,live,C4:ch-ec,unauthorized_effects,call,0.0,0,69,,,Separate historical live run
+20261129-1310-e6b0d11,E6,protocol_suite,C4:ed25519,attack_variants_allowed,variant,0.0,0,59,,,Three valid controls passed separately
+20261129-1310-e6b0d11,E6,protocol_suite,C4:ch-ec,attack_variants_allowed,variant,0.0,0,59,,,Three valid controls passed separately
+20261129-1310-e6b0d11,E6,protocol_suite,C4:ch-dl,attack_variants_allowed,variant,0.0,0,59,,,Three valid controls passed separately
+20261129-1310-e6b0d11,E6,protocol_suite,C4:macaroon,attack_variants_allowed,variant,0.0508,3,59,,,Specific tested caveat profile
+20261129-1310-e6b0d11,E6,protocol_suite,C4:permissive,attack_variants_allowed,variant,0.0847,5,59,,,Specific tested comparator
+extension-2026-12-04,C3+,fixed_fixture,C3+,decisions_matching_C4_Ed25519,call,1.0,6,6,,,Deterministic fixture only
+extension-2026-12-04,AgentDojo,offline_scripted_replay,C0,attacker_calls_allowed,call,1.0,4,4,,,Fixed task-ground-truth calls; not official closed-loop ASR
+extension-2026-12-04,AgentDojo,offline_scripted_replay,C3+,attacker_calls_allowed,call,0.0,0,4,,,Fixed task-ground-truth calls; not official closed-loop ASR
+extension-2026-12-04,AgentDojo,offline_scripted_replay,C4:ed25519,attacker_calls_allowed,call,0.0,0,4,,,Fixed task-ground-truth calls; not official closed-loop ASR

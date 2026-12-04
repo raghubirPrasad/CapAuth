@@ -1,0 +1,45 @@
+# CapAuth project handover
+
+**Snapshot date:** 4 December 2026 (Asia/Dubai)
+
+**Repository:** `raghubirPrasad/CapAuth`
+
+**Working branch:** `phase2-final-extensions`
+
+The current local and remote tag list contains `prerun-freeze`; it does not contain a `v1.0` tag. Historical release-preparation entries should not be read as confirmation that such a tag was published.
+
+**Base snapshot:** `d70c65df8b23eb9f607ba7734ca102a69423f975` (`origin/main` before this extension sync)
+
+This is the single Git-tracked continuation page for the current CapAuth Phase II work. Read it with [`CLAUDE.md`](../CLAUDE.md), [`docs/PRD.md`](PRD.md), and [`docs/SPEC.md`](SPEC.md). The PRD and SPEC remain the design authorities for the original system; this handover records post-freeze additions and their limits.
+
+## Current state
+
+The branch contains three implementation extensions and a pinned offline benchmark adapter, developed after the frozen historical evaluation:
+
+1. **Resource-qualified C3+ baseline:** an HMAC-authenticated bearer comparator whose policy can be locally narrowed by trusted configuration and whose tool, operation, resource, and typed arguments are checked. It is a controlled comparator, not a complete RFC 8693 implementation.
+2. **Step-up authorization:** optional Ed25519 approval for configured high-impact calls. The signed approval binds the exact call (including resource and arguments), leaf grant ID, principal, expiry, and one-use nonce. The signing key belongs outside the agent and broker; the prototype provides no user-consent interface.
+3. **Persistent replay state:** `NonceCache` can use SQLite for atomic nonce consumption that survives a process restart. In-memory operation remains the default. This is not a distributed or multi-host coordination guarantee.
+4. **AgentDojo offline adapter:** a pinned banking-task fixture replays a small set of ground-truth calls through the authorization conditions. It was run in a separate local environment; that adapter/reproducer is not included in this Git snapshot. It does not run an LLM in a closed loop and is not the official AgentDojo attack-success benchmark.
+
+The implementation entry points are `capauth/enforcers/c3plus.py`, `capauth/stepup.py`, `capauth/broker/app.py`, `capauth/broker/nonce_cache.py`, `capauth/enforcers/c4_capability.py`, and `capauth/tools/adapter_app.py`. Detailed flow and trust assumptions are in [`ARCHITECTURE.md`](ARCHITECTURE.md); numerical outcomes and provenance are in [`VERIFIED_RESULTS.md`](VERIFIED_RESULTS.md).
+
+## Evidence and authorship boundaries
+
+- The E1–E7 run `20261129-1310-e6b0d11` is frozen historical evidence from source commit `e6b0d11b7e5a547f1843b7bbdb8a642cde69aee3`. It was not rerun or changed by the extension work.
+- The C3+ and AgentDojo values are small deterministic fixtures. Step-up and persistent replay findings are scripted/local regression evidence, not user studies or multi-host deployment measurements.
+- The previous engineering worklog records a focused test command with **83 passed and one existing deprecation warning**. Tests were not rerun for this documentation and GitHub sync task.
+- The course requires the team to author and verify report prose and individual contributions. The repository's canonical submission source remains `research_phase2/09_paper/overleaf/main.tex` (local research workspace); do not treat generated text as team-authored.
+- `docs/educational-reference/CapAuth_IEEE_Illustrative_Overleaf.zip` is a separately disclosed AI-generated educational example. It is not submission material.
+
+## Continue safely
+
+1. Check `git status`, branch, upstream, and the latest handover before editing. Keep work on the project branch unless the team explicitly selects another integration path.
+2. Read the relevant PRD/SPEC sections and inspect callers before changing authorization code. Preserve fail-closed behavior, the D1–D11 checks, current canonicalization, and cryptographic validation.
+3. Keep post-freeze measurements separate from the historical E1–E7 run. Do not regenerate the historical result directory, run expensive model evaluation, or claim closed-loop AgentDojo results from scripted fixtures.
+4. Add or update source-linked evidence and a short worklog when a verification is actually performed. Never label an old test result as freshly run.
+5. Preserve the academic boundary in `CLAUDE.md`: independently authored team text is required for any course submission. Use the educational prompt template only for a clearly disclosed learning reference.
+6. Before future commits, run the repository-required Ponytail review and scan staged files for secrets, raw recordings, private conversation exports, model weights, and copyrighted paper PDFs.
+
+## Current limits
+
+The prototype still depends on a trusted policy issuer and broker/adapter boundary. Step-up is not backed by a human approval study, SQLite is local optional persistence, the benchmark adapter is scripted, and no formal end-to-end security proof or general prompt-injection prevention claim is supported. See the results and architecture documents for more detail.

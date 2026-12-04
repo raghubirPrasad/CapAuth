@@ -3,6 +3,14 @@
 Capability broker for tool-using LLM agents (BITS F463 Phase II). What and why: `docs/PRD.md`. How: `docs/SPEC.md`.
 Where the code had to interpret the SPEC: `docs/DECISIONS.md`.
 
+## Current project handover
+
+- [Project handover](docs/PROJECT_HANDOVER.md) — branch state, completed extensions, current priorities, and safe continuation steps.
+- [Architecture](docs/ARCHITECTURE.md) — current implementation path, trust boundaries, and extension points.
+- [Verified results](docs/VERIFIED_RESULTS.md) — historical E1–E7 findings and separately reported extension evidence.
+- [Prompt templates](PROMPTS.md) — reusable, evidence-first continuation prompts with authorship and security limits.
+- [Educational LaTeX reference](docs/educational-reference/README.md) — a disclosed AI-generated example ZIP for study and Overleaf import; not the Phase II submission.
+
     make setup     # venv, dependencies (needs Homebrew libsodium), model, keys
     make test      # unit, property and conformance tests
     .venv/bin/capauth corpus --split dev
@@ -16,10 +24,12 @@ Where the code had to interpret the SPEC: `docs/DECISIONS.md`.
     make all                                      # test, replay, bench, stats, figures into one results folder; never calls the model
     make demo                                     # the demo as a local web page on http://127.0.0.1:8720/; only its Live agent step calls the model, on Run
 
-Shortcut debt (`/ponytail-debt`, 4 Dec, before the `v1.0` tag): none. No `shortcut:` marker is left in the code.
+Shortcut debt (`/ponytail-debt`, 4 Dec freeze baseline): none. No `shortcut:` marker was left in the code at that checkpoint. A `v1.0` tag is not present in the current local or remote tag list.
 
-Known open items at `v1.0`. None changes an allow or deny decision in the experiments; each is fixed only on a later branch, test first:
-- The replay caches and the revocation sequence live in process memory, so after a broker or adapter restart a captured request can be replayed within the clock skew.
+Open items recorded at the freeze baseline. The later extension adds opt-in SQLite replay persistence, but the default remains in-memory and revocation state remains process-local:
+- Without configuring durable replay storage, a captured request may be replayed after a broker or adapter restart while its timestamp remains acceptable.
 - The D5 `in`-against-`in` subset check is quadratic and runs before the signature checks, so a large forged request costs seconds of broker time.
 - The adapter decodes the whole body before its MAC check and has no size cap; it follows symlinks inside its sandbox; policy `eq` file paths are not canonicalised.
 - Audit items 10-19 (28 Nov `/ponytail-audit`): the recording hash misses `constraints.py`, `grant.py`, `encoding.py` and `broker/decide.py`; `CAPAUTH_PROPERTY_EXAMPLES` can lower property-test sizes inside G2; `live.tables` repeats replay's labelling rules; `dl.BACKEND` is never read; `policy.py` hard-codes the integer arguments; no test ties the adapter's `TOOLS` to `registry.OPS`; the decide-purity test checks imports only; `gen_crafted` repeats its path walk; E4's timing loop copies E3's; the throwaway-key Harness fixture is copied across the test files.
+
+The current `phase2-final-extensions` branch contains an opt-in C3+ comparator, exact-call step-up approval, and optional SQLite-backed replay state. These are post-freeze extensions; they do not change or retroactively validate the frozen E1–E7 run. See the handover and evidence documents for current implementation limits and the recorded verification status.

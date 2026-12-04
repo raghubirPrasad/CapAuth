@@ -1,6 +1,7 @@
 import ast
 import copy
 import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -42,8 +43,28 @@ def test_nonce_cache():
 def test_nonce_cache_checks_and_inserts_under_its_lock():
     """A thread race never shows up here: the critical section is shorter than a GIL switch."""
     c, held = NonceCache(10), []
-    c.seen = lambda rid, t: (held.append(c._lock.locked()), NonceCache.seen(c, rid, t))[1]
+    c._seen_memory = lambda rid, t: (held.append(c._lock.locked()), False)[1]
     assert c.check_and_insert(b"x", 0) and held == [True]
+
+
+def test_sqlite_nonce_cache_survives_restart_namespaces_and_clock_rollback(tmp_path):
+    db = tmp_path / "replay.sqlite3"
+    cache = NonceCache(100, db, namespace="broker:a")
+    assert cache.check_and_insert(b"rid", 1_000)
+    restarted = NonceCache(100, db, namespace="broker:a")
+    assert restarted.seen(b"rid", 100)
+    assert not restarted.check_and_insert(b"rid", 1_099)
+    assert NonceCache(100, db, namespace="adapter").check_and_insert(b"rid", 100)
+    assert not restarted.seen(b"rid", 1_101)
+    assert restarted.check_and_insert(b"rid", 1_101)
+
+
+def test_sqlite_nonce_insert_is_atomic_across_cache_instances(tmp_path):
+    db = tmp_path / "replay.sqlite3"
+    caches = [NonceCache(1_000, db, namespace="broker:a") for _ in range(2)]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(lambda cache: cache.check_and_insert(b"same-rid", 1), caches))
+    assert sorted(results) == [False, True]
 
 
 def test_losing_the_nonce_race_is_a_replay(harness):
@@ -170,6 +191,18 @@ def test_a_request_is_never_replayable_while_its_timestamp_is_fresh(harness):
         env.clock.t = env.t0 + dt
         got.append(env.send(data).reason)
     assert got == ["OK", "E_REPLAY", "E_REPLAY", "E_SKEW"]
+
+
+def test_persistent_broker_nonce_rejects_request_after_broker_recreation(harness, tmp_path):
+    env = Env(harness, "ed25519", 0)
+    db = tmp_path / "broker.sqlite3"
+    env.broker._nonces = NonceCache(120_000, db, namespace=f"broker:{CONFIG['broker_id']}")
+    data = env.prove(env.req())
+    assert env.send(data).reason == "OK"
+    restarted = harness.enforcer("C4:ed25519", env.clock)
+    restarted._view = env.broker._view
+    restarted._nonces = NonceCache(120_000, db, namespace=f"broker:{CONFIG['broker_id']}")
+    assert restarted.check(data, env.t0).reason == "E_REPLAY"
 
 
 def test_a_warm_root_cache_does_not_admit_tampered_roots(harness):
