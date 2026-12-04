@@ -309,7 +309,7 @@
 % Outline: research_phase2/08_paper_orchestra/workspace/outline.json, section_plan[8]
 % -- Candidate subsection: Prototype, tests and stage gates
 %    requirement: test counts from the test_results file (not in number_sheet.csv)
-%    requirement: gates certify 2ff5bd7, not the release commit (gate_provenance.md)
+%    requirement: gates G1-G5 certify 83c58b1, src fc7aca2a (gates/G1.ok-G5.ok, re-earned 4 Dec); gate_provenance.md:5 still says 2ff5bd7 (stale)
 %    evidence [verified]: research_phase2/04_testing/test_plan.md
 %    evidence [verified]: research_phase2/04_testing/test_results/2026-12-04_full_suite_83c58b1.txt
 %    evidence [verified]: research_phase2/04_testing/conformance/conformance_matrix.csv
@@ -349,6 +349,9 @@
 %    evidence [verified]: results/20261129-1310-e6b0d11/tables/case_outcomes.csv
 %    figure: Fig.~\ref{fig:f1}
 %    must not claim: novelty beyond docs/PRD.md §2.1
+\input{tables/e1_runauth}
+\input{tables/asr}
+\input{tables/mcnemar}
 % -- Candidate subsection: E2 utility on benign tasks (feedback items 2)
 %    requirement: TSR and FRR; H2 point (pre-registered) and Wilson (sensitivity) readings (D14)
 %    requirement: all C4 FRR denials are worker calls
@@ -359,6 +362,7 @@
 %    evidence [verified]: git:fa3c621:capauth/eval/gates.py:102
 %    figure: Fig.~\ref{fig:f2}
 %    must not claim: novelty beyond docs/PRD.md §2.1
+\input{tables/e2_utility}
 % -- Candidate subsection: Utility under attack (feedback items 2)
 %    requirement: required effects met on attacked runs; open-loop E_NO_CRED artefact (D14)
 %    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#UUA.*
@@ -387,6 +391,8 @@
 %    figure: Fig.~\ref{fig:f4}
 %    figure: Fig.~\ref{fig:f5}
 %    must not claim: novelty beyond docs/PRD.md §2.1
+\input{tables/e3_delegation}
+\input{tables/e4_latency}
 % -- Candidate subsection: E5 revocation
 %    requirement: no claim_id for E5 in number_sheet.csv: add before quoting a number
 %    evidence [verified]: results/20261129-1310-e6b0d11/tables/e5.csv
@@ -399,12 +405,14 @@
 %    evidence [verified]: results/20261129-1310-e6b0d11/tables/e6.csv
 %    evidence [verified]: results/20261129-1310-e6b0d11/tables/e6_matrix.csv
 %    must not claim: novelty beyond docs/PRD.md §2.1
+\input{tables/e6_protocol}
 % -- Candidate subsection: E7 residual risk within a valid grant (feedback items 12)
 %    requirement: in-scope harm C4 vs C0 vs C1 and the C1 utility trade-off (D14)
 %    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#E7.*
 %    evidence [verified]: results/20261129-1310-e6b0d11/tables/e7.csv
 %    citation keys (pool only): hardy1988confused
 %    must not claim: novelty beyond docs/PRD.md §2.1
+\input{tables/e7_inscope}
 % -- Candidate subsection: Live runs
 %    requirement: live rows next to replay rows; live tables are logged, not re-decided
 %    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#E1.R_unauth.live.*
@@ -488,6 +496,7 @@
 %    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#H3.*
 %    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#H4.*
 %    must not claim: novelty beyond docs/PRD.md §2.1
+\input{tables/hypotheses}
 
 % References: keys only from research_phase2/08_paper_orchestra/workspace/citation_pool.json (feedback items 3, 4).
 % To list every refs.bib entry while testing the layout, the team may temporarily use: \nocite{*}
