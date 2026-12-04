@@ -72,7 +72,7 @@ Mapped to PRD workstreams (`docs/PRD.md:215-238`).
 ## Pre-submit checklist
 
 - [ ] Download Overleaf source (Menu -> Download -> Source), unzip to a new folder, then from the repo root:
-  `"/Users/raghubirprasad/Documents/V/V CRYPTO/crypto_project/.venv/bin/python" research_phase2/09_paper/checks/check_paper.py <dir>/main.tex --bib <dir>/refs.bib` -> exit code 0.
+  `.venv/bin/python research_phase2/09_paper/checks/check_paper.py <dir>/main.tex --bib <dir>/refs.bib` -> exit code 0.
 - [ ] `check_paper.py` OVERLAP: no run of >= 12 words shared with any `research_phase2/` file (these notes included). No text pasted from `research_phase2/` (D20).
 - [ ] `check_paper.py` FORBIDDEN flags "AI-generated"/"AI generated"/"as an AI": the D16 disclosure wording must avoid those strings or the team accepts that finding knowingly.
 - [ ] Every number in the PDF matches its `claim_id` row in `number_sheet.csv` (value, numerator, denominator, CI); numbers without a claim_id (E5, credential sizes, test counts) match the file:line given in the sheet.
