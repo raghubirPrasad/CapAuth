@@ -1,10 +1,10 @@
 {
  "gate": 4,
- "time": "2026-11-28T02:08:03+0400",
- "commit": "2ff5bd76ec351c566483b9f1db02a422272b48c6",
- "src_sha256": "a554314d61eca74a32ff1e04d04ccafbbf8af43dc5c350977762d3b65b57dd20",
+ "time": "2026-12-04T11:27:33+0400",
+ "commit": "83c58b1ffff242da0a4ba31b4fef26b30287b602",
+ "src_sha256": "fc7aca2a64b9d003bd881e12e4f022f55b36b731cecde36740a01509965db623",
  "evidence": {
-  "replay": "20261128-0207-2ff5bd7",
+  "replay": "20261204-1126-83c58b1-2",
   "C0": {
    "frr": [
     0,

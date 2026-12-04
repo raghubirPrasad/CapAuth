@@ -16,4 +16,10 @@ Where the code had to interpret the SPEC: `docs/DECISIONS.md`.
     make all                                      # test, replay, bench, stats, figures into one results folder; never calls the model
     make demo                                     # the demo as a local web page on http://127.0.0.1:8720/; only its Live agent step calls the model, on Run
 
-Shortcut debt (`/ponytail-debt`, 28 Nov): none. No `shortcut:` marker is left in the code.
+Shortcut debt (`/ponytail-debt`, 4 Dec, before the `v1.0` tag): none. No `shortcut:` marker is left in the code.
+
+Known open items at `v1.0`. None changes an allow or deny decision in the experiments; each is fixed only on a later branch, test first:
+- The replay caches and the revocation sequence live in process memory, so after a broker or adapter restart a captured request can be replayed within the clock skew.
+- The D5 `in`-against-`in` subset check is quadratic and runs before the signature checks, so a large forged request costs seconds of broker time.
+- The adapter decodes the whole body before its MAC check and has no size cap; it follows symlinks inside its sandbox; policy `eq` file paths are not canonicalised.
+- Audit items 10-19 (28 Nov `/ponytail-audit`): the recording hash misses `constraints.py`, `grant.py`, `encoding.py` and `broker/decide.py`; `CAPAUTH_PROPERTY_EXAMPLES` can lower property-test sizes inside G2; `live.tables` repeats replay's labelling rules; `dl.BACKEND` is never read; `policy.py` hard-codes the integer arguments; no test ties the adapter's `TOOLS` to `registry.OPS`; the decide-purity test checks imports only; `gen_crafted` repeats its path walk; E4's timing loop copies E3's; the throwaway-key Harness fixture is copied across the test files.
