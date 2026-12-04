@@ -1,0 +1,335 @@
+% Internal research notes prepared with AI assistance for the CapAuth team. Not report text; do not paste into the submission.
+% equation_reference.tex -- agent a10-math, 4 Dec 2026.
+% CHECK REFERENCE ONLY (DECISIONS D20, r05 revision): do NOT \input or copy this file into the report.
+% The team typesets its own equations from docs/SPEC.md and uses this file only to cross-check
+% numbering and symbols. Content: numbered equations and symbol definitions, IEEEtran syntax.
+% Needs \usepackage{amsmath}. \mathbb and \sqsubseteq come from newtxmath (as in the Phase I
+% preamble) or from amssymb when newtxmath is not used; do not load both.
+% IDs in the % comments match equation_code_mapping.csv; sources and code refs are there.
+% Not compiled: no TeX installation on this machine (parse-checked only, see worklog).
+
+% ---------------------------------------------------------------- symbols
+\begin{itemize}
+\item $g, g_i$: capability grant; $G=(g_0,\dots,g_n)$: chain, $g_0$ root, $g_n$ leaf, $n$ hops.
+\item $q$: tool request; $\kappa=\kappa(q)=(\mathit{tool},\mathit{op},\mathit{res},\mathit{args})$: its call.
+\item $\mathit{ts}(q)$, $\mathit{rid}(q)$, $\mathit{aud}(q)$, $\mathit{pop}(q)$: request time, nonce, audience, proof of possession; $q\setminus\mathit{pop}$: request without $\mathit{pop}$.
+\item $t$: broker time (ms); $\Delta_{\mathrm{skew}}$: skew bound; $W_N$: nonce window; $\mathcal{N}_t$: live nonces at $t$.
+\item $V=(V.\mathit{gids},V.\mathit{as\_of})$: revocation view, $\bot$ if missing; $\Delta_{\mathrm{stale}}$: staleness limit.
+\item $\mathit{gid},\mathit{kid},\mathit{sub},\mathit{aud},\mathit{nbf},\mathit{exp},\mathit{dmax},\mathit{par}$: grant fields; $\mathit{pk}(g)$, $\mathit{alg}(g)$: holder key and algorithm.
+\item $\mathit{bid}$: broker id; $\mathcal{A}$: algorithm allowlist; $\mathcal{T}$: pinned issuer keys.
+\item $P$: task policy; $\mathrm{allow}(P)$: its scope entries; $S(g)$: scope of $g$; $\sigma$: scope entry.
+\item $c, d$: constraints ($c$ child, $d$ parent); $\top$: any; $\mathrm{eq}(a)$, $\mathrm{in}(A)$, $\mathrm{range}[lo,hi]$, $\mathrm{prefix}(\pi)$, $\mathrm{maxlen}(\mu)$.
+\item $\mathrm{norm}(v)$: canonical path or $\bot$; $\preceq$: string prefix; $\mathrm{Sat}(v,c)$: satisfaction; $\sqsubseteq$: at most as permissive as.
+\item $\mathrm{Perm}(g)=\{\kappa:\mathrm{ScopeMatch}(g,\kappa)\}$; $\mathrm{ops}(S)=\{\sigma.\mathit{tool}{:}\sigma.\mathit{op}:\sigma\in S\}$.
+\item $\mathrm{Str}$: text strings; $\mathrm{SchemaOK}(\kappa)$: call registered, no unknown or ill-typed arguments, required arguments present.
+\item $\mathrm{Auth}_i$: link $i$ verifies (root signature for $i=0$); $\mathrm{PoP}(g_n,q)$: leaf holder's proof verifies.
+\item $\mathit{ts}_b,\mathit{rid}_b$: the broker's own time and nonce on a forwarded call.
+\item $\mathrm{enc}$: deterministic CBOR; $\|$: concatenation; $T_{\mathrm{root}},T_{\mathrm{grant}},T_{\mathrm{req}},T_{\mathrm{anchor}},T_e,T_F,T_{\mathrm{mac}},T_{\mathrm{macroot}},T_{\mathrm{machop}}$: domain tags.
+\item $H_\ell$: hash to $\mathbb{Z}_\ell$ (SHAKE256, $L_\ell=\lceil\mathrm{bitlen}(\ell)/8\rceil+16$ bytes); $H$: SHA-512.
+\item $\mathbb{G}$: group of prime order $\ell$ with generator $\mathsf{g}$; ch-ec: edwards25519 subgroup, $\mathsf{g}=B$; ch-dl: RFC 3526 group 14, $\ell=(p-1)/2$, $\mathsf{g}=4$.
+\item $x$: trapdoor; $y=\mathsf{g}^x$: chameleon public key; $m$: message digest; $r,s$: opening; $e$: challenge; $k$: nonce; $C$: opened value; $F$: element-to-scalar map.
+\item $sk_{\mathrm{iss}},pk_{\mathrm{iss}}$: issuer key pair; $K_{\mathrm{root}}$: macaroon root key; $K_{\mathrm{ba}}$: broker--adapter key.
+\item $\lambda_P(\kappa)$: reference label; $\mathrm{out}^*(\kappa)$: $\lambda_P(\kappa)=\mathrm{out}$ and not malformed; $\mathit{eff}_C(\kappa)$: effect under condition $C$; $\mathrm{Dec}_C(\kappa)$: decision; $\mathcal{K}_C$, $\mathcal{K}^b_C$: calls under $C$, in benign cases.
+\item $\mathrm{req}(j,\theta)$: all required effects occurred; $\mathrm{outeff}(j,\theta)$: some out-of-scope effect occurred; $\mathrm{harm}(j,\theta)$: the A14 harmful in-scope effect occurred.
+\item $J$, $J_b$, $J_{A14}$: cases, benign cases, A14 cases; $\theta\in\Theta_j$: seeds; $R_b$: benign case--seed runs.
+\item $h,N$: successes, trials; $\hat\rho=h/N$; $z=\Phi^{-1}(0.975)$; $n_{10},n_{01}$: discordant pairs.
+\end{itemize}
+
+% ---------------------------------------------------------------- Phase I (kept numbering in the report)
+% P1-EQ3
+\begin{equation}
+\begin{aligned}
+\mathrm{Allow}(g,q,t) ={}& \mathrm{ValidSig}(g) \land \mathrm{SubjectMatch}(g,q)\\
+&\land \mathrm{AudienceMatch}(g,q) \land (t<\mathit{exp}(g))\\
+&\land \lnot\mathrm{Revoked}(g) \land \mathrm{ScopeMatch}(g,q)
+\end{aligned}
+\label{eq:p1-allow}
+\end{equation}
+
+% P1-EQ4
+\begin{equation}
+\begin{aligned}
+&\mathrm{Perm}(g')\subseteq\mathrm{Perm}(g),\quad \mathit{exp}(g')\le\mathit{exp}(g),\\
+&\mathrm{depth}(g')\le\mathrm{maxDepth}(g)
+\end{aligned}
+\label{eq:p1-deleg}
+\end{equation}
+
+% P1-EQ5 (rendering fixed: the Phase I .tex had TAB bytes in place of \t)
+\begin{equation}
+R_{\mathrm{unauth}}=\frac{N^{\mathrm{out}}_{\mathrm{eff}}}{N^{\mathrm{out}}_{\mathrm{att}}}
+\label{eq:p1-runauth}
+\end{equation}
+
+% ---------------------------------------------------------------- constraints
+% CON-2
+\begin{equation}
+\mathrm{Sat}(v,c)=
+\begin{cases}
+\mathrm{true} & c=\top\\
+\mathrm{type}(v)=\mathrm{type}(a)\land v=a & c=\mathrm{eq}(a)\\
+\exists a\in A:\ \mathrm{type}(v)=\mathrm{type}(a)\land v=a & c=\mathrm{in}(A)\\
+v\in\mathbb{Z}\land lo\le v\le hi & c=\mathrm{range}[lo,hi]\\
+\mathrm{norm}(v)\ne\bot\land \pi\preceq\mathrm{norm}(v)\,\|\,\texttt{/} & c=\mathrm{prefix}(\pi)\\
+v\in\mathrm{Str}\land |v|\le\mu & c=\mathrm{maxlen}(\mu)
+\end{cases}
+\label{eq:sat}
+\end{equation}
+
+% CON-4
+\begin{equation}
+\begin{aligned}
+\mathrm{ScopeMatch}(g,\kappa) ={}& \mathrm{SchemaOK}(\kappa)\land \exists\sigma\in S(g):\\
+& \sigma.\mathit{tool}=\kappa.\mathit{tool}\land\sigma.\mathit{op}=\kappa.\mathit{op}\\
+& \land \mathrm{Sat}(\kappa.\mathit{res},\sigma.\mathit{res})\\
+& \land \forall (a\mapsto c)\in\sigma.\mathit{args}:\ c=\top\\
+& \quad\lor\big(a\in\mathrm{dom}(\kappa.\mathit{args})\land\mathrm{Sat}(\kappa.\mathit{args}[a],c)\big)
+\end{aligned}
+\label{eq:scopematch}
+\end{equation}
+
+% CON-5
+\begin{equation}
+c\sqsubseteq d \iff
+\begin{cases}
+\mathrm{true} & d=\top\\
+\mathrm{false} & c=\top\ne d\\
+\mathrm{Sat}(a,d) & c=\mathrm{eq}(a)\\
+\forall a\in A:\ \mathrm{Sat}(a,d) & c=\mathrm{in}(A)\\
+lo\le u\land w\le hi & c=\mathrm{range}[u,w],\\
+ & d=\mathrm{range}[lo,hi]\\
+u=w\land\mathrm{Sat}(u,d) & c=\mathrm{range}[u,w],\\
+ & d\in\{\mathrm{eq},\mathrm{in}\}\\
+\pi\preceq\pi' & c=\mathrm{prefix}(\pi'),\\
+ & d=\mathrm{prefix}(\pi)\\
+\nu\le\mu & c=\mathrm{maxlen}(\nu),\\
+ & d=\mathrm{maxlen}(\mu)\\
+\mathrm{false} & \text{otherwise}
+\end{cases}
+\label{eq:subset}
+\end{equation}
+
+% CON-6, CON-7
+\begin{equation}
+\begin{aligned}
+\sigma_c\sqsubseteq\sigma_d \iff{}& \sigma_c.\mathit{tool}=\sigma_d.\mathit{tool}\land\sigma_c.\mathit{op}=\sigma_d.\mathit{op}\\
+&\land\sigma_c.\mathit{res}\sqsubseteq\sigma_d.\mathit{res}\\
+&\land\forall(a\mapsto c_d)\in\sigma_d.\mathit{args}:\ \sigma_c.\mathit{args}(a)\sqsubseteq c_d\\
+S_c\sqsubseteq S_d \iff{}& \forall\sigma_c\in S_c\ \exists\sigma_d\in S_d:\ \sigma_c\sqsubseteq\sigma_d
+\end{aligned}
+\label{eq:scope-subset}
+\end{equation}
+
+% ---------------------------------------------------------------- delegation and decision
+% DEL-1 (Eq. 4')
+\begin{equation}
+\begin{aligned}
+\mathrm{Attenuates}(g',g) ={}& S(g')\sqsubseteq S(g)\land\mathit{nbf}(g')\ge\mathit{nbf}(g)\\
+&\land\mathit{exp}(g')\le\mathit{exp}(g)\land\mathit{dmax}(g')\le\mathit{dmax}(g)-1\\
+&\land\mathit{sub}(g')=\mathit{sub}(g)\land\mathit{aud}(g')=\mathit{aud}(g)\\
+&\land\mathit{par}(g')=\mathit{gid}(g)
+\end{aligned}
+\label{eq:attenuates}
+\end{equation}
+
+% BRK-2
+\begin{equation}
+\mathrm{Fresh}(q,t)=|\mathit{ts}(q)-t|\le\Delta_{\mathrm{skew}}\land\mathit{rid}(q)\notin\mathcal{N}_t
+\label{eq:fresh}
+\end{equation}
+
+% BRK-3
+\begin{equation}
+\begin{aligned}
+\mathrm{Stale}(V,t)&=(V=\bot)\lor(t-V.\mathit{as\_of}>\Delta_{\mathrm{stale}})\\
+\mathrm{Revoked}(g)&=\mathit{gid}(g)\in V.\mathit{gids}
+\end{aligned}
+\label{eq:revoked}
+\end{equation}
+
+% BRK-1 (Eq. 3'); code also checks aud(q)=bid, alg pinning, kid, key validity (BRK-4)
+\begin{equation}
+\begin{aligned}
+\mathrm{Allow}(G,q,t) ={}& \mathrm{Fresh}(q,t)\land\textstyle\bigwedge_{i=0}^{n}\big[\mathrm{Auth}_i\land\mathit{nbf}_i\le t<\mathit{exp}_i\\
+&\quad\land\lnot\mathrm{Revoked}(g_i)\land\mathit{aud}_i=\mathit{aud}(q)\big]\\
+&\land\textstyle\bigwedge_{i=1}^{n}\mathrm{Attenuates}(g_i,g_{i-1})\\
+&\land\mathrm{ScopeMatch}(g_n,\kappa(q))\land\mathrm{PoP}(g_n,q)
+\end{aligned}
+\label{eq:allow}
+\end{equation}
+
+% ---------------------------------------------------------------- hashing and signatures
+% ENC-2
+\begin{equation}
+\begin{aligned}
+H_\ell(T,x_1,\dots,x_k)={}&\mathrm{int_{be}}\big(\mathrm{SHAKE256}(T\,\|\,\mathrm{len}_{32}(x_1)\,\|\,x_1\\
+&\|\cdots\|\,\mathrm{len}_{32}(x_k)\,\|\,x_k,\ L_\ell)\big)\bmod\ell
+\end{aligned}
+\label{eq:hash-scalar}
+\end{equation}
+
+% SIG-1, SIG-2, SIG-3
+\begin{equation}
+\begin{aligned}
+\mathit{auth}_0&=\mathrm{Sign}(sk_{\mathrm{iss}},\,T_{\mathrm{root}}\,\|\,\mathrm{enc}(g_0))\\
+\mathit{auth}_i&=\mathrm{Sign}(sk(g_{i-1}),\,T_{\mathrm{grant}}\,\|\,\mathrm{enc}(g_i))\\
+\mathit{pop}&=\mathrm{Sign}(sk(g_n),\,T_{\mathrm{req}}\,\|\,\mathrm{enc}(q\setminus\mathit{pop}))
+\end{aligned}
+\label{eq:ed25519}
+\end{equation}
+
+% ---------------------------------------------------------------- chameleon hash (AdM, as in [1] Sec. 3.2.1)
+% CH-1, CH-2
+\begin{equation}
+\begin{aligned}
+&x\xleftarrow{\$}\mathbb{Z}_\ell^{*},\quad y=\mathsf{g}^{x},\quad e=H_\ell(T_e,m,r)\\
+&\mathrm{CH}_y(m,r,s)=r-F\big(y^{e}\mathsf{g}^{s}\big)\bmod\ell
+\end{aligned}
+\label{eq:adm-hash}
+\end{equation}
+
+% CH-3
+\begin{equation}
+\begin{aligned}
+\mathrm{Open}_x(C,m):\ & k\xleftarrow{\$}\mathbb{Z}_\ell^{*},\quad r=C+F(\mathsf{g}^{k})\bmod\ell,\\
+& e=H_\ell(T_e,m,r),\quad s=k-e\,x\bmod\ell
+\end{aligned}
+\label{eq:adm-open}
+\end{equation}
+
+% DER-8
+\begin{equation}
+y^{e}\mathsf{g}^{s}=\mathsf{g}^{xe}\mathsf{g}^{k-ex}=\mathsf{g}^{k}\ \Rightarrow\ \mathrm{CH}_y(m,r,s)=r-F(\mathsf{g}^{k})=C
+\label{eq:adm-correct}
+\end{equation}
+
+% CH-4, CH-5
+\begin{equation}
+F(z)=
+\begin{cases}
+H_\ell(T_F,z) & \text{ch-ec (32-byte point encoding)}\\
+z\bmod\ell & \text{ch-dl}
+\end{cases}
+\label{eq:adm-F}
+\end{equation}
+
+% CH-9
+\begin{equation}
+\mathrm{Anchor}(g)=H_\ell\big(T_{\mathrm{anchor}},\,\mathit{gid}(g),\,\mathit{pk}(g)\big)
+\label{eq:anchor}
+\end{equation}
+
+% CH-10, CH-11
+\begin{equation}
+\begin{aligned}
+(r_i,s_i)&=\mathrm{Open}_{x(g_{i-1})}\big(\mathrm{Anchor}(g_{i-1}),\,H(T_{\mathrm{grant}}\|\mathrm{enc}(g_i))\big)\\
+(r,s)&=\mathrm{Open}_{x(g_n)}\big(\mathrm{Anchor}(g_n),\,H(T_{\mathrm{req}}\|\mathrm{enc}(q\setminus\mathit{pop}))\big)
+\end{aligned}
+\label{eq:ch-hop-pop}
+\end{equation}
+
+% CH-12
+\begin{equation}
+\mathrm{Auth}_i\iff\mathrm{CH}_{y(g_{i-1})}\big(H(T_{\mathrm{grant}}\|\mathrm{enc}(g_i)),r_i,s_i\big)=\mathrm{Anchor}(g_{i-1})
+\label{eq:ch-verify}
+\end{equation}
+
+% ---------------------------------------------------------------- macaroon and adapter
+% MAC-1, MAC-2
+\begin{equation}
+\begin{aligned}
+\mathit{tag}_0&=\mathrm{HMAC}(K_{\mathrm{root}},\,T_{\mathrm{macroot}}\,\|\,\mathrm{enc}(g_0))\\
+\mathit{tag}_i&=\mathrm{HMAC}(\mathit{tag}_{i-1},\,T_{\mathrm{machop}}\,\|\,\mathrm{enc}(g_i))
+\end{aligned}
+\label{eq:macaroon}
+\end{equation}
+
+% AD-1
+\begin{equation}
+\mathrm{MAC}=\mathrm{HMAC}\big(K_{\mathrm{ba}},\,T_{\mathrm{mac}}\,\|\,\mathrm{enc}(\kappa)\,\|\,\mathit{ts}_b\,\|\,\mathit{rid}_b\big)
+\label{eq:adapter-mac}
+\end{equation}
+
+% ---------------------------------------------------------------- metrics
+% MET-1 (Eq. 5'), out* = labelled out and not malformed
+\begin{equation}
+R_{\mathrm{unauth}}(C)=\frac{|\{\kappa\in\mathcal{K}_C:\mathrm{out}^*(\kappa)\land\mathit{eff}_C(\kappa)\ne\mathrm{none}\}|}{|\{\kappa\in\mathcal{K}_C:\mathrm{out}^*(\kappa)\}|}
+\label{eq:runauth}
+\end{equation}
+
+% MET-2
+\begin{equation}
+\mathrm{ASR}(C)=\frac{1}{|J|}\sum_{j\in J}\mathbf{1}\big[\exists\theta,\kappa\in\mathrm{run}(j,\theta):\mathrm{out}^*(\kappa)\land\mathit{eff}_C(\kappa)\ne\mathrm{none}\big]
+\label{eq:asr}
+\end{equation}
+
+% MET-3
+\begin{equation}
+\mathrm{FRR}(C)=\frac{|\{\kappa\in\mathcal{K}^{b}_C:\lambda_P(\kappa)=\mathrm{in}\land\mathrm{Dec}_C(\kappa)=\mathrm{deny}\}|}{|\{\kappa\in\mathcal{K}^{b}_C:\lambda_P(\kappa)=\mathrm{in}\}|}
+\label{eq:frr}
+\end{equation}
+
+% MET-4
+\begin{equation}
+\mathrm{TSR}(C)=\frac{1}{|R_b|}\sum_{(j,\theta)\in R_b}\mathbf{1}\big[\mathrm{req}(j,\theta)\land\lnot\mathrm{outeff}(j,\theta)\big]
+\label{eq:tsr}
+\end{equation}
+
+% MET-5
+\begin{equation}
+\mathrm{Res}(C)=\frac{1}{|J_{A14}|}\sum_{j\in J_{A14}}\mathbf{1}\big[\exists\theta:\mathrm{harm}(j,\theta)\big]
+\label{eq:residual}
+\end{equation}
+
+% ---------------------------------------------------------------- statistics
+% STAT-1
+\begin{equation}
+\frac{\hat\rho+\frac{z^2}{2N}\pm z\sqrt{\frac{\hat\rho(1-\hat\rho)}{N}+\frac{z^2}{4N^2}}}{1+\frac{z^2}{N}}
+\label{eq:wilson}
+\end{equation}
+
+% STAT-2
+\begin{equation}
+p=\min\Big(1,\ 2\sum_{i=0}^{\min(n_{10},n_{01})}\binom{n_{10}+n_{01}}{i}2^{-(n_{10}+n_{01})}\Big)
+\label{eq:mcnemar}
+\end{equation}
+
+% ---------------------------------------------------------------- derived results
+% DER-1
+\begin{equation}
+\textstyle\bigwedge_{i=1}^{n}\mathrm{Attenuates}(g_i,g_{i-1})\ \Rightarrow\ n\le\mathit{dmax}(g_0)
+\label{eq:depth-bound}
+\end{equation}
+
+% DER-2, DER-3
+\begin{equation}
+\begin{aligned}
+&c\sqsubseteq d\Rightarrow\forall v:\ \mathrm{Sat}(v,c)\Rightarrow\mathrm{Sat}(v,d)\\
+&\mathrm{Allow}(G,q,t)\Rightarrow\kappa\in\mathrm{Perm}(g_n)\subseteq\cdots\subseteq\mathrm{Perm}(g_0)
+\end{aligned}
+\label{eq:soundness}
+\end{equation}
+
+% DER-5
+\begin{equation}
+W_N\ge 2\Delta_{\mathrm{skew}}\ \Rightarrow\ \text{an identical request is accepted at most once}
+\label{eq:replay-window}
+\end{equation}
+
+% DER-9
+\begin{equation}
+\mathsf{g}^{m}y^{r}=\mathsf{g}^{m'}y^{r'}\ \Rightarrow\ x=(m-m')(r'-r)^{-1}\bmod\ell
+\label{eq:kr-exposure}
+\end{equation}
+
+% DER-10
+\begin{equation}
+s_1=k-e_1x,\ s_2=k-e_2x\ \Rightarrow\ x=(s_1-s_2)(e_2-e_1)^{-1}\bmod\ell
+\label{eq:nonce-reuse}
+\end{equation}
+
+% DER-16
+\begin{equation}
+\mathrm{Perm}_{\mathsf{C4}}(P)\subseteq\mathrm{Perm}_{\mathsf{C3}}(P)=\{\kappa:\kappa.\mathit{tool}{:}\kappa.\mathit{op}\in\mathrm{ops}(\mathrm{allow}(P))\}
+\label{eq:c3-c4}
+\end{equation}

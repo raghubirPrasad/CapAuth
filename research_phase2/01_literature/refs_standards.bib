@@ -1,0 +1,302 @@
+% Internal research notes prepared with AI assistance for the CapAuth team. Not report text; do not paste into the submission.
+% refs_standards.bib -- agent a02a-lit-standards, 2026-12-04.
+% Only verified fields are included. Sources of verification:
+%   RFCs: datatracker BibTeX (https://datatracker.ietf.org/doc/rfcNNNN/bibtex/) + RFC header text.
+%   Papers: Crossref API record for the DOI (+ PDF first page where read).
+%   GitHub specifications: document text + GitHub API commit for the file (sha and date).
+% Notes per entry live in research_phase2/01_literature/paper_notes/<citekey>.md.
+
+% ---------------------------------------------------------------- capability tokens
+
+@inproceedings{birgisson2014macaroons,
+  author    = {Birgisson, Arnar and Politz, Joe Gibbs and Erlingsson, {\'U}lfar and Taly, Ankur and Vrable, Michael and Lentczner, Mark},
+  title     = {Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud},
+  booktitle = {Proceedings 2014 Network and Distributed System Security Symposium (NDSS)},
+  publisher = {Internet Society},
+  address   = {San Diego, CA, USA},
+  year      = {2014},
+  isbn      = {1-891562-35-5},
+  doi       = {10.14722/ndss.2014.23212},
+  url       = {https://www.ndss-symposium.org/wp-content/uploads/2017/09/04_3_1.pdf}
+}
+
+@misc{biscuit2025spec,
+  key          = {Biscuit},
+  title        = {Biscuit, a bearer token with offline attenuation and decentralized verification ({SPECIFICATIONS.md}, format 3.x)},
+  howpublished = {GitHub repository eclipse-biscuit/biscuit},
+  year         = {2025},
+  url          = {https://github.com/eclipse-biscuit/biscuit/blob/3bf6eb582aa8dc9a35b5bd650b0fbda60a8bb472/SPECIFICATIONS.md},
+  note         = {Commit 3bf6eb582aa8dc9a35b5bd650b0fbda60a8bb472, 2025-10-21. Accessed 2026-12-04. No author list in the document.}
+}
+
+@misc{ucan2026spec,
+  author       = {Gozalishvili, Irakli and Holmgren, Daniel and Kr{\"u}ger, Philipp and Zelenka, Brooklyn},
+  title        = {User Controlled Authorization Network ({UCAN}) Specification, Version 1.0.0},
+  howpublished = {GitHub repository ucan-wg/spec},
+  year         = {2026},
+  url          = {https://github.com/ucan-wg/spec/blob/8072f3f23f451eaa1271269fe763aebcf294f4db/README.md},
+  note         = {Editor: Brooklyn Zelenka. Commit 8072f3f23f451eaa1271269fe763aebcf294f4db, 2026-10-22. Accessed 2026-12-04.}
+}
+
+@misc{ucan2026delegation,
+  author       = {Zelenka, Brooklyn and Holmgren, Daniel and Gozalishvili, Irakli and Kr{\"u}ger, Philipp and Dias, Hugo},
+  title        = {{UCAN} Delegation Specification, Version 1.0.0},
+  howpublished = {GitHub repository ucan-wg/delegation},
+  year         = {2026},
+  url          = {https://github.com/ucan-wg/delegation/blob/1cb32dbc9d4d15a23bf9844a02515d760b81e816/README.md},
+  note         = {Commit 1cb32dbc9d4d15a23bf9844a02515d760b81e816, 2026-07-08. Accessed 2026-12-04.}
+}
+
+@misc{ucan2026invocation,
+  key          = {UCAN},
+  title        = {{UCAN} Invocation Specification, Version 1.0.0},
+  howpublished = {GitHub repository ucan-wg/invocation},
+  year         = {2026},
+  url          = {https://github.com/ucan-wg/invocation/blob/0f4c11325af6aca298b565cc19e90009d10e0197/README.md},
+  note         = {Commit 0f4c11325af6aca298b565cc19e90009d10e0197, 2026-07-08. Accessed 2026-12-04. Author list not transcribed (see document header).}
+}
+
+@misc{ucan2025revocation,
+  key          = {UCAN},
+  title        = {{UCAN} Revocation Specification v1.0.0-rc.1},
+  howpublished = {GitHub repository ucan-wg/revocation},
+  year         = {2025},
+  url          = {https://github.com/ucan-wg/revocation/blob/1235679bef2d74b7be46a6295e40184936247649/README.md},
+  note         = {Release candidate. Commit 1235679bef2d74b7be46a6295e40184936247649, 2025-07-14. Accessed 2026-12-04. Author list not transcribed (see document header).}
+}
+
+% ---------------------------------------------------------------- OAuth family (IETF)
+
+@misc{rfc6749,
+  series       = {Request for Comments},
+  number       = {6749},
+  howpublished = {RFC 6749},
+  publisher    = {RFC Editor},
+  doi          = {10.17487/RFC6749},
+  url          = {https://www.rfc-editor.org/info/rfc6749},
+  author       = {Hardt, D.},
+  title        = {{The OAuth 2.0 Authorization Framework}},
+  year         = {2012},
+  month        = oct,
+  note         = {Standards Track. Obsoletes RFC 5849. D. Hardt is listed as editor in the RFC header.}
+}
+
+@misc{rfc8693,
+  series       = {Request for Comments},
+  number       = {8693},
+  howpublished = {RFC 8693},
+  publisher    = {RFC Editor},
+  doi          = {10.17487/RFC8693},
+  url          = {https://www.rfc-editor.org/info/rfc8693},
+  author       = {Jones, M. and Nadalin, A. and Campbell, B. and Bradley, J. and Mortimore, C.},
+  title        = {{OAuth 2.0 Token Exchange}},
+  year         = {2020},
+  month        = jan,
+  note         = {Standards Track. B. Campbell is listed as editor in the RFC header.}
+}
+
+@misc{rfc9449,
+  series       = {Request for Comments},
+  number       = {9449},
+  howpublished = {RFC 9449},
+  publisher    = {RFC Editor},
+  doi          = {10.17487/RFC9449},
+  url          = {https://www.rfc-editor.org/info/rfc9449},
+  author       = {Fett, D. and Campbell, B. and Bradley, J. and Lodderstedt, T. and Jones, M. and Waite, D.},
+  title        = {{OAuth 2.0 Demonstrating Proof of Possession (DPoP)}},
+  year         = {2023},
+  month        = sep,
+  note         = {Standards Track.}
+}
+
+@misc{rfc9396,
+  series       = {Request for Comments},
+  number       = {9396},
+  howpublished = {RFC 9396},
+  publisher    = {RFC Editor},
+  doi          = {10.17487/RFC9396},
+  url          = {https://www.rfc-editor.org/info/rfc9396},
+  author       = {Lodderstedt, T. and Richer, J. and Campbell, B.},
+  title        = {{OAuth 2.0 Rich Authorization Requests}},
+  year         = {2023},
+  month        = may,
+  note         = {Standards Track.}
+}
+
+@misc{rfc7009,
+  series       = {Request for Comments},
+  number       = {7009},
+  howpublished = {RFC 7009},
+  publisher    = {RFC Editor},
+  doi          = {10.17487/RFC7009},
+  url          = {https://www.rfc-editor.org/info/rfc7009},
+  author       = {Lodderstedt, T. and Dronia, S. and Scurtescu, M.},
+  title        = {{OAuth 2.0 Token Revocation}},
+  year         = {2013},
+  month        = aug,
+  note         = {Standards Track. T. Lodderstedt is listed as editor in the RFC header.}
+}
+
+@misc{rfc7800,
+  series       = {Request for Comments},
+  number       = {7800},
+  howpublished = {RFC 7800},
+  publisher    = {RFC Editor},
+  doi          = {10.17487/RFC7800},
+  url          = {https://www.rfc-editor.org/info/rfc7800},
+  author       = {Jones, M. and Bradley, J. and Tschofenig, H.},
+  title        = {{Proof-of-Possession Key Semantics for JSON Web Tokens (JWTs)}},
+  year         = {2016},
+  month        = apr,
+  note         = {Standards Track.}
+}
+
+% ---------------------------------------------------------------- workload identity
+
+@misc{spiffe2026,
+  key          = {SPIFFE},
+  title        = {Secure Production Identity Framework for Everyone ({SPIFFE})},
+  howpublished = {GitHub repository spiffe/spiffe, standards/SPIFFE.md},
+  year         = {2026},
+  url          = {https://github.com/spiffe/spiffe/blob/468d474a65ab803d3234d0816612364461592501/standards/SPIFFE.md},
+  note         = {Stability: Stable. Commit 468d474a65ab803d3234d0816612364461592501, 2026-12-02. Accessed 2026-12-04.}
+}
+
+@misc{spiffe2026id,
+  key          = {SPIFFE},
+  title        = {The {SPIFFE} Identity and Verifiable Identity Document},
+  howpublished = {GitHub repository spiffe/spiffe, standards/SPIFFE-ID.md},
+  year         = {2026},
+  url          = {https://github.com/spiffe/spiffe/blob/665a28f3253ecdce59f26f3ef29c0d6408b37c3d/standards/SPIFFE-ID.md},
+  note         = {Commit 665a28f3253ecdce59f26f3ef29c0d6408b37c3d, 2026-07-01. Accessed 2026-12-04.}
+}
+
+@misc{spiffe2026x509svid,
+  key          = {SPIFFE},
+  title        = {The {X.509} {SPIFFE} Verifiable Identity Document},
+  howpublished = {GitHub repository spiffe/spiffe, standards/X509-SVID.md},
+  year         = {2026},
+  url          = {https://github.com/spiffe/spiffe/blob/c3e8c4eb0d58ef267b86a6ed60a8633ea9192ac6/standards/X509-SVID.md},
+  note         = {Commit c3e8c4eb0d58ef267b86a6ed60a8633ea9192ac6, 2026-12-02. Accessed 2026-12-04.}
+}
+
+@misc{spiffe2026jwtsvid,
+  key          = {SPIFFE},
+  title        = {The {JWT} {SPIFFE} Verifiable Identity Document},
+  howpublished = {GitHub repository spiffe/spiffe, standards/JWT-SVID.md},
+  year         = {2026},
+  url          = {https://github.com/spiffe/spiffe/blob/c3e8c4eb0d58ef267b86a6ed60a8633ea9192ac6/standards/JWT-SVID.md},
+  note         = {Commit c3e8c4eb0d58ef267b86a6ed60a8633ea9192ac6, 2026-12-02. Accessed 2026-12-04.}
+}
+
+@misc{spiffe2026workloadapi,
+  key          = {SPIFFE},
+  title        = {The {SPIFFE} Workload {API}},
+  howpublished = {GitHub repository spiffe/spiffe, standards/SPIFFE_Workload_API.md},
+  year         = {2026},
+  url          = {https://github.com/spiffe/spiffe/blob/468d474a65ab803d3234d0816612364461592501/standards/SPIFFE_Workload_API.md},
+  note         = {Commit 468d474a65ab803d3234d0816612364461592501, 2026-12-02. Accessed 2026-12-04.}
+}
+
+% ---------------------------------------------------------------- primitives and encoding
+
+@misc{rfc8032,
+  series       = {Request for Comments},
+  number       = {8032},
+  howpublished = {RFC 8032},
+  publisher    = {RFC Editor},
+  doi          = {10.17487/RFC8032},
+  url          = {https://www.rfc-editor.org/info/rfc8032},
+  author       = {Josefsson, S. and Liusvaara, I.},
+  title        = {{Edwards-Curve Digital Signature Algorithm (EdDSA)}},
+  year         = {2017},
+  month        = jan,
+  note         = {IRTF stream, Informational.}
+}
+
+@article{bernstein2012ed25519,
+  author    = {Bernstein, Daniel J. and Duif, Niels and Lange, Tanja and Schwabe, Peter and Yang, Bo-Yin},
+  title     = {High-speed high-security signatures},
+  journal   = {Journal of Cryptographic Engineering},
+  volume    = {2},
+  number    = {2},
+  pages     = {77--89},
+  year      = {2012},
+  publisher = {Springer},
+  doi       = {10.1007/s13389-012-0027-1}
+}
+
+@inproceedings{bernstein2011ed25519ches,
+  author    = {Bernstein, Daniel J. and Duif, Niels and Lange, Tanja and Schwabe, Peter and Yang, Bo-Yin},
+  title     = {High-Speed High-Security Signatures},
+  booktitle = {Cryptographic Hardware and Embedded Systems -- CHES 2011},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {124--142},
+  year      = {2011},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-642-23951-9_9}
+}
+
+@misc{rfc8949,
+  series       = {Request for Comments},
+  number       = {8949},
+  howpublished = {RFC 8949},
+  publisher    = {RFC Editor},
+  doi          = {10.17487/RFC8949},
+  url          = {https://www.rfc-editor.org/info/rfc8949},
+  author       = {Bormann, C. and Hoffman, P.},
+  title        = {{Concise Binary Object Representation (CBOR)}},
+  year         = {2020},
+  month        = dec,
+  note         = {Internet Standard, STD 94. Obsoletes RFC 7049.}
+}
+
+% ---------------------------------------------------------------- foundational capability / protection works
+
+@article{dennis1966programming,
+  author    = {Dennis, Jack B. and Van Horn, Earl C.},
+  title     = {Programming semantics for multiprogrammed computations},
+  journal   = {Communications of the ACM},
+  volume    = {9},
+  number    = {3},
+  pages     = {143--155},
+  year      = {1966},
+  month     = mar,
+  publisher = {ACM},
+  doi       = {10.1145/365230.365252}
+}
+
+@article{saltzer1975protection,
+  author    = {Saltzer, J. H. and Schroeder, M. D.},
+  title     = {The protection of information in computer systems},
+  journal   = {Proceedings of the IEEE},
+  volume    = {63},
+  number    = {9},
+  pages     = {1278--1308},
+  year      = {1975},
+  publisher = {IEEE},
+  doi       = {10.1109/PROC.1975.9939}
+}
+
+@article{hardy1988confused,
+  author    = {Hardy, Norm},
+  title     = {The Confused Deputy},
+  journal   = {ACM SIGOPS Operating Systems Review},
+  volume    = {22},
+  number    = {4},
+  pages     = {36--38},
+  year      = {1988},
+  month     = oct,
+  publisher = {ACM},
+  doi       = {10.1145/54289.871709}
+}
+
+% UNVERIFIED (not in the entry): report number SRL2003-02 and issuing body
+% "Johns Hopkins University Systems Research Laboratory" (JHU host unreachable; PDF p.1 does not print it).
+@misc{miller2003capability,
+  author       = {Miller, Mark S. and Yee, Ka-Ping and Shapiro, Jonathan},
+  title        = {Capability Myths Demolished},
+  year         = {2003},
+  note         = {Accessed 2026-12-04; venue/report number not verified, see comment above.},
+  url          = {https://papers.agoric.com/assets/pdf/papers/capability-myths-demolished.pdf}
+}

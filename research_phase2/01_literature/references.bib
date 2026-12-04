@@ -1,0 +1,845 @@
+% > Internal research notes prepared with AI assistance for the CapAuth team. Not report text; do not paste into the submission.
+%
+% references.bib -- merged by agent r01-literature-merge (Round 2), 4 Dec 2026.
+% Inputs: refs_standards.bib (a02a, 25 entries), refs_agents.bib (a02b, 27), refs_crypto.bib (a02c, 14).
+% Result: 70 entries = 66 merged (no duplicate keys or duplicate works found) + 4 Round-2 leads
+% (abstract only; metadata checked against the arXiv API by r01).
+%
+% Inclusion rule: every field below was checked against a primary or registry source
+% (RFC header / datatracker, Crossref, arXiv API, publisher page, GitHub file at a pinned commit).
+% Per-entry evidence, read depth, archived file and sha256: citation_verification.csv.
+% Fields that could not be verified are left out (not guessed); open issues are in % comments.
+% The non-standard "verified" fields of the inputs were moved to citation_verification.csv, and
+% verification commentary was moved out of "note" so that it does not print in a reference list.
+%
+% Citekey rule: <first-author surname><year of the cited version or event><keyword>, lowercase ASCII;
+% RFCs: rfcNNNN; author-less project specifications: <project><year of last commit><keyword>.
+% Renamed in this merge (old -> new):
+%   south2025authdelegation_arxiv -> south2025authdelegation   (matches paper_notes/south2025authdelegation.md)
+%   south2025authdelegation_icml  -> south2025position
+%   ietfwimse2026aims             -> kasselman2026aims         (authors now verified on datatracker)
+% Kept although year in key != year field: ateniese2004keyexposure (SCN 2004 event; LNCS issued 2005 per Crossref).
+%
+% Order follows literature_matrix.csv: standards, capability systems, agent defenses,
+% chameleon/trapdoor work, benchmarks; then foundations and primitives that are cited but not in the matrix.
+
+% ================================================================ 1. STANDARDS AND SPECIFICATIONS
+
+@misc{rfc6749,
+  series       = {Request for Comments},
+  number       = {6749},
+  howpublished = {RFC 6749},
+  publisher    = {RFC Editor},
+  doi          = {10.17487/RFC6749},
+  url          = {https://www.rfc-editor.org/info/rfc6749},
+  author       = {Hardt, D.},
+  title        = {{The OAuth 2.0 Authorization Framework}},
+  year         = {2012},
+  month        = oct
+}
+
+% RFC header: T. Lodderstedt, Ed.; Crossref lists only Dronia and Scurtescu (editor omitted). Header order used.
+@misc{rfc7009,
+  series       = {Request for Comments},
+  number       = {7009},
+  howpublished = {RFC 7009},
+  publisher    = {RFC Editor},
+  doi          = {10.17487/RFC7009},
+  url          = {https://www.rfc-editor.org/info/rfc7009},
+  author       = {Lodderstedt, T. and Dronia, S. and Scurtescu, M.},
+  title        = {{OAuth 2.0 Token Revocation}},
+  year         = {2013},
+  month        = aug
+}
+
+@misc{rfc7800,
+  series       = {Request for Comments},
+  number       = {7800},
+  howpublished = {RFC 7800},
+  publisher    = {RFC Editor},
+  doi          = {10.17487/RFC7800},
+  url          = {https://www.rfc-editor.org/info/rfc7800},
+  author       = {Jones, M. and Bradley, J. and Tschofenig, H.},
+  title        = {{Proof-of-Possession Key Semantics for JSON Web Tokens (JWTs)}},
+  year         = {2016},
+  month        = apr
+}
+
+% RFC header: B. Campbell, Ed.; Crossref omits Campbell. Header order used.
+@misc{rfc8693,
+  series       = {Request for Comments},
+  number       = {8693},
+  howpublished = {RFC 8693},
+  publisher    = {RFC Editor},
+  doi          = {10.17487/RFC8693},
+  url          = {https://www.rfc-editor.org/info/rfc8693},
+  author       = {Jones, M. and Nadalin, A. and Campbell, B. and Bradley, J. and Mortimore, C.},
+  title        = {{OAuth 2.0 Token Exchange}},
+  year         = {2020},
+  month        = jan
+}
+
+@misc{rfc9396,
+  series       = {Request for Comments},
+  number       = {9396},
+  howpublished = {RFC 9396},
+  publisher    = {RFC Editor},
+  doi          = {10.17487/RFC9396},
+  url          = {https://www.rfc-editor.org/info/rfc9396},
+  author       = {Lodderstedt, T. and Richer, J. and Campbell, B.},
+  title        = {{OAuth 2.0 Rich Authorization Requests}},
+  year         = {2023},
+  month        = may
+}
+
+@misc{rfc9449,
+  series       = {Request for Comments},
+  number       = {9449},
+  howpublished = {RFC 9449},
+  publisher    = {RFC Editor},
+  doi          = {10.17487/RFC9449},
+  url          = {https://www.rfc-editor.org/info/rfc9449},
+  author       = {Fett, D. and Campbell, B. and Bradley, J. and Lodderstedt, T. and Jones, M. and Waite, D.},
+  title        = {{OAuth 2.0 Demonstrating Proof of Possession (DPoP)}},
+  year         = {2023},
+  month        = sep
+}
+
+@misc{spiffe2026,
+  key          = {SPIFFE},
+  title        = {Secure Production Identity Framework for Everyone ({SPIFFE})},
+  howpublished = {GitHub repository spiffe/spiffe, standards/SPIFFE.md},
+  year         = {2026},
+  url          = {https://github.com/spiffe/spiffe/blob/468d474a65ab803d3234d0816612364461592501/standards/SPIFFE.md},
+  note         = {Commit 468d474a65ab803d3234d0816612364461592501, 2 Dec 2026. Accessed 4 Dec 2026}
+}
+
+@misc{spiffe2026id,
+  key          = {SPIFFE},
+  title        = {The {SPIFFE} Identity and Verifiable Identity Document},
+  howpublished = {GitHub repository spiffe/spiffe, standards/SPIFFE-ID.md},
+  year         = {2026},
+  url          = {https://github.com/spiffe/spiffe/blob/665a28f3253ecdce59f26f3ef29c0d6408b37c3d/standards/SPIFFE-ID.md},
+  note         = {Commit 665a28f3253ecdce59f26f3ef29c0d6408b37c3d, 1 Jul 2026. Accessed 4 Dec 2026}
+}
+
+@misc{spiffe2026x509svid,
+  key          = {SPIFFE},
+  title        = {The {X.509} {SPIFFE} Verifiable Identity Document},
+  howpublished = {GitHub repository spiffe/spiffe, standards/X509-SVID.md},
+  year         = {2026},
+  url          = {https://github.com/spiffe/spiffe/blob/c3e8c4eb0d58ef267b86a6ed60a8633ea9192ac6/standards/X509-SVID.md},
+  note         = {Commit c3e8c4eb0d58ef267b86a6ed60a8633ea9192ac6, 2 Dec 2026. Accessed 4 Dec 2026}
+}
+
+@misc{spiffe2026jwtsvid,
+  key          = {SPIFFE},
+  title        = {The {JWT} {SPIFFE} Verifiable Identity Document},
+  howpublished = {GitHub repository spiffe/spiffe, standards/JWT-SVID.md},
+  year         = {2026},
+  url          = {https://github.com/spiffe/spiffe/blob/c3e8c4eb0d58ef267b86a6ed60a8633ea9192ac6/standards/JWT-SVID.md},
+  note         = {Commit c3e8c4eb0d58ef267b86a6ed60a8633ea9192ac6, 2 Dec 2026. Accessed 4 Dec 2026}
+}
+
+@misc{spiffe2026workloadapi,
+  key          = {SPIFFE},
+  title        = {The {SPIFFE} Workload {API}},
+  howpublished = {GitHub repository spiffe/spiffe, standards/SPIFFE_Workload_API.md},
+  year         = {2026},
+  url          = {https://github.com/spiffe/spiffe/blob/468d474a65ab803d3234d0816612364461592501/standards/SPIFFE_Workload_API.md},
+  note         = {Commit 468d474a65ab803d3234d0816612364461592501, 2 Dec 2026. Accessed 4 Dec 2026}
+}
+
+% Authors from datatracker documentauthor API (r01, 4 Dec 2026); abstract only read. WG draft (WIMSE).
+@misc{kasselman2026aims,
+  author       = {Kasselman, Pieter and Lombardo, Jeff and Rosomakho, Yaroslav and Campbell, Brian and Steele, Nick and Parecki, Aaron},
+  title        = {{AI} Identity Management System},
+  howpublished = {Internet-Draft draft-ietf-wimse-aims-01, IETF},
+  year         = {2026},
+  month        = nov,
+  note         = {Work in Progress},
+  url          = {https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/}
+}
+
+% ================================================================ 2. CAPABILITY TOKENS AND AGENT DELEGATION SYSTEMS
+
+% PDF p.1 prints a placeholder DOI ("http://dx.doi.org/OETT"); Crossref DOI used.
+@inproceedings{birgisson2014macaroons,
+  author    = {Birgisson, Arnar and Politz, Joe Gibbs and Erlingsson, {\'U}lfar and Taly, Ankur and Vrable, Michael and Lentczner, Mark},
+  title     = {Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud},
+  booktitle = {Proceedings 2014 Network and Distributed System Security Symposium (NDSS)},
+  publisher = {Internet Society},
+  address   = {San Diego, CA, USA},
+  year      = {2014},
+  isbn      = {1-891562-35-5},
+  doi       = {10.14722/ndss.2014.23212},
+  url       = {https://www.ndss-symposium.org/wp-content/uploads/2017/09/04_3_1.pdf}
+}
+
+@misc{biscuit2025spec,
+  key          = {Biscuit},
+  title        = {Biscuit, a bearer token with offline attenuation and decentralized verification ({SPECIFICATIONS.md}, format 3.x)},
+  howpublished = {GitHub repository eclipse-biscuit/biscuit},
+  year         = {2025},
+  url          = {https://github.com/eclipse-biscuit/biscuit/blob/3bf6eb582aa8dc9a35b5bd650b0fbda60a8bb472/SPECIFICATIONS.md},
+  note         = {Commit 3bf6eb582aa8dc9a35b5bd650b0fbda60a8bb472, 21 Oct 2025. Accessed 4 Dec 2026}
+}
+
+@misc{ucan2026spec,
+  author       = {Gozalishvili, Irakli and Holmgren, Daniel and Kr{\"u}ger, Philipp and Zelenka, Brooklyn},
+  title        = {User Controlled Authorization Network ({UCAN}) Specification, Version 1.0.0},
+  howpublished = {GitHub repository ucan-wg/spec},
+  year         = {2026},
+  url          = {https://github.com/ucan-wg/spec/blob/8072f3f23f451eaa1271269fe763aebcf294f4db/README.md},
+  note         = {Editor: Brooklyn Zelenka. Commit 8072f3f23f451eaa1271269fe763aebcf294f4db, 22 Oct 2026. Accessed 4 Dec 2026}
+}
+
+@misc{ucan2026delegation,
+  author       = {Zelenka, Brooklyn and Holmgren, Daniel and Gozalishvili, Irakli and Kr{\"u}ger, Philipp and Dias, Hugo},
+  title        = {{UCAN} Delegation Specification, Version 1.0.0},
+  howpublished = {GitHub repository ucan-wg/delegation},
+  year         = {2026},
+  url          = {https://github.com/ucan-wg/delegation/blob/1cb32dbc9d4d15a23bf9844a02515d760b81e816/README.md},
+  note         = {Commit 1cb32dbc9d4d15a23bf9844a02515d760b81e816, 8 Jul 2026. Accessed 4 Dec 2026}
+}
+
+% Authors transcribed by r01 from the archived file's "Authors" section.
+@misc{ucan2026invocation,
+  author       = {Zelenka, Brooklyn and Gozalishvili, Irakli and Lakhani, Zeeshan and Dias, Hugo},
+  title        = {{UCAN} Invocation Specification, Version 1.0.0},
+  howpublished = {GitHub repository ucan-wg/invocation},
+  year         = {2026},
+  url          = {https://github.com/ucan-wg/invocation/blob/0f4c11325af6aca298b565cc19e90009d10e0197/README.md},
+  note         = {Commit 0f4c11325af6aca298b565cc19e90009d10e0197, 8 Jul 2026. Accessed 4 Dec 2026}
+}
+
+% Authors transcribed by r01 from the archived file's "Authors" section. Release candidate.
+@misc{ucan2025revocation,
+  author       = {Zelenka, Brooklyn and Gozalishvili, Irakli and Kr{\"u}ger, Philipp},
+  title        = {{UCAN} Revocation Specification v1.0.0-rc.1},
+  howpublished = {GitHub repository ucan-wg/revocation},
+  year         = {2025},
+  url          = {https://github.com/ucan-wg/revocation/blob/1235679bef2d74b7be46a6295e40184936247649/README.md},
+  note         = {Release candidate. Commit 1235679bef2d74b7be46a6295e40184936247649, 14 Jul 2025. Accessed 4 Dec 2026}
+}
+
+% Cite v2 explicitly: v2 (3 Dec 2026) changed reported numbers relative to v1 (paper_notes/suresh2026agentcap.md).
+@misc{suresh2026agentcap,
+  title         = {{AgentCap}: Capability-Based Runtime Authorization for Secure {LLM} Agent Execution},
+  author        = {Suresh, Aravinda Kashyap Kabbinamakki and Gao, Peng},
+  year          = {2026},
+  eprint        = {2611.00729},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2611.00729v2},
+  note          = {arXiv:2611.00729v2, 3 Dec 2026. Accepted at the Third Workshop on Agents in the Wild, NeurIPS 2026 (non-archival)}
+}
+
+% Header prints "N. A. Niyikiza"; Author's Address: Niki Aimable Niyikiza (draft L4054).
+@misc{niyikiza2026aat,
+  title        = {Attenuating Authorization Tokens for Agentic Delegation Chains},
+  author       = {Niyikiza, N. A.},
+  year         = {2026},
+  month        = oct,
+  howpublished = {Internet-Draft draft-niyikiza-oauth-attenuating-agent-tokens-02, IETF},
+  note         = {Work in Progress},
+  url          = {https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/02/}
+}
+
+@misc{correa2026capbinding,
+  title        = {Enforcement Profile for Agent Capabilities: Argument Constraints, Taint Propagation, and Consent Binding},
+  author       = {Correa Bezerra, Cleiton Augusto},
+  year         = {2026},
+  month        = nov,
+  howpublished = {Internet-Draft draft-correa-agent-capability-binding-00, Independent Submission},
+  note         = {Work in Progress},
+  url          = {https://datatracker.ietf.org/doc/draft-correa-agent-capability-binding/}
+}
+
+% Author from datatracker (r01); abstract only read.
+@misc{asor2026agentdelegationchain,
+  title        = {Verifiable Attenuated Delegation for {AI} Agent Chains},
+  author       = {Asor, Rafael},
+  year         = {2026},
+  month        = oct,
+  howpublished = {Internet-Draft draft-asor-wimse-agent-delegation-chain-03, IETF},
+  note         = {Work in Progress},
+  url          = {https://datatracker.ietf.org/doc/draft-asor-wimse-agent-delegation-chain/}
+}
+
+% Authors from datatracker (r01); surname/given split of "Li Ruochen" and "Haiguang Wang" inferred from the draft name and ascii field. Abstract only read.
+@misc{li2026oauthdelegatedauthz,
+  title        = {{OAuth} 2.0 Delegated Authorization},
+  author       = {Li, Ruochen and Wang, Haiguang and Liu, Peter Chunchi and Chen, Meiling and Li, Tieyan},
+  year         = {2026},
+  month        = nov,
+  howpublished = {Internet-Draft draft-li-oauth-delegated-authorization-04, IETF},
+  note         = {Work in Progress},
+  url          = {https://datatracker.ietf.org/doc/draft-li-oauth-delegated-authorization/}
+}
+
+% Author from datatracker (r01); abstract only read.
+@misc{mcguinness2026mission,
+  title        = {Mission-Bound Authorization for {OAuth} 2.0},
+  author       = {McGuinness, Karl},
+  year         = {2026},
+  month        = nov,
+  howpublished = {Internet-Draft draft-mcguinness-oauth-mission-02, IETF},
+  note         = {Work in Progress},
+  url          = {https://datatracker.ietf.org/doc/draft-mcguinness-oauth-mission/}
+}
+
+% Authors from datatracker (r01); abstract only read. Not a matrix row (use-case/gap document).
+@misc{chen2026agentauthzusecases,
+  title        = {Agent Authorization use cases and gap analysis},
+  author       = {Chen, Meiling and Chen, Jia and Yao, Jiankang and Jiang, Yuning and Liu, Peter Chunchi and Liu, Xiang},
+  year         = {2026},
+  month        = oct,
+  howpublished = {Internet-Draft draft-chen-oauth-agent-authz-use-cases-05, IETF},
+  note         = {Work in Progress},
+  url          = {https://datatracker.ietf.org/doc/draft-chen-oauth-agent-authz-use-cases/}
+}
+
+@misc{veski2026capmas,
+  title         = {{CAPMAS}: Capability-Based Delegation of Privileges in Multi-Agent Systems},
+  author        = {Veski, Rasmus Moorits and Guerraoui, Rachid and Froelicher, David},
+  year          = {2026},
+  eprint        = {2609.06500},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.MA},
+  url           = {https://arxiv.org/abs/2609.06500v1},
+  note          = {arXiv:2609.06500v1, 6 Sep 2026}
+}
+
+% arXiv comment: "Presented at SecAssure at ESORICS'26" (not checked against the workshop site).
+@misc{trantruong2026delegateguard,
+  title         = {{DelegateGuard}: Purpose-Bound Capabilities for Delegated {LLM} Agent Workflows},
+  author        = {Tran-Truong, Phat T. and Vo, Ha and Tran, Nhut and Vo, Khang and Truong, Thai-Minh},
+  year          = {2026},
+  eprint        = {2610.16005},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2610.16005v1},
+  note          = {arXiv:2610.16005v1, 12 Oct 2026}
+}
+
+% Version read in full (8 authors). Published version below has a different title and 7 authors (no Greenwood);
+% the two are treated as versions of one work (inference from title, first author, AgentCap ref [15]; not compared text-by-text).
+@misc{south2025authdelegation,
+  title         = {Authenticated Delegation and Authorized {AI} Agents},
+  author        = {South, Tobin and Marro, Samuele and Hardjono, Thomas and Mahari, Robert and Whitney, Cedric Deslandes and Greenwood, Dazza and Chan, Alan and Pentland, Alex},
+  year          = {2025},
+  eprint        = {2501.09674},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CY},
+  url           = {https://arxiv.org/abs/2501.09674v1},
+  note          = {arXiv:2501.09674v1, 16 Jan 2025}
+}
+
+% Authors, pages from PMLR citation_* metadata (r01, 4 Dec 2026). Full text of this version not read.
+@inproceedings{south2025position,
+  title     = {Position: {AI} Agents Need Authenticated Delegation},
+  author    = {South, Tobin and Marro, Samuele and Hardjono, Thomas and Mahari, Robert and Whitney, Cedric Deslandes and Chan, Alan and Pentland, Alex},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {267},
+  pages     = {82211--82231},
+  year      = {2025},
+  url       = {https://proceedings.mlr.press/v267/south25a.html}
+}
+
+% ================================================================ 3. LLM-AGENT DEFENSES (no credentials)
+
+% CaMeL states (p.23) that capabilities for agents had not been considered before; do not echo any priority claim.
+@misc{debenedetti2025camel,
+  title         = {Defeating Prompt Injections by Design},
+  author        = {Debenedetti, Edoardo and Shumailov, Ilia and Fan, Tianqi and Hayes, Jamie and Carlini, Nicholas and Fabian, Daniel and Kern, Christoph and Shi, Chongyang and Terzis, Andreas and Tram{\`e}r, Florian},
+  year          = {2025},
+  eprint        = {2503.18813},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2503.18813v2},
+  note          = {arXiv:2503.18813v2, 24 Jun 2025}
+}
+
+@misc{shi2025progent,
+  title         = {Progent: Securing {AI} Agents with Privilege Control},
+  author        = {Shi, Tianneng and He, Jingxuan and Wang, Zhun and Li, Hongwei and Wu, Linyu and Guo, Wenbo and Song, Dawn},
+  year          = {2025},
+  eprint        = {2504.11703},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2504.11703v3},
+  note          = {arXiv:2504.11703v3, 14 May 2026}
+}
+
+% Crossref title for the DOI omits "Agentic" ("...for LLM-Based Systems"); title below is as printed on the
+% arXiv v2 PDF p.1, the arXiv API record and the NDSS paper page.
+@inproceedings{wu2025isolategpt,
+  title     = {{IsolateGPT}: An Execution Isolation Architecture for {LLM}-Based Agentic Systems},
+  author    = {Wu, Yuhao and Roesner, Franziska and Kohno, Tadayoshi and Zhang, Ning and Iqbal, Umar},
+  booktitle = {Proceedings 2025 Network and Distributed System Security Symposium (NDSS)},
+  publisher = {Internet Society},
+  year      = {2025},
+  doi       = {10.14722/ndss.2025.241131},
+  eprint    = {2403.04960},
+  archiveprefix = {arXiv}
+}
+
+% A NeurIPS 2026 poster page with this title exists (a02b); proceedings entry not checked, so cited as arXiv.
+@misc{costa2025fides,
+  title         = {Securing {AI} Agents with Information-Flow Control},
+  author        = {Costa, Manuel and K{\"o}pf, Boris and Kolluri, Aashish and Paverd, Andrew and Russinovich, Mark and Salem, Ahmed and Tople, Shruti and Wutschitz, Lukas and Zanella-B{\'e}guelin, Santiago},
+  year          = {2025},
+  eprint        = {2505.23643},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2505.23643v2},
+  note          = {arXiv:2505.23643v2, 3 Sep 2025}
+}
+
+% DOI from the arXiv API record, confirmed on Crossref by r01 (no page numbers in Crossref).
+@inproceedings{li2026ace,
+  title     = {{ACE}: A Security Architecture for {LLM}-Integrated App Systems},
+  author    = {Li, Evan and Mallick, Tushin and Rose, Evan and Robertson, William and Oprea, Alina and Nita-Rotaru, Cristina},
+  booktitle = {Proceedings 2026 Network and Distributed System Security Symposium (NDSS)},
+  publisher = {Internet Society},
+  year      = {2026},
+  doi       = {10.14722/ndss.2026.230352},
+  eprint    = {2504.20984},
+  archiveprefix = {arXiv}
+}
+
+@misc{wu2024fsecure,
+  title         = {System-Level Defense against Indirect Prompt Injection Attacks: An Information Flow Control Perspective},
+  author        = {Wu, Fangzhou and Cecchetti, Ethan and Xiao, Chaowei},
+  year          = {2024},
+  eprint        = {2409.19091},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2409.19091v2},
+  note          = {arXiv:2409.19091v2, 10 Oct 2024}
+}
+
+% Authors and pages from PMLR citation_* metadata (r01).
+@inproceedings{zhu2025melon,
+  title     = {{MELON}: Provable Defense Against Indirect Prompt Injection Attacks in {AI} Agents},
+  author    = {Zhu, Kaijie and Yang, Xianjun and Wang, Jindong and Guo, Wenbo and Wang, William Yang},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {267},
+  pages     = {80310--80329},
+  year      = {2025},
+  url       = {https://proceedings.mlr.press/v267/zhu25z.html},
+  eprint    = {2502.05174},
+  archiveprefix = {arXiv}
+}
+
+% DOI from the arXiv API record, confirmed on Crossref by r01 (container, pages 8-17, issued 14 May 2025).
+@inproceedings{tsai2025conseca,
+  title     = {Contextual Agent Security: A Policy for Every Purpose},
+  author    = {Tsai, Lillian and Bagdasarian, Eugene},
+  booktitle = {Proceedings of the Workshop on Hot Topics in Operating Systems (HotOS 2025)},
+  publisher = {ACM},
+  pages     = {8--17},
+  year      = {2025},
+  doi       = {10.1145/3713082.3730378},
+  eprint    = {2501.17070},
+  archiveprefix = {arXiv}
+}
+
+% Abstract only read.
+@misc{zhong2025rtbas,
+  title         = {{RTBAS}: Defending {LLM} Agents Against Prompt Injection and Privacy Leakage},
+  author        = {Zhong, Peter Yong and Chen, Siyuan and Wang, Ruiqi and McCall, McKenna and Titzer, Ben L. and Miller, Heather and Gibbons, Phillip B.},
+  year          = {2025},
+  eprint        = {2502.08966},
+  archiveprefix = {arXiv},
+  url           = {https://arxiv.org/abs/2502.08966v2},
+  note          = {arXiv:2502.08966v2, 14 Feb 2025}
+}
+
+% Abstract only read. DOI from the arXiv API record, confirmed on Crossref by r01.
+@inproceedings{wang2026agentspec,
+  title     = {{AgentSpec}: Customizable Runtime Enforcement for Safe and Reliable {LLM} Agents},
+  author    = {Wang, Haoyu and Poskitt, Christopher M. and Sun, Jun},
+  booktitle = {Proceedings of the 2026 IEEE/ACM 48th International Conference on Software Engineering (ICSE 2026)},
+  publisher = {ACM},
+  pages     = {2938--2950},
+  year      = {2026},
+  doi       = {10.1145/3744916.3764546},
+  eprint    = {2503.18666},
+  archiveprefix = {arXiv}
+}
+
+% Abstract only read.
+@misc{kim2025pfi,
+  title         = {Prompt Flow Integrity to Prevent Privilege Escalation in {LLM} Agents},
+  author        = {Kim, Juhee and Choi, Woohyuk and Lee, Byoungyoung},
+  year          = {2025},
+  eprint        = {2503.15547},
+  archiveprefix = {arXiv},
+  url           = {https://arxiv.org/abs/2503.15547v2},
+  note          = {arXiv:2503.15547v2, 21 Apr 2025}
+}
+
+% Abstract only read.
+@misc{wang2025agentarmor,
+  title         = {{AgentArmor}: Enforcing Program Analysis on Agent Runtime Trace to Defend Against Prompt Injection},
+  author        = {Wang, Peiran and Liu, Yang and Lu, Yunfei and Cai, Yifeng and Chen, Hongbo and Yang, Qingyou and Zhang, Jie and Hong, Jue and Wu, Ye},
+  year          = {2025},
+  eprint        = {2508.01249},
+  archiveprefix = {arXiv},
+  url           = {https://arxiv.org/abs/2508.01249v3},
+  note          = {arXiv:2508.01249v3, 18 Nov 2025}
+}
+
+% Abstract only read.
+@misc{beurerkellner2025designpatterns,
+  title         = {Design Patterns for Securing {LLM} Agents against Prompt Injections},
+  author        = {Beurer-Kellner, Luca and Buesser, Beat and Cre{\c{t}}u, Ana-Maria and Debenedetti, Edoardo and Dobos, Daniel and Fabian, Daniel and Fischer, Marc and Froelicher, David and Grosse, Kathrin and Naeff, Daniel and Ozoani, Ezinwanne and Paverd, Andrew and Tram{\`e}r, Florian and Volhejn, V{\'a}clav},
+  year          = {2025},
+  eprint        = {2506.08837},
+  archiveprefix = {arXiv},
+  url           = {https://arxiv.org/abs/2506.08837v3},
+  note          = {arXiv:2506.08837v3, 27 Jun 2025}
+}
+
+% ---------------------------------------------------------------- Round-2 leads (r01): metadata and abstract
+% checked via the arXiv API on 4 Dec 2026; full text NOT read; NOT matrix rows. Listed as leads by a02b.
+
+@misc{zhu2025miniscope,
+  title         = {{MiniScope}: Authorizing Agents with Least-Privilege Permissions},
+  author        = {Zhu, Jinhao and Huang, Xiao and Tseng, Kevin},
+  year          = {2025},
+  eprint        = {2512.11147},
+  archiveprefix = {arXiv},
+  url           = {https://arxiv.org/abs/2512.11147v2},
+  note          = {arXiv:2512.11147v2}
+}
+
+@misc{goswami2025agenticjwt,
+  title         = {Agentic {JWT}: A Secure Delegation Protocol for Autonomous {AI} Agents},
+  author        = {Goswami, Abhishek},
+  year          = {2025},
+  eprint        = {2509.13597},
+  archiveprefix = {arXiv},
+  url           = {https://arxiv.org/abs/2509.13597v1},
+  note          = {arXiv:2509.13597v1, 16 Sep 2025}
+}
+
+% Surname split "Mellafe Zuvic" assumed from the arXiv author string "David Mellafe Zuvic"; check the PDF.
+@misc{mellafezuvic2026capabilitygates,
+  title         = {Capability Gates Are Not Authorization: Confused-Deputy Failures in {LLM} Agent Frameworks},
+  author        = {{Mellafe Zuvic}, David},
+  year          = {2026},
+  eprint        = {2606.28679},
+  archiveprefix = {arXiv},
+  url           = {https://arxiv.org/abs/2606.28679v1},
+  note          = {arXiv:2606.28679v1, 27 Jun 2026}
+}
+
+@misc{zhao2026clawguard,
+  title         = {{ClawGuard}: A Runtime Security Framework for Tool-Augmented {LLM} Agents Against Indirect Prompt Injection},
+  author        = {Zhao, Wei and Li, Zhe and Zhang, Peixin},
+  year          = {2026},
+  eprint        = {2604.11790},
+  archiveprefix = {arXiv},
+  url           = {https://arxiv.org/abs/2604.11790v2},
+  note          = {arXiv:2604.11790v2}
+}
+
+% ================================================================ 4. CHAMELEON-HASH AND TRAPDOOR WORK
+
+% Phase I ref [1]. Crossref issue date 2026-03 (vol. 176); available online 31 Oct 2025 (PDF p.1).
+@article{diazsanchez2026zerotrust,
+  author   = {D{\'\i}az-S{\'a}nchez, Daniel and Almenarez-Mendoza, Florina and Campo-V{\'a}zquez, Celeste and Garc{\'\i}a-Rubio, Carlos},
+  title    = {Zero-trust token authorization with trapdoor hashes for scalable distributed firewalls},
+  journal  = {Future Generation Computer Systems},
+  volume   = {176},
+  pages    = {108227},
+  year     = {2026},
+  doi      = {10.1016/j.future.2025.108227},
+  note     = {Article 108227}
+}
+
+% Crossref still shows early-access pagination ("1-1"); vol/issue/pages from the CentAUR cover page of
+% phase 1 data/papers/02 (PDF p.1). Check IEEE Xplore before final use.
+@article{diazsanchez2025dnssec,
+  author   = {Diaz-Sanchez, Daniel and Almenarez, Florina and Campo, Celeste and Garc{\'\i}a-Rubio, Carlos and Sherratt, Simon},
+  title    = {Beyond {PKI}: A {DNSSEC} Delegation Approach for Scalable Dynamic Credential Management in {IoT}},
+  journal  = {IEEE Internet of Things Journal},
+  volume   = {12},
+  number   = {21},
+  pages    = {45663--45679},
+  year     = {2025},
+  doi      = {10.1109/JIOT.2025.3600371}
+}
+
+@inproceedings{krawczyk2000chameleon,
+  author    = {Krawczyk, Hugo and Rabin, Tal},
+  title     = {Chameleon Signatures},
+  booktitle = {Proceedings of the Network and Distributed System Security Symposium ({NDSS} 2000)},
+  year      = {2000},
+  url       = {https://www.ndss-symposium.org/ndss2000/chameleon-signatures/}
+}
+
+% Version cited by [1] (ref [34]) and the DNSSEC paper (ref [47]). Abstract page only.
+@misc{krawczyk1998chameleonhashing,
+  author        = {Krawczyk, Hugo and Rabin, Tal},
+  title         = {Chameleon Hashing and Signatures},
+  howpublished  = {Cryptology ePrint Archive, Paper 1998/010},
+  year          = {1998},
+  url           = {https://eprint.iacr.org/1998/010}
+}
+
+% Metadata only.
+@inproceedings{ateniese2004idchameleon,
+  author    = {Ateniese, Giuseppe and de Medeiros, Breno},
+  title     = {Identity-Based Chameleon Hash and Applications},
+  booktitle = {Financial Cryptography ({FC} 2004)},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  pages     = {164--180},
+  year      = {2004},
+  doi       = {10.1007/978-3-540-27809-2_19}
+}
+
+% FULL TEXT NOT READ (ePrint PDF HTTP 403 for a02c; Springer behind login). Named by SPEC 6.4 as CapAuth's scheme.
+% Editors (Blundo, Cimato) as printed in [1] ref [36]. LNCS volume number not verified.
+@inproceedings{ateniese2004keyexposure,
+  author    = {Ateniese, Giuseppe and de Medeiros, Breno},
+  title     = {On the Key Exposure Problem in Chameleon Hashes},
+  booktitle = {Security in Communication Networks ({SCN} 2004)},
+  editor    = {Blundo, C. and Cimato, S.},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  pages     = {165--179},
+  year      = {2005},
+  doi       = {10.1007/978-3-540-30598-9_12},
+  note      = {Full version: Cryptology ePrint Archive, Paper 2004/243}
+}
+
+% Metadata and ePrint 2004/038 abstract only.
+@inproceedings{chen2004keyexposure,
+  author    = {Chen, Xiaofeng and Zhang, Fangguo and Kim, Kwangjo},
+  title     = {Chameleon Hashing Without Key Exposure},
+  booktitle = {Information Security ({ISC} 2004)},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  pages     = {87--98},
+  year      = {2004},
+  doi       = {10.1007/978-3-540-30144-8_8}
+}
+
+% Metadata only. LNCS volume 3679 taken from Derler et al. 2019 ref [4] (p.12), not from Crossref.
+@inproceedings{ateniese2005sanitizable,
+  author    = {Ateniese, Giuseppe and Chou, Daniel H. and de Medeiros, Breno and Tsudik, Gene},
+  title     = {Sanitizable Signatures},
+  booktitle = {Computer Security -- {ESORICS} 2005},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {3679},
+  publisher = {Springer},
+  pages     = {159--177},
+  year      = {2005},
+  doi       = {10.1007/11555827_10}
+}
+
+% Metadata only.
+@inproceedings{klonowski2006extsanitizable,
+  author    = {Klonowski, Marek and Lauks, Anna},
+  title     = {Extended Sanitizable Signatures},
+  booktitle = {Information Security and Cryptology -- {ICISC} 2006},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  pages     = {343--355},
+  year      = {2006},
+  doi       = {10.1007/11927587_28}
+}
+
+% Abstract page only (venue "unknown" on ePrint).
+@misc{chen2009kefdl,
+  author       = {Chen, Xiaofeng and Zhang, Fangguo and Tian, Haibo and Wei, Baodian and Kim, Kwangjo},
+  title        = {Key-Exposure Free Chameleon Hashing and Signatures Based on Discrete Logarithm Systems},
+  howpublished = {Cryptology ePrint Archive, Paper 2009/035},
+  year         = {2009},
+  url          = {https://eprint.iacr.org/2009/035}
+}
+
+% Metadata and ePrint 2017/011 abstract only.
+@inproceedings{camenisch2017chet,
+  author    = {Camenisch, Jan and Derler, David and Krenn, Stephan and P{\"o}hls, Henrich C. and Samelin, Kai and Slamanig, Daniel},
+  title     = {Chameleon-Hashes with Ephemeral Trapdoors},
+  booktitle = {Public-Key Cryptography -- {PKC} 2017},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  pages     = {152--182},
+  year      = {2017},
+  doi       = {10.1007/978-3-662-54388-7_6},
+  note      = {Full version: Cryptology ePrint Archive, Paper 2017/011}
+}
+
+% Metadata and ePrint 2016/757 abstract only.
+@inproceedings{ateniese2017redactable,
+  author    = {Ateniese, Giuseppe and Magri, Bernardo and Venturi, Daniele and Andrade, Ewerton},
+  title     = {Redactable Blockchain -- or -- Rewriting History in {Bitcoin} and Friends},
+  booktitle = {2017 {IEEE} European Symposium on Security and Privacy ({EuroS\&P})},
+  pages     = {111--126},
+  year      = {2017},
+  doi       = {10.1109/EuroSP.2017.37},
+  note      = {Full version: Cryptology ePrint Archive, Paper 2016/757}
+}
+
+@inproceedings{derler2019pch,
+  author    = {Derler, David and Samelin, Kai and Slamanig, Daniel and Striecks, Christoph},
+  title     = {Fine-Grained and Controlled Rewriting in Blockchains: Chameleon-Hashing Gone Attribute-Based},
+  booktitle = {Proceedings 2019 Network and Distributed System Security Symposium (NDSS)},
+  publisher = {Internet Society},
+  year      = {2019},
+  doi       = {10.14722/ndss.2019.23066}
+}
+
+% Abstract only (sanitizable signatures, not chameleon hashes).
+@misc{mukta2023vctp,
+  author        = {Mukta, Rahma and Teh, Rue C. and Paik, Hye-young and Lu, Qinghua and Kanhere, Salil S.},
+  title         = {{VCTP}: A Verifiable Credential-based Trust Propagation Protocol for Personal Issuers in Self-Sovereign Identity Platforms},
+  year          = {2023},
+  eprint        = {2308.01539},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2308.01539v1},
+  note          = {arXiv:2308.01539v1, 3 Aug 2023}
+}
+
+% ================================================================ 5. BENCHMARKS
+
+% Pages from the NeurIPS proceedings page metadata and Crossref (r01). Paper v1 counts: 97 tasks, 629 security cases;
+% later suite versions have 949 attacked instances (CaMeL p.14; AgentCap v2 p.6) - state the version used.
+@inproceedings{debenedetti2024agentdojo,
+  title     = {{AgentDojo}: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for {LLM} Agents},
+  author    = {Debenedetti, Edoardo and Zhang, Jie and Balunovi{\'c}, Mislav and Beurer-Kellner, Luca and Fischer, Marc and Tram{\`e}r, Florian},
+  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024), Datasets and Benchmarks Track},
+  volume    = {37},
+  pages     = {82895--82920},
+  year      = {2024},
+  doi       = {10.52202/079017-2636},
+  eprint    = {2406.13352},
+  archiveprefix = {arXiv}
+}
+
+@inproceedings{zhan2024injecagent,
+  title     = {{InjecAgent}: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents},
+  author    = {Zhan, Qiusi and Liang, Zhixiang and Ying, Zifan and Kang, Daniel},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2024},
+  pages     = {10471--10506},
+  year      = {2024},
+  doi       = {10.18653/v1/2024.findings-acl.624},
+  eprint    = {2403.02691},
+  archiveprefix = {arXiv}
+}
+
+% ================================================================ 6. FOUNDATIONS AND PRIMITIVES (cited; not matrix rows)
+
+@misc{rfc8032,
+  series       = {Request for Comments},
+  number       = {8032},
+  howpublished = {RFC 8032},
+  publisher    = {RFC Editor},
+  doi          = {10.17487/RFC8032},
+  url          = {https://www.rfc-editor.org/info/rfc8032},
+  author       = {Josefsson, S. and Liusvaara, I.},
+  title        = {{Edwards-Curve Digital Signature Algorithm (EdDSA)}},
+  year         = {2017},
+  month        = jan,
+  note         = {IRTF stream, Informational}
+}
+
+% Journal version (primary). Page numbers in paper_notes refer to the 2011-09-26 author version.
+@article{bernstein2012ed25519,
+  author    = {Bernstein, Daniel J. and Duif, Niels and Lange, Tanja and Schwabe, Peter and Yang, Bo-Yin},
+  title     = {High-speed high-security signatures},
+  journal   = {Journal of Cryptographic Engineering},
+  volume    = {2},
+  number    = {2},
+  pages     = {77--89},
+  year      = {2012},
+  publisher = {Springer},
+  doi       = {10.1007/s13389-012-0027-1}
+}
+
+% Conference version of the same work; cite one of the two.
+@inproceedings{bernstein2011ed25519ches,
+  author    = {Bernstein, Daniel J. and Duif, Niels and Lange, Tanja and Schwabe, Peter and Yang, Bo-Yin},
+  title     = {High-Speed High-Security Signatures},
+  booktitle = {Cryptographic Hardware and Embedded Systems -- CHES 2011},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {124--142},
+  year      = {2011},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-642-23951-9_9}
+}
+
+@misc{rfc8949,
+  series       = {Request for Comments},
+  number       = {8949},
+  howpublished = {RFC 8949},
+  publisher    = {RFC Editor},
+  doi          = {10.17487/RFC8949},
+  url          = {https://www.rfc-editor.org/info/rfc8949},
+  author       = {Bormann, C. and Hoffman, P.},
+  title        = {{Concise Binary Object Representation (CBOR)}},
+  year         = {2020},
+  month        = dec,
+  note         = {Internet Standard, STD 94}
+}
+
+% Full text not read (ACM DL HTTP 403); cite only for the origin of the capability concept.
+@article{dennis1966programming,
+  author    = {Dennis, Jack B. and Van Horn, Earl C.},
+  title     = {Programming semantics for multiprogrammed computations},
+  journal   = {Communications of the ACM},
+  volume    = {9},
+  number    = {3},
+  pages     = {143--155},
+  year      = {1966},
+  month     = mar,
+  publisher = {ACM},
+  doi       = {10.1145/365230.365252}
+}
+
+% Only Section I read (MIT-hosted HTML).
+@article{saltzer1975protection,
+  author    = {Saltzer, J. H. and Schroeder, M. D.},
+  title     = {The protection of information in computer systems},
+  journal   = {Proceedings of the IEEE},
+  volume    = {63},
+  number    = {9},
+  pages     = {1278--1308},
+  year      = {1975},
+  publisher = {IEEE},
+  doi       = {10.1109/PROC.1975.9939}
+}
+
+% Full text not read (ACM DL HTTP 403; author site TLS error); content known only via Miller et al. 2003.
+@article{hardy1988confused,
+  author    = {Hardy, Norm},
+  title     = {The Confused Deputy},
+  journal   = {ACM SIGOPS Operating Systems Review},
+  volume    = {22},
+  number    = {4},
+  pages     = {36--38},
+  year      = {1988},
+  month     = oct,
+  publisher = {ACM},
+  doi       = {10.1145/54289.871709}
+}
+
+% UNVERIFIED (deliberately not in the entry): report number SRL2003-02 and issuing body (JHU SRL host unreachable).
+% The URL below is the copy cited by the UCAN spec; it answered HTTP 403 to a HEAD request (a02a). Text read from a
+% course mirror of the same byte size (scratchpad only, not archived).
+@misc{miller2003capability,
+  author       = {Miller, Mark S. and Yee, Ka-Ping and Shapiro, Jonathan},
+  title        = {Capability Myths Demolished},
+  year         = {2003},
+  url          = {https://papers.agoric.com/assets/pdf/papers/capability-myths-demolished.pdf}
+}

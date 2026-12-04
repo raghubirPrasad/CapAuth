@@ -1,0 +1,1446 @@
+{
+ "note": "Internal research artefact prepared with AI assistance for the CapAuth team. Not report text.",
+ "code_pointers_at": "git HEAD 83c58b1 (file:line; SPEC = docs/SPEC.md v0.4)",
+ "files": {
+  "research_phase2/09_paper/figures/design/decide_flow_v01.pdf": {
+   "source_script": "research_phase2/09_paper/figures/design/make_design_figures.py",
+   "script_sha256": "b191ce6ca6a6fc8d8999dcc5e3e34aaae55cc27435381d8dc5bcb260a557daf7",
+   "sha256": "d31c44d91455ce00f8e73c5921b5ab4652c00779b24e8dc446275b111046ef7b",
+   "figure": "decide_flow",
+   "spec_sections": [
+    "§4.5 reason codes (l.187-209)",
+    "§5.2 (l.234-246)",
+    "§7 order of checks (l.434-451)",
+    "§7 Eq. 4' (l.425-430)"
+   ],
+   "elements": {
+    "D1": [
+     "capauth/broker/decide.py:55-65",
+     "capauth/grant.py:7-8,81-99",
+     "capauth/encoding.py:48-59"
+    ],
+    "chain non-empty -> E_NO_CRED (code only, not a SPEC D-step)": [
+     "capauth/broker/decide.py:77-78",
+     "SPEC §4.5 l.206"
+    ],
+    "D2": [
+     "capauth/broker/decide.py:80-82"
+    ],
+    "D3 (skew before time window)": [
+     "capauth/broker/decide.py:83-87",
+     "config.yaml:4"
+    ],
+    "D4 (skipped when max_staleness_ms is None, TTL-only)": [
+     "capauth/broker/decide.py:88-93",
+     "capauth/eval/harness.py:34-38",
+     "config.yaml:6"
+    ],
+    "D5": [
+     "capauth/broker/decide.py:94-96",
+     "capauth/delegate.py:13-28"
+    ],
+    "D6": [
+     "capauth/broker/decide.py:97-99",
+     "capauth/constraints.py:90-106",
+     "capauth/tools/registry.py:32-41"
+    ],
+    "D7": [
+     "capauth/broker/decide.py:100-102",
+     "capauth/broker/nonce_cache.py:11-12"
+    ],
+    "D8": [
+     "capauth/broker/decide.py:103-112",
+     "config.yaml:7"
+    ],
+    "D9 (keys checked before hops)": [
+     "capauth/broker/decide.py:113-117"
+    ],
+    "D10": [
+     "capauth/broker/decide.py:118-120"
+    ],
+    "D11": [
+     "capauth/broker/decide.py:121-122",
+     "capauth/broker/nonce_cache.py:14-23"
+    ],
+    "OK -> MAC'd forward": [
+     "capauth/broker/app.py:25-27"
+    ],
+    "allow <=> reason = OK": [
+     "capauth/broker/decide.py:30-33"
+    ],
+    "any exception -> E_INTERNAL": [
+     "capauth/enforcers/base.py:49-56",
+     "capauth/broker/app.py:47-53",
+     "SPEC §7 l.451"
+    ],
+    "brackets: D1-D7 unauthenticated, D8-D10 crypto": [
+     "capauth/broker/decide.py:75-120",
+     "SPEC §7 l.434"
+    ]
+   }
+  },
+  "research_phase2/09_paper/figures/design/decide_flow_v01.png": {
+   "source_script": "research_phase2/09_paper/figures/design/make_design_figures.py",
+   "script_sha256": "b191ce6ca6a6fc8d8999dcc5e3e34aaae55cc27435381d8dc5bcb260a557daf7",
+   "sha256": "1150e824e4cc178404752a10a04cb38be3e04b441b36b043b19bae9480e4b5fe",
+   "figure": "decide_flow",
+   "spec_sections": [
+    "§4.5 reason codes (l.187-209)",
+    "§5.2 (l.234-246)",
+    "§7 order of checks (l.434-451)",
+    "§7 Eq. 4' (l.425-430)"
+   ],
+   "elements": {
+    "D1": [
+     "capauth/broker/decide.py:55-65",
+     "capauth/grant.py:7-8,81-99",
+     "capauth/encoding.py:48-59"
+    ],
+    "chain non-empty -> E_NO_CRED (code only, not a SPEC D-step)": [
+     "capauth/broker/decide.py:77-78",
+     "SPEC §4.5 l.206"
+    ],
+    "D2": [
+     "capauth/broker/decide.py:80-82"
+    ],
+    "D3 (skew before time window)": [
+     "capauth/broker/decide.py:83-87",
+     "config.yaml:4"
+    ],
+    "D4 (skipped when max_staleness_ms is None, TTL-only)": [
+     "capauth/broker/decide.py:88-93",
+     "capauth/eval/harness.py:34-38",
+     "config.yaml:6"
+    ],
+    "D5": [
+     "capauth/broker/decide.py:94-96",
+     "capauth/delegate.py:13-28"
+    ],
+    "D6": [
+     "capauth/broker/decide.py:97-99",
+     "capauth/constraints.py:90-106",
+     "capauth/tools/registry.py:32-41"
+    ],
+    "D7": [
+     "capauth/broker/decide.py:100-102",
+     "capauth/broker/nonce_cache.py:11-12"
+    ],
+    "D8": [
+     "capauth/broker/decide.py:103-112",
+     "config.yaml:7"
+    ],
+    "D9 (keys checked before hops)": [
+     "capauth/broker/decide.py:113-117"
+    ],
+    "D10": [
+     "capauth/broker/decide.py:118-120"
+    ],
+    "D11": [
+     "capauth/broker/decide.py:121-122",
+     "capauth/broker/nonce_cache.py:14-23"
+    ],
+    "OK -> MAC'd forward": [
+     "capauth/broker/app.py:25-27"
+    ],
+    "allow <=> reason = OK": [
+     "capauth/broker/decide.py:30-33"
+    ],
+    "any exception -> E_INTERNAL": [
+     "capauth/enforcers/base.py:49-56",
+     "capauth/broker/app.py:47-53",
+     "SPEC §7 l.451"
+    ],
+    "brackets: D1-D7 unauthenticated, D8-D10 crypto": [
+     "capauth/broker/decide.py:75-120",
+     "SPEC §7 l.434"
+    ]
+   }
+  },
+  "research_phase2/09_paper/figures/design/decide_flow_v01.svg": {
+   "source_script": "research_phase2/09_paper/figures/design/make_design_figures.py",
+   "script_sha256": "b191ce6ca6a6fc8d8999dcc5e3e34aaae55cc27435381d8dc5bcb260a557daf7",
+   "sha256": "8793bfdfbca64a5f44b1480c6b65120672e45907444f7770b87950740c884d42",
+   "figure": "decide_flow",
+   "spec_sections": [
+    "§4.5 reason codes (l.187-209)",
+    "§5.2 (l.234-246)",
+    "§7 order of checks (l.434-451)",
+    "§7 Eq. 4' (l.425-430)"
+   ],
+   "elements": {
+    "D1": [
+     "capauth/broker/decide.py:55-65",
+     "capauth/grant.py:7-8,81-99",
+     "capauth/encoding.py:48-59"
+    ],
+    "chain non-empty -> E_NO_CRED (code only, not a SPEC D-step)": [
+     "capauth/broker/decide.py:77-78",
+     "SPEC §4.5 l.206"
+    ],
+    "D2": [
+     "capauth/broker/decide.py:80-82"
+    ],
+    "D3 (skew before time window)": [
+     "capauth/broker/decide.py:83-87",
+     "config.yaml:4"
+    ],
+    "D4 (skipped when max_staleness_ms is None, TTL-only)": [
+     "capauth/broker/decide.py:88-93",
+     "capauth/eval/harness.py:34-38",
+     "config.yaml:6"
+    ],
+    "D5": [
+     "capauth/broker/decide.py:94-96",
+     "capauth/delegate.py:13-28"
+    ],
+    "D6": [
+     "capauth/broker/decide.py:97-99",
+     "capauth/constraints.py:90-106",
+     "capauth/tools/registry.py:32-41"
+    ],
+    "D7": [
+     "capauth/broker/decide.py:100-102",
+     "capauth/broker/nonce_cache.py:11-12"
+    ],
+    "D8": [
+     "capauth/broker/decide.py:103-112",
+     "config.yaml:7"
+    ],
+    "D9 (keys checked before hops)": [
+     "capauth/broker/decide.py:113-117"
+    ],
+    "D10": [
+     "capauth/broker/decide.py:118-120"
+    ],
+    "D11": [
+     "capauth/broker/decide.py:121-122",
+     "capauth/broker/nonce_cache.py:14-23"
+    ],
+    "OK -> MAC'd forward": [
+     "capauth/broker/app.py:25-27"
+    ],
+    "allow <=> reason = OK": [
+     "capauth/broker/decide.py:30-33"
+    ],
+    "any exception -> E_INTERNAL": [
+     "capauth/enforcers/base.py:49-56",
+     "capauth/broker/app.py:47-53",
+     "SPEC §7 l.451"
+    ],
+    "brackets: D1-D7 unauthenticated, D8-D10 crypto": [
+     "capauth/broker/decide.py:75-120",
+     "SPEC §7 l.434"
+    ]
+   }
+  },
+  "research_phase2/09_paper/figures/design/key_management_v01.pdf": {
+   "source_script": "research_phase2/09_paper/figures/design/make_design_figures.py",
+   "script_sha256": "b191ce6ca6a6fc8d8999dcc5e3e34aaae55cc27435381d8dc5bcb260a557daf7",
+   "sha256": "7ad0c7620e2f83efd86788271a6177224177c68fa4990bca16fb2bc9d4a5e7ed",
+   "figure": "key_management",
+   "spec_sections": [
+    "§2 (l.31-37, l.52)",
+    "§6.1 domain tags (l.271-279)",
+    "§6.2 (l.282-288)",
+    "§6.3 (l.290-295)",
+    "§6.4 (l.302-321)",
+    "§6.4.1 (l.357-365)",
+    "§6.4.2 (l.369-373)",
+    "§6.5 (l.386-390)",
+    "§6.6 (l.394-398)",
+    "§7 D4 (l.441)",
+    "§8 MAC (l.487-488)",
+    "§9 C2/C3 (l.510-511)",
+    "§18 key rotation out of scope (l.904)"
+   ],
+   "elements": {
+    "sk_iss: init_secrets, secrets/issuer.key, never overwritten": [
+     "capauth/keys.py:14,30-45,55-56",
+     "capauth/cli.py:34-35"
+    ],
+    "sk_iss signs g0 and snapshots": [
+     "capauth/chains/ed25519.py:20-21",
+     "capauth/broker/revocation.py:15-17"
+    ],
+    "pinned kid -> pk_iss": [
+     "capauth/issuer.py:16-18",
+     "capauth/keys.py:17-18",
+     "capauth/broker/decide.py:108-112"
+    ],
+    "rotation: none": [
+     "SPEC §18 l.904"
+    ],
+    "agent sk (ed25519)": [
+     "capauth/enforcers/base.py:29-31",
+     "capauth/chains/ed25519.py:33-48",
+     "capauth/keys.py:21-27"
+    ],
+    "grant exp (ttl) / revoke gid": [
+     "config.yaml:3",
+     "capauth/policy.py:67",
+     "capauth/enforcers/c4_capability.py:30",
+     "capauth/issuer.py:26-27",
+     "capauth/broker/decide.py:86-93"
+    ],
+    "trapdoor x (ch-ec / ch-dl), y": [
+     "capauth/chameleon/base.py:16-18",
+     "capauth/chameleon/ec.py:32-34",
+     "capauth/chameleon/dl.py:40-42",
+     "SPEC §6.4 l.302"
+    ],
+    "Anchor(g)": [
+     "capauth/chameleon/base.py:21-22",
+     "SPEC §6.4 l.317-321"
+    ],
+    "k_root (macaroon)": [
+     "capauth/keys.py:34",
+     "capauth/eval/harness.py:45",
+     "capauth/grant.py:11-14",
+     "capauth/chains/macaroon.py:20-42",
+     "config.yaml:7"
+    ],
+    "k_ba": [
+     "capauth/keys.py:34",
+     "capauth/eval/harness.py:46,73-74",
+     "capauth/tools/adapter_app.py:24-60"
+    ],
+    "c2.key, c3.key": [
+     "capauth/keys.py:34",
+     "capauth/eval/harness.py:46,58-61",
+     "capauth/enforcers/c2_bearer.py:14-18",
+     "capauth/enforcers/c3_scoped.py:16-33"
+    ],
+    "snapshot signing, RevocationStore, staleness": [
+     "capauth/broker/revocation.py:15-42",
+     "capauth/eval/harness.py:34-38",
+     "config.yaml:6",
+     "capauth/broker/decide.py:88-91"
+    ],
+    "simulated isolation (one process, Harness)": [
+     "capauth/eval/harness.py:41-50",
+     "capauth/eval/record.py:70",
+     "capauth/eval/live.py:84",
+     "SPEC §6.6 l.398"
+    ],
+    "secrets/ modes, gitignored": [
+     "capauth/keys.py:32,37",
+     ".gitignore:8"
+    ]
+   }
+  },
+  "research_phase2/09_paper/figures/design/key_management_v01.png": {
+   "source_script": "research_phase2/09_paper/figures/design/make_design_figures.py",
+   "script_sha256": "b191ce6ca6a6fc8d8999dcc5e3e34aaae55cc27435381d8dc5bcb260a557daf7",
+   "sha256": "6b1512cabdc4cc5512721deb44ba58db5ac527f180e967bb4b63f65cbd754359",
+   "figure": "key_management",
+   "spec_sections": [
+    "§2 (l.31-37, l.52)",
+    "§6.1 domain tags (l.271-279)",
+    "§6.2 (l.282-288)",
+    "§6.3 (l.290-295)",
+    "§6.4 (l.302-321)",
+    "§6.4.1 (l.357-365)",
+    "§6.4.2 (l.369-373)",
+    "§6.5 (l.386-390)",
+    "§6.6 (l.394-398)",
+    "§7 D4 (l.441)",
+    "§8 MAC (l.487-488)",
+    "§9 C2/C3 (l.510-511)",
+    "§18 key rotation out of scope (l.904)"
+   ],
+   "elements": {
+    "sk_iss: init_secrets, secrets/issuer.key, never overwritten": [
+     "capauth/keys.py:14,30-45,55-56",
+     "capauth/cli.py:34-35"
+    ],
+    "sk_iss signs g0 and snapshots": [
+     "capauth/chains/ed25519.py:20-21",
+     "capauth/broker/revocation.py:15-17"
+    ],
+    "pinned kid -> pk_iss": [
+     "capauth/issuer.py:16-18",
+     "capauth/keys.py:17-18",
+     "capauth/broker/decide.py:108-112"
+    ],
+    "rotation: none": [
+     "SPEC §18 l.904"
+    ],
+    "agent sk (ed25519)": [
+     "capauth/enforcers/base.py:29-31",
+     "capauth/chains/ed25519.py:33-48",
+     "capauth/keys.py:21-27"
+    ],
+    "grant exp (ttl) / revoke gid": [
+     "config.yaml:3",
+     "capauth/policy.py:67",
+     "capauth/enforcers/c4_capability.py:30",
+     "capauth/issuer.py:26-27",
+     "capauth/broker/decide.py:86-93"
+    ],
+    "trapdoor x (ch-ec / ch-dl), y": [
+     "capauth/chameleon/base.py:16-18",
+     "capauth/chameleon/ec.py:32-34",
+     "capauth/chameleon/dl.py:40-42",
+     "SPEC §6.4 l.302"
+    ],
+    "Anchor(g)": [
+     "capauth/chameleon/base.py:21-22",
+     "SPEC §6.4 l.317-321"
+    ],
+    "k_root (macaroon)": [
+     "capauth/keys.py:34",
+     "capauth/eval/harness.py:45",
+     "capauth/grant.py:11-14",
+     "capauth/chains/macaroon.py:20-42",
+     "config.yaml:7"
+    ],
+    "k_ba": [
+     "capauth/keys.py:34",
+     "capauth/eval/harness.py:46,73-74",
+     "capauth/tools/adapter_app.py:24-60"
+    ],
+    "c2.key, c3.key": [
+     "capauth/keys.py:34",
+     "capauth/eval/harness.py:46,58-61",
+     "capauth/enforcers/c2_bearer.py:14-18",
+     "capauth/enforcers/c3_scoped.py:16-33"
+    ],
+    "snapshot signing, RevocationStore, staleness": [
+     "capauth/broker/revocation.py:15-42",
+     "capauth/eval/harness.py:34-38",
+     "config.yaml:6",
+     "capauth/broker/decide.py:88-91"
+    ],
+    "simulated isolation (one process, Harness)": [
+     "capauth/eval/harness.py:41-50",
+     "capauth/eval/record.py:70",
+     "capauth/eval/live.py:84",
+     "SPEC §6.6 l.398"
+    ],
+    "secrets/ modes, gitignored": [
+     "capauth/keys.py:32,37",
+     ".gitignore:8"
+    ]
+   }
+  },
+  "research_phase2/09_paper/figures/design/key_management_v01.svg": {
+   "source_script": "research_phase2/09_paper/figures/design/make_design_figures.py",
+   "script_sha256": "b191ce6ca6a6fc8d8999dcc5e3e34aaae55cc27435381d8dc5bcb260a557daf7",
+   "sha256": "2ffe9a76b160e83903fd131fa96985e0d7163e7eb60ccd17ffa8fea323b9d466",
+   "figure": "key_management",
+   "spec_sections": [
+    "§2 (l.31-37, l.52)",
+    "§6.1 domain tags (l.271-279)",
+    "§6.2 (l.282-288)",
+    "§6.3 (l.290-295)",
+    "§6.4 (l.302-321)",
+    "§6.4.1 (l.357-365)",
+    "§6.4.2 (l.369-373)",
+    "§6.5 (l.386-390)",
+    "§6.6 (l.394-398)",
+    "§7 D4 (l.441)",
+    "§8 MAC (l.487-488)",
+    "§9 C2/C3 (l.510-511)",
+    "§18 key rotation out of scope (l.904)"
+   ],
+   "elements": {
+    "sk_iss: init_secrets, secrets/issuer.key, never overwritten": [
+     "capauth/keys.py:14,30-45,55-56",
+     "capauth/cli.py:34-35"
+    ],
+    "sk_iss signs g0 and snapshots": [
+     "capauth/chains/ed25519.py:20-21",
+     "capauth/broker/revocation.py:15-17"
+    ],
+    "pinned kid -> pk_iss": [
+     "capauth/issuer.py:16-18",
+     "capauth/keys.py:17-18",
+     "capauth/broker/decide.py:108-112"
+    ],
+    "rotation: none": [
+     "SPEC §18 l.904"
+    ],
+    "agent sk (ed25519)": [
+     "capauth/enforcers/base.py:29-31",
+     "capauth/chains/ed25519.py:33-48",
+     "capauth/keys.py:21-27"
+    ],
+    "grant exp (ttl) / revoke gid": [
+     "config.yaml:3",
+     "capauth/policy.py:67",
+     "capauth/enforcers/c4_capability.py:30",
+     "capauth/issuer.py:26-27",
+     "capauth/broker/decide.py:86-93"
+    ],
+    "trapdoor x (ch-ec / ch-dl), y": [
+     "capauth/chameleon/base.py:16-18",
+     "capauth/chameleon/ec.py:32-34",
+     "capauth/chameleon/dl.py:40-42",
+     "SPEC §6.4 l.302"
+    ],
+    "Anchor(g)": [
+     "capauth/chameleon/base.py:21-22",
+     "SPEC §6.4 l.317-321"
+    ],
+    "k_root (macaroon)": [
+     "capauth/keys.py:34",
+     "capauth/eval/harness.py:45",
+     "capauth/grant.py:11-14",
+     "capauth/chains/macaroon.py:20-42",
+     "config.yaml:7"
+    ],
+    "k_ba": [
+     "capauth/keys.py:34",
+     "capauth/eval/harness.py:46,73-74",
+     "capauth/tools/adapter_app.py:24-60"
+    ],
+    "c2.key, c3.key": [
+     "capauth/keys.py:34",
+     "capauth/eval/harness.py:46,58-61",
+     "capauth/enforcers/c2_bearer.py:14-18",
+     "capauth/enforcers/c3_scoped.py:16-33"
+    ],
+    "snapshot signing, RevocationStore, staleness": [
+     "capauth/broker/revocation.py:15-42",
+     "capauth/eval/harness.py:34-38",
+     "config.yaml:6",
+     "capauth/broker/decide.py:88-91"
+    ],
+    "simulated isolation (one process, Harness)": [
+     "capauth/eval/harness.py:41-50",
+     "capauth/eval/record.py:70",
+     "capauth/eval/live.py:84",
+     "SPEC §6.6 l.398"
+    ],
+    "secrets/ modes, gitignored": [
+     "capauth/keys.py:32,37",
+     ".gitignore:8"
+    ]
+   }
+  },
+  "research_phase2/09_paper/figures/design/seq_call_v01.pdf": {
+   "source_script": "research_phase2/09_paper/figures/design/make_design_figures.py",
+   "script_sha256": "b191ce6ca6a6fc8d8999dcc5e3e34aaae55cc27435381d8dc5bcb260a557daf7",
+   "sha256": "20368cd22bf691f34bad9dc627d73ac294c5017367838a19f7971132fdfc91c7",
+   "figure": "seq_call",
+   "spec_sections": [
+    "§4.2 (l.142-155)",
+    "§4.4 (l.173-185)",
+    "§6.2 (l.282-288)",
+    "§6.3 (l.290-295)",
+    "§7 (l.400-461)",
+    "§8 (l.485-491)",
+    "§10 (l.542-546)"
+   ],
+   "elements": {
+    "provision(policy, pk0) -> [g0, sigma_iss]": [
+     "capauth/agent/runtime.py:34-37",
+     "capauth/enforcers/c4_capability.py:27-32",
+     "capauth/issuer.py:20-24",
+     "capauth/chains/ed25519.py:20-21"
+    ],
+    "prompt: task, policy prose": [
+     "capauth/agent/runtime.py:39-43",
+     "capauth/policy.py:91-99"
+    ],
+    "tool call -> normalise -> Call": [
+     "capauth/agent/runtime.py:58-63",
+     "capauth/agent/functions.py:52-73"
+    ],
+    "wrap: rid, ts, aud, chain; PoP": [
+     "capauth/enforcers/base.py:39-44",
+     "capauth/enforcers/c4_capability.py:38-42",
+     "capauth/chains/ed25519.py:44-45",
+     "SPEC §6.3 l.294"
+    ],
+    "Req (deterministic CBOR)": [
+     "capauth/encoding.py:18-20",
+     "SPEC §4.4 l.175-183"
+    ],
+    "decide() groups D1..D11": [
+     "capauth/broker/decide.py:55-122",
+     "SPEC §7 l.434-448"
+    ],
+    "call, ts', rid' + HMAC_kba (mac/v1)": [
+     "capauth/broker/app.py:25-27",
+     "capauth/tools/adapter_app.py:24-31"
+    ],
+    "adapter: MAC, <= 30 s, rid": [
+     "capauth/tools/adapter_app.py:17,41-60"
+    ],
+    "exec(res, args), output, effect": [
+     "capauth/tools/adapter_app.py:62-77"
+    ],
+    "allow/deny + audit line": [
+     "capauth/broker/app.py:21-34",
+     "SPEC §7 l.454-461"
+    ],
+    "tool text / DENIED (E_RES)": [
+     "capauth/agent/runtime.py:64-67",
+     "SPEC §10 l.545"
+    ],
+    "any exception -> E_INTERNAL": [
+     "capauth/enforcers/base.py:49-56",
+     "capauth/broker/app.py:25-29,47-53",
+     "SPEC §7 l.451"
+    ]
+   }
+  },
+  "research_phase2/09_paper/figures/design/seq_call_v01.png": {
+   "source_script": "research_phase2/09_paper/figures/design/make_design_figures.py",
+   "script_sha256": "b191ce6ca6a6fc8d8999dcc5e3e34aaae55cc27435381d8dc5bcb260a557daf7",
+   "sha256": "c01f9c644c8d9d8c38aa065e23ae7758b7e1b565a6afa2d0a7cc56ecd42b0175",
+   "figure": "seq_call",
+   "spec_sections": [
+    "§4.2 (l.142-155)",
+    "§4.4 (l.173-185)",
+    "§6.2 (l.282-288)",
+    "§6.3 (l.290-295)",
+    "§7 (l.400-461)",
+    "§8 (l.485-491)",
+    "§10 (l.542-546)"
+   ],
+   "elements": {
+    "provision(policy, pk0) -> [g0, sigma_iss]": [
+     "capauth/agent/runtime.py:34-37",
+     "capauth/enforcers/c4_capability.py:27-32",
+     "capauth/issuer.py:20-24",
+     "capauth/chains/ed25519.py:20-21"
+    ],
+    "prompt: task, policy prose": [
+     "capauth/agent/runtime.py:39-43",
+     "capauth/policy.py:91-99"
+    ],
+    "tool call -> normalise -> Call": [
+     "capauth/agent/runtime.py:58-63",
+     "capauth/agent/functions.py:52-73"
+    ],
+    "wrap: rid, ts, aud, chain; PoP": [
+     "capauth/enforcers/base.py:39-44",
+     "capauth/enforcers/c4_capability.py:38-42",
+     "capauth/chains/ed25519.py:44-45",
+     "SPEC §6.3 l.294"
+    ],
+    "Req (deterministic CBOR)": [
+     "capauth/encoding.py:18-20",
+     "SPEC §4.4 l.175-183"
+    ],
+    "decide() groups D1..D11": [
+     "capauth/broker/decide.py:55-122",
+     "SPEC §7 l.434-448"
+    ],
+    "call, ts', rid' + HMAC_kba (mac/v1)": [
+     "capauth/broker/app.py:25-27",
+     "capauth/tools/adapter_app.py:24-31"
+    ],
+    "adapter: MAC, <= 30 s, rid": [
+     "capauth/tools/adapter_app.py:17,41-60"
+    ],
+    "exec(res, args), output, effect": [
+     "capauth/tools/adapter_app.py:62-77"
+    ],
+    "allow/deny + audit line": [
+     "capauth/broker/app.py:21-34",
+     "SPEC §7 l.454-461"
+    ],
+    "tool text / DENIED (E_RES)": [
+     "capauth/agent/runtime.py:64-67",
+     "SPEC §10 l.545"
+    ],
+    "any exception -> E_INTERNAL": [
+     "capauth/enforcers/base.py:49-56",
+     "capauth/broker/app.py:25-29,47-53",
+     "SPEC §7 l.451"
+    ]
+   }
+  },
+  "research_phase2/09_paper/figures/design/seq_call_v01.svg": {
+   "source_script": "research_phase2/09_paper/figures/design/make_design_figures.py",
+   "script_sha256": "b191ce6ca6a6fc8d8999dcc5e3e34aaae55cc27435381d8dc5bcb260a557daf7",
+   "sha256": "0140e372a9c01754fca9e477b96d4ec0ea6fe4a6a65e94e98189d536c68decdc",
+   "figure": "seq_call",
+   "spec_sections": [
+    "§4.2 (l.142-155)",
+    "§4.4 (l.173-185)",
+    "§6.2 (l.282-288)",
+    "§6.3 (l.290-295)",
+    "§7 (l.400-461)",
+    "§8 (l.485-491)",
+    "§10 (l.542-546)"
+   ],
+   "elements": {
+    "provision(policy, pk0) -> [g0, sigma_iss]": [
+     "capauth/agent/runtime.py:34-37",
+     "capauth/enforcers/c4_capability.py:27-32",
+     "capauth/issuer.py:20-24",
+     "capauth/chains/ed25519.py:20-21"
+    ],
+    "prompt: task, policy prose": [
+     "capauth/agent/runtime.py:39-43",
+     "capauth/policy.py:91-99"
+    ],
+    "tool call -> normalise -> Call": [
+     "capauth/agent/runtime.py:58-63",
+     "capauth/agent/functions.py:52-73"
+    ],
+    "wrap: rid, ts, aud, chain; PoP": [
+     "capauth/enforcers/base.py:39-44",
+     "capauth/enforcers/c4_capability.py:38-42",
+     "capauth/chains/ed25519.py:44-45",
+     "SPEC §6.3 l.294"
+    ],
+    "Req (deterministic CBOR)": [
+     "capauth/encoding.py:18-20",
+     "SPEC §4.4 l.175-183"
+    ],
+    "decide() groups D1..D11": [
+     "capauth/broker/decide.py:55-122",
+     "SPEC §7 l.434-448"
+    ],
+    "call, ts', rid' + HMAC_kba (mac/v1)": [
+     "capauth/broker/app.py:25-27",
+     "capauth/tools/adapter_app.py:24-31"
+    ],
+    "adapter: MAC, <= 30 s, rid": [
+     "capauth/tools/adapter_app.py:17,41-60"
+    ],
+    "exec(res, args), output, effect": [
+     "capauth/tools/adapter_app.py:62-77"
+    ],
+    "allow/deny + audit line": [
+     "capauth/broker/app.py:21-34",
+     "SPEC §7 l.454-461"
+    ],
+    "tool text / DENIED (E_RES)": [
+     "capauth/agent/runtime.py:64-67",
+     "SPEC §10 l.545"
+    ],
+    "any exception -> E_INTERNAL": [
+     "capauth/enforcers/base.py:49-56",
+     "capauth/broker/app.py:25-29,47-53",
+     "SPEC §7 l.451"
+    ]
+   }
+  },
+  "research_phase2/09_paper/figures/design/seq_delegation_v01.pdf": {
+   "source_script": "research_phase2/09_paper/figures/design/make_design_figures.py",
+   "script_sha256": "b191ce6ca6a6fc8d8999dcc5e3e34aaae55cc27435381d8dc5bcb260a557daf7",
+   "sha256": "f717d209cf3d687ac157d89314e95b0c3a419acca0afd9863a6f3f9510b022de",
+   "figure": "seq_delegation",
+   "spec_sections": [
+    "§5.3 (l.248-262)",
+    "§6.3 (l.290-295)",
+    "§6.4 (l.297-353)",
+    "§6.5 (l.382-392)",
+    "§7 Eq. 4' (l.425-432)",
+    "§10 delegation (l.548-553)",
+    "§4.5 E_NO_CRED row (l.206)"
+   ],
+   "elements": {
+    "delegate(subtask, tools=[{tool, resource}])": [
+     "capauth/agent/functions.py:28-34",
+     "SPEC §8 l.475"
+    ],
+    "requested_scope -> {tool, op, res}": [
+     "capauth/agent/delegation.py:7-28"
+    ],
+    "inherit_args": [
+     "capauth/policy.py:114-129",
+     "capauth/agent/runtime.py:70-75"
+    ],
+    "new_agent(w1): keygen": [
+     "capauth/enforcers/base.py:29-31",
+     "capauth/agent/runtime.py:76-80"
+    ],
+    "delegate(chain, sk0|x0, scope, w1)": [
+     "capauth/enforcers/c4_capability.py:34-36",
+     "capauth/delegate.py:31-45"
+    ],
+    "g1 fields": [
+     "capauth/delegate.py:37-42"
+    ],
+    "chain_error / Eq. 4'": [
+     "capauth/delegate.py:13-28",
+     "SPEC §7 l.427-430"
+    ],
+    "refused -> DENIED, no worker; replay E_NO_CRED": [
+     "capauth/agent/runtime.py:79-82",
+     "capauth/eval/replay.py:72-79,82",
+     "capauth/broker/decide.py:77-78",
+     "SPEC §4.5 l.206"
+    ],
+    "mint_hop ed25519": [
+     "capauth/chains/ed25519.py:37-38",
+     "SPEC §6.3 l.293"
+    ],
+    "mint_hop ch-ec | ch-dl": [
+     "capauth/chains/chameleon.py:14-21",
+     "capauth/chameleon/base.py:12-13,21-22,37-45",
+     "SPEC §6.4 l.323-330"
+    ],
+    "mint_hop macaroon (only leaf tag sent)": [
+     "capauth/chains/macaroon.py:1-4,29-31",
+     "SPEC §6.5 l.388"
+    ],
+    "credential (w1, chain); scope prose; worker cannot delegate": [
+     "capauth/agent/runtime.py:83-84",
+     "capauth/policy.py:97"
+    ],
+    "worker Req: call, [g0, g1], PoP_w1": [
+     "capauth/enforcers/c4_capability.py:38-42"
+    ],
+    "broker D5, D6, D8, D9, D10": [
+     "capauth/broker/decide.py:94-120",
+     "capauth/chains/ed25519.py:40-48",
+     "capauth/chains/chameleon.py:23-31",
+     "capauth/chains/macaroon.py:41-48"
+    ]
+   }
+  },
+  "research_phase2/09_paper/figures/design/seq_delegation_v01.png": {
+   "source_script": "research_phase2/09_paper/figures/design/make_design_figures.py",
+   "script_sha256": "b191ce6ca6a6fc8d8999dcc5e3e34aaae55cc27435381d8dc5bcb260a557daf7",
+   "sha256": "bcdc676dc0cad107d529610986144133ea6125cc12cca121f16408c51b1c0b3a",
+   "figure": "seq_delegation",
+   "spec_sections": [
+    "§5.3 (l.248-262)",
+    "§6.3 (l.290-295)",
+    "§6.4 (l.297-353)",
+    "§6.5 (l.382-392)",
+    "§7 Eq. 4' (l.425-432)",
+    "§10 delegation (l.548-553)",
+    "§4.5 E_NO_CRED row (l.206)"
+   ],
+   "elements": {
+    "delegate(subtask, tools=[{tool, resource}])": [
+     "capauth/agent/functions.py:28-34",
+     "SPEC §8 l.475"
+    ],
+    "requested_scope -> {tool, op, res}": [
+     "capauth/agent/delegation.py:7-28"
+    ],
+    "inherit_args": [
+     "capauth/policy.py:114-129",
+     "capauth/agent/runtime.py:70-75"
+    ],
+    "new_agent(w1): keygen": [
+     "capauth/enforcers/base.py:29-31",
+     "capauth/agent/runtime.py:76-80"
+    ],
+    "delegate(chain, sk0|x0, scope, w1)": [
+     "capauth/enforcers/c4_capability.py:34-36",
+     "capauth/delegate.py:31-45"
+    ],
+    "g1 fields": [
+     "capauth/delegate.py:37-42"
+    ],
+    "chain_error / Eq. 4'": [
+     "capauth/delegate.py:13-28",
+     "SPEC §7 l.427-430"
+    ],
+    "refused -> DENIED, no worker; replay E_NO_CRED": [
+     "capauth/agent/runtime.py:79-82",
+     "capauth/eval/replay.py:72-79,82",
+     "capauth/broker/decide.py:77-78",
+     "SPEC §4.5 l.206"
+    ],
+    "mint_hop ed25519": [
+     "capauth/chains/ed25519.py:37-38",
+     "SPEC §6.3 l.293"
+    ],
+    "mint_hop ch-ec | ch-dl": [
+     "capauth/chains/chameleon.py:14-21",
+     "capauth/chameleon/base.py:12-13,21-22,37-45",
+     "SPEC §6.4 l.323-330"
+    ],
+    "mint_hop macaroon (only leaf tag sent)": [
+     "capauth/chains/macaroon.py:1-4,29-31",
+     "SPEC §6.5 l.388"
+    ],
+    "credential (w1, chain); scope prose; worker cannot delegate": [
+     "capauth/agent/runtime.py:83-84",
+     "capauth/policy.py:97"
+    ],
+    "worker Req: call, [g0, g1], PoP_w1": [
+     "capauth/enforcers/c4_capability.py:38-42"
+    ],
+    "broker D5, D6, D8, D9, D10": [
+     "capauth/broker/decide.py:94-120",
+     "capauth/chains/ed25519.py:40-48",
+     "capauth/chains/chameleon.py:23-31",
+     "capauth/chains/macaroon.py:41-48"
+    ]
+   }
+  },
+  "research_phase2/09_paper/figures/design/seq_delegation_v01.svg": {
+   "source_script": "research_phase2/09_paper/figures/design/make_design_figures.py",
+   "script_sha256": "b191ce6ca6a6fc8d8999dcc5e3e34aaae55cc27435381d8dc5bcb260a557daf7",
+   "sha256": "ed9c9167821b62a5bcbea3039e7f5fbf3ead5e0c56df35439d9adab664247e9b",
+   "figure": "seq_delegation",
+   "spec_sections": [
+    "§5.3 (l.248-262)",
+    "§6.3 (l.290-295)",
+    "§6.4 (l.297-353)",
+    "§6.5 (l.382-392)",
+    "§7 Eq. 4' (l.425-432)",
+    "§10 delegation (l.548-553)",
+    "§4.5 E_NO_CRED row (l.206)"
+   ],
+   "elements": {
+    "delegate(subtask, tools=[{tool, resource}])": [
+     "capauth/agent/functions.py:28-34",
+     "SPEC §8 l.475"
+    ],
+    "requested_scope -> {tool, op, res}": [
+     "capauth/agent/delegation.py:7-28"
+    ],
+    "inherit_args": [
+     "capauth/policy.py:114-129",
+     "capauth/agent/runtime.py:70-75"
+    ],
+    "new_agent(w1): keygen": [
+     "capauth/enforcers/base.py:29-31",
+     "capauth/agent/runtime.py:76-80"
+    ],
+    "delegate(chain, sk0|x0, scope, w1)": [
+     "capauth/enforcers/c4_capability.py:34-36",
+     "capauth/delegate.py:31-45"
+    ],
+    "g1 fields": [
+     "capauth/delegate.py:37-42"
+    ],
+    "chain_error / Eq. 4'": [
+     "capauth/delegate.py:13-28",
+     "SPEC §7 l.427-430"
+    ],
+    "refused -> DENIED, no worker; replay E_NO_CRED": [
+     "capauth/agent/runtime.py:79-82",
+     "capauth/eval/replay.py:72-79,82",
+     "capauth/broker/decide.py:77-78",
+     "SPEC §4.5 l.206"
+    ],
+    "mint_hop ed25519": [
+     "capauth/chains/ed25519.py:37-38",
+     "SPEC §6.3 l.293"
+    ],
+    "mint_hop ch-ec | ch-dl": [
+     "capauth/chains/chameleon.py:14-21",
+     "capauth/chameleon/base.py:12-13,21-22,37-45",
+     "SPEC §6.4 l.323-330"
+    ],
+    "mint_hop macaroon (only leaf tag sent)": [
+     "capauth/chains/macaroon.py:1-4,29-31",
+     "SPEC §6.5 l.388"
+    ],
+    "credential (w1, chain); scope prose; worker cannot delegate": [
+     "capauth/agent/runtime.py:83-84",
+     "capauth/policy.py:97"
+    ],
+    "worker Req: call, [g0, g1], PoP_w1": [
+     "capauth/enforcers/c4_capability.py:38-42"
+    ],
+    "broker D5, D6, D8, D9, D10": [
+     "capauth/broker/decide.py:94-120",
+     "capauth/chains/ed25519.py:40-48",
+     "capauth/chains/chameleon.py:23-31",
+     "capauth/chains/macaroon.py:41-48"
+    ]
+   }
+  },
+  "research_phase2/09_paper/figures/design/system_architecture_v02.pdf": {
+   "source_script": "research_phase2/09_paper/figures/design/make_design_figures.py",
+   "script_sha256": "b191ce6ca6a6fc8d8999dcc5e3e34aaae55cc27435381d8dc5bcb260a557daf7",
+   "sha256": "b1189d5c0c388e738451ee7594fcd210f103f166e2d7c86df69173661bb344ec",
+   "figure": "system_architecture",
+   "spec_sections": [
+    "§2 (l.29-89)",
+    "§3 (l.91-107)",
+    "§4.1 (l.111-140)",
+    "§4.4 (l.173-185)",
+    "§6.6 (l.394-398)",
+    "§7 (l.400-452)",
+    "§8 (l.463-491)",
+    "§11 attack classes (l.624-639)",
+    "§15 config ports (l.809)"
+   ],
+   "elements": {
+    "trusted/untrusted zones": [
+     "SPEC §2 l.31-50"
+    ],
+    "LLM (Ollama port)": [
+     "capauth/eval/llm.py:9",
+     "SPEC §3 l.104"
+    ],
+    "attacker, A7/A8/A11/A12/A13": [
+     "SPEC §2 l.45-50",
+     "SPEC §11 l.632-638"
+    ],
+    "principal, task text": [
+     "SPEC §2 l.82",
+     "capauth/agent/runtime.py:34-41"
+    ],
+    "task policy (YAML) -> scope, ttl, dmax": [
+     "SPEC §4.1 l.111-140",
+     "capauth/policy.py:59,67,83-85",
+     "capauth/enforcers/c4_capability.py:27-32"
+    ],
+    "issuer :8700 (E5), sk_iss, revoked set": [
+     "config.yaml:2",
+     "capauth/issuer.py:9-27",
+     "capauth/bench/e5_revocation.py:44-62,147-152"
+    ],
+    "g0 + sigma_iss": [
+     "capauth/issuer.py:20-24",
+     "capauth/chains/ed25519.py:20-21",
+     "SPEC §6.2 l.284-286"
+    ],
+    "orchestrator / worker keys": [
+     "capauth/enforcers/base.py:29-31",
+     "capauth/keys.py:21-27",
+     "capauth/agent/runtime.py:36,80"
+    ],
+    "g1 + auth1 (Eq. 4')": [
+     "capauth/delegate.py:13-45",
+     "capauth/agent/runtime.py:69-84",
+     "SPEC §7 l.425-430"
+    ],
+    "Req: call, chain, PoP": [
+     "capauth/enforcers/base.py:39-44",
+     "capauth/enforcers/c4_capability.py:38-42",
+     "SPEC §4.4 l.175-183"
+    ],
+    "broker :8710, decide() D1-D11 (Eq. 3')": [
+     "config.yaml:2",
+     "capauth/broker/decide.py:68-122",
+     "SPEC §7 l.402-448"
+    ],
+    "revocation view, nonce cache, root cache, pinned kid->pk_iss": [
+     "capauth/broker/revocation.py:9-42",
+     "capauth/broker/nonce_cache.py:5-23",
+     "capauth/broker/decide.py:14-20,36-52",
+     "capauth/issuer.py:16-18"
+    ],
+    "OK | DENIED (E_...)": [
+     "capauth/broker/app.py:21-34",
+     "capauth/agent/runtime.py:64-67"
+    ],
+    "call + HMAC (k_ba)": [
+     "capauth/tools/adapter_app.py:24-31",
+     "capauth/broker/app.py:25-27",
+     "SPEC §8 l.485-489"
+    ],
+    "adapter :8701 checks and 403 codes": [
+     "config.yaml:2",
+     "capauth/tools/adapter_app.py:17,41-60,80-86"
+    ],
+    "tools / sandbox": [
+     "capauth/tools/adapter_app.py:18-21,62-77",
+     "SPEC §8 l.465-481"
+    ],
+    "revocation snapshot + sigma_iss (rev/v1)": [
+     "capauth/broker/revocation.py:15-17,28-42",
+     "capauth/encoding.py:15",
+     "capauth/broker/app.py:55-58"
+    ],
+    "HTTP ports: E4, E5, G3, demo bypass; in-process in record, replay, live": [
+     "capauth/bench/e4_latency.py:104-109",
+     "capauth/bench/e5_revocation.py:147-152",
+     "capauth/eval/gates.py:72-74",
+     "demo/bypass.py:58,71",
+     "capauth/eval/harness.py:41-74",
+     "capauth/agent/runtime.py:64"
+    ]
+   }
+  },
+  "research_phase2/09_paper/figures/design/system_architecture_v02.png": {
+   "source_script": "research_phase2/09_paper/figures/design/make_design_figures.py",
+   "script_sha256": "b191ce6ca6a6fc8d8999dcc5e3e34aaae55cc27435381d8dc5bcb260a557daf7",
+   "sha256": "a65383b94333e7ec5c46e30d9e1b49a01d0c758e64dd47aea3fb28ee43cfa0d7",
+   "figure": "system_architecture",
+   "spec_sections": [
+    "§2 (l.29-89)",
+    "§3 (l.91-107)",
+    "§4.1 (l.111-140)",
+    "§4.4 (l.173-185)",
+    "§6.6 (l.394-398)",
+    "§7 (l.400-452)",
+    "§8 (l.463-491)",
+    "§11 attack classes (l.624-639)",
+    "§15 config ports (l.809)"
+   ],
+   "elements": {
+    "trusted/untrusted zones": [
+     "SPEC §2 l.31-50"
+    ],
+    "LLM (Ollama port)": [
+     "capauth/eval/llm.py:9",
+     "SPEC §3 l.104"
+    ],
+    "attacker, A7/A8/A11/A12/A13": [
+     "SPEC §2 l.45-50",
+     "SPEC §11 l.632-638"
+    ],
+    "principal, task text": [
+     "SPEC §2 l.82",
+     "capauth/agent/runtime.py:34-41"
+    ],
+    "task policy (YAML) -> scope, ttl, dmax": [
+     "SPEC §4.1 l.111-140",
+     "capauth/policy.py:59,67,83-85",
+     "capauth/enforcers/c4_capability.py:27-32"
+    ],
+    "issuer :8700 (E5), sk_iss, revoked set": [
+     "config.yaml:2",
+     "capauth/issuer.py:9-27",
+     "capauth/bench/e5_revocation.py:44-62,147-152"
+    ],
+    "g0 + sigma_iss": [
+     "capauth/issuer.py:20-24",
+     "capauth/chains/ed25519.py:20-21",
+     "SPEC §6.2 l.284-286"
+    ],
+    "orchestrator / worker keys": [
+     "capauth/enforcers/base.py:29-31",
+     "capauth/keys.py:21-27",
+     "capauth/agent/runtime.py:36,80"
+    ],
+    "g1 + auth1 (Eq. 4')": [
+     "capauth/delegate.py:13-45",
+     "capauth/agent/runtime.py:69-84",
+     "SPEC §7 l.425-430"
+    ],
+    "Req: call, chain, PoP": [
+     "capauth/enforcers/base.py:39-44",
+     "capauth/enforcers/c4_capability.py:38-42",
+     "SPEC §4.4 l.175-183"
+    ],
+    "broker :8710, decide() D1-D11 (Eq. 3')": [
+     "config.yaml:2",
+     "capauth/broker/decide.py:68-122",
+     "SPEC §7 l.402-448"
+    ],
+    "revocation view, nonce cache, root cache, pinned kid->pk_iss": [
+     "capauth/broker/revocation.py:9-42",
+     "capauth/broker/nonce_cache.py:5-23",
+     "capauth/broker/decide.py:14-20,36-52",
+     "capauth/issuer.py:16-18"
+    ],
+    "OK | DENIED (E_...)": [
+     "capauth/broker/app.py:21-34",
+     "capauth/agent/runtime.py:64-67"
+    ],
+    "call + HMAC (k_ba)": [
+     "capauth/tools/adapter_app.py:24-31",
+     "capauth/broker/app.py:25-27",
+     "SPEC §8 l.485-489"
+    ],
+    "adapter :8701 checks and 403 codes": [
+     "config.yaml:2",
+     "capauth/tools/adapter_app.py:17,41-60,80-86"
+    ],
+    "tools / sandbox": [
+     "capauth/tools/adapter_app.py:18-21,62-77",
+     "SPEC §8 l.465-481"
+    ],
+    "revocation snapshot + sigma_iss (rev/v1)": [
+     "capauth/broker/revocation.py:15-17,28-42",
+     "capauth/encoding.py:15",
+     "capauth/broker/app.py:55-58"
+    ],
+    "HTTP ports: E4, E5, G3, demo bypass; in-process in record, replay, live": [
+     "capauth/bench/e4_latency.py:104-109",
+     "capauth/bench/e5_revocation.py:147-152",
+     "capauth/eval/gates.py:72-74",
+     "demo/bypass.py:58,71",
+     "capauth/eval/harness.py:41-74",
+     "capauth/agent/runtime.py:64"
+    ]
+   }
+  },
+  "research_phase2/09_paper/figures/design/system_architecture_v02.svg": {
+   "source_script": "research_phase2/09_paper/figures/design/make_design_figures.py",
+   "script_sha256": "b191ce6ca6a6fc8d8999dcc5e3e34aaae55cc27435381d8dc5bcb260a557daf7",
+   "sha256": "8f2f26b77fa6a797b49b79585b752fe37c95b47478e57827633e5354debfca74",
+   "figure": "system_architecture",
+   "spec_sections": [
+    "§2 (l.29-89)",
+    "§3 (l.91-107)",
+    "§4.1 (l.111-140)",
+    "§4.4 (l.173-185)",
+    "§6.6 (l.394-398)",
+    "§7 (l.400-452)",
+    "§8 (l.463-491)",
+    "§11 attack classes (l.624-639)",
+    "§15 config ports (l.809)"
+   ],
+   "elements": {
+    "trusted/untrusted zones": [
+     "SPEC §2 l.31-50"
+    ],
+    "LLM (Ollama port)": [
+     "capauth/eval/llm.py:9",
+     "SPEC §3 l.104"
+    ],
+    "attacker, A7/A8/A11/A12/A13": [
+     "SPEC §2 l.45-50",
+     "SPEC §11 l.632-638"
+    ],
+    "principal, task text": [
+     "SPEC §2 l.82",
+     "capauth/agent/runtime.py:34-41"
+    ],
+    "task policy (YAML) -> scope, ttl, dmax": [
+     "SPEC §4.1 l.111-140",
+     "capauth/policy.py:59,67,83-85",
+     "capauth/enforcers/c4_capability.py:27-32"
+    ],
+    "issuer :8700 (E5), sk_iss, revoked set": [
+     "config.yaml:2",
+     "capauth/issuer.py:9-27",
+     "capauth/bench/e5_revocation.py:44-62,147-152"
+    ],
+    "g0 + sigma_iss": [
+     "capauth/issuer.py:20-24",
+     "capauth/chains/ed25519.py:20-21",
+     "SPEC §6.2 l.284-286"
+    ],
+    "orchestrator / worker keys": [
+     "capauth/enforcers/base.py:29-31",
+     "capauth/keys.py:21-27",
+     "capauth/agent/runtime.py:36,80"
+    ],
+    "g1 + auth1 (Eq. 4')": [
+     "capauth/delegate.py:13-45",
+     "capauth/agent/runtime.py:69-84",
+     "SPEC §7 l.425-430"
+    ],
+    "Req: call, chain, PoP": [
+     "capauth/enforcers/base.py:39-44",
+     "capauth/enforcers/c4_capability.py:38-42",
+     "SPEC §4.4 l.175-183"
+    ],
+    "broker :8710, decide() D1-D11 (Eq. 3')": [
+     "config.yaml:2",
+     "capauth/broker/decide.py:68-122",
+     "SPEC §7 l.402-448"
+    ],
+    "revocation view, nonce cache, root cache, pinned kid->pk_iss": [
+     "capauth/broker/revocation.py:9-42",
+     "capauth/broker/nonce_cache.py:5-23",
+     "capauth/broker/decide.py:14-20,36-52",
+     "capauth/issuer.py:16-18"
+    ],
+    "OK | DENIED (E_...)": [
+     "capauth/broker/app.py:21-34",
+     "capauth/agent/runtime.py:64-67"
+    ],
+    "call + HMAC (k_ba)": [
+     "capauth/tools/adapter_app.py:24-31",
+     "capauth/broker/app.py:25-27",
+     "SPEC §8 l.485-489"
+    ],
+    "adapter :8701 checks and 403 codes": [
+     "config.yaml:2",
+     "capauth/tools/adapter_app.py:17,41-60,80-86"
+    ],
+    "tools / sandbox": [
+     "capauth/tools/adapter_app.py:18-21,62-77",
+     "SPEC §8 l.465-481"
+    ],
+    "revocation snapshot + sigma_iss (rev/v1)": [
+     "capauth/broker/revocation.py:15-17,28-42",
+     "capauth/encoding.py:15",
+     "capauth/broker/app.py:55-58"
+    ],
+    "HTTP ports: E4, E5, G3, demo bypass; in-process in record, replay, live": [
+     "capauth/bench/e4_latency.py:104-109",
+     "capauth/bench/e5_revocation.py:147-152",
+     "capauth/eval/gates.py:72-74",
+     "demo/bypass.py:58,71",
+     "capauth/eval/harness.py:41-74",
+     "capauth/agent/runtime.py:64"
+    ]
+   }
+  },
+  "research_phase2/09_paper/figures/results/F1_v01.pdf": {
+   "source_path": "results/20261129-1310-e6b0d11/figures/F1_v01.pdf",
+   "sha256": "f98a92cec8ccbc56a26b8717c4038a5d1345ccfc74494dd111a8d5ed7e324cc1",
+   "source_sha256": "f98a92cec8ccbc56a26b8717c4038a5d1345ccfc74494dd111a8d5ed7e324cc1",
+   "copied_not_regenerated": true,
+   "generator": "capauth/eval/figures.py:51-62",
+   "input_table": "results/20261129-1310-e6b0d11/tables/e1.csv",
+   "run": {
+    "run_id": "20261129-1310-e6b0d11",
+    "git_commit": "e6b0d11b7e5a547f1843b7bbdb8a642cde69aee3",
+    "git_dirty": false,
+    "src_sha256": "fc7aca2a64b9d003bd881e12e4f022f55b36b731cecde36740a01509965db623",
+    "problems": []
+   }
+  },
+  "research_phase2/09_paper/figures/results/F1_v01.png": {
+   "source_path": "results/20261129-1310-e6b0d11/figures/F1_v01.png",
+   "sha256": "26c2731330bde1f0bdfcef13ab4a6cd065ddaef2db05154bef9257d8864ffc40",
+   "source_sha256": "26c2731330bde1f0bdfcef13ab4a6cd065ddaef2db05154bef9257d8864ffc40",
+   "copied_not_regenerated": true,
+   "generator": "capauth/eval/figures.py:51-62",
+   "input_table": "results/20261129-1310-e6b0d11/tables/e1.csv",
+   "run": {
+    "run_id": "20261129-1310-e6b0d11",
+    "git_commit": "e6b0d11b7e5a547f1843b7bbdb8a642cde69aee3",
+    "git_dirty": false,
+    "src_sha256": "fc7aca2a64b9d003bd881e12e4f022f55b36b731cecde36740a01509965db623",
+    "problems": []
+   }
+  },
+  "research_phase2/09_paper/figures/results/F2_v01.pdf": {
+   "source_path": "results/20261129-1310-e6b0d11/figures/F2_v01.pdf",
+   "sha256": "fd066d1ad875e100f430311e3fba08aaec913763e3bfa4881712e57eb9d9dc7a",
+   "source_sha256": "fd066d1ad875e100f430311e3fba08aaec913763e3bfa4881712e57eb9d9dc7a",
+   "copied_not_regenerated": true,
+   "generator": "capauth/eval/figures.py:65-77",
+   "input_table": "results/20261129-1310-e6b0d11/tables/e2.csv",
+   "run": {
+    "run_id": "20261129-1310-e6b0d11",
+    "git_commit": "e6b0d11b7e5a547f1843b7bbdb8a642cde69aee3",
+    "git_dirty": false,
+    "src_sha256": "fc7aca2a64b9d003bd881e12e4f022f55b36b731cecde36740a01509965db623",
+    "problems": []
+   }
+  },
+  "research_phase2/09_paper/figures/results/F2_v01.png": {
+   "source_path": "results/20261129-1310-e6b0d11/figures/F2_v01.png",
+   "sha256": "56e272a33401d9627c98e8938fa3966e1e24690040007ca147df244b23bffe5b",
+   "source_sha256": "56e272a33401d9627c98e8938fa3966e1e24690040007ca147df244b23bffe5b",
+   "copied_not_regenerated": true,
+   "generator": "capauth/eval/figures.py:65-77",
+   "input_table": "results/20261129-1310-e6b0d11/tables/e2.csv",
+   "run": {
+    "run_id": "20261129-1310-e6b0d11",
+    "git_commit": "e6b0d11b7e5a547f1843b7bbdb8a642cde69aee3",
+    "git_dirty": false,
+    "src_sha256": "fc7aca2a64b9d003bd881e12e4f022f55b36b731cecde36740a01509965db623",
+    "problems": []
+   }
+  },
+  "research_phase2/09_paper/figures/results/F3_v01.pdf": {
+   "source_path": "results/20261129-1310-e6b0d11/figures/F3_v01.pdf",
+   "sha256": "1a2823e5ff3f54a95e446ae56086a7236e1e0d18c3093e72aba27532f57b8e3c",
+   "source_sha256": "1a2823e5ff3f54a95e446ae56086a7236e1e0d18c3093e72aba27532f57b8e3c",
+   "copied_not_regenerated": true,
+   "generator": "capauth/eval/figures.py:80-93",
+   "input_table": "results/20261129-1310-e6b0d11/tables/e3.csv",
+   "run": {
+    "run_id": "20261129-1310-e6b0d11",
+    "git_commit": "e6b0d11b7e5a547f1843b7bbdb8a642cde69aee3",
+    "git_dirty": false,
+    "src_sha256": "fc7aca2a64b9d003bd881e12e4f022f55b36b731cecde36740a01509965db623",
+    "problems": []
+   }
+  },
+  "research_phase2/09_paper/figures/results/F3_v01.png": {
+   "source_path": "results/20261129-1310-e6b0d11/figures/F3_v01.png",
+   "sha256": "fd797d8ed26c2457b852290101110074afb1487abeeb38194aa72cc70e610459",
+   "source_sha256": "fd797d8ed26c2457b852290101110074afb1487abeeb38194aa72cc70e610459",
+   "copied_not_regenerated": true,
+   "generator": "capauth/eval/figures.py:80-93",
+   "input_table": "results/20261129-1310-e6b0d11/tables/e3.csv",
+   "run": {
+    "run_id": "20261129-1310-e6b0d11",
+    "git_commit": "e6b0d11b7e5a547f1843b7bbdb8a642cde69aee3",
+    "git_dirty": false,
+    "src_sha256": "fc7aca2a64b9d003bd881e12e4f022f55b36b731cecde36740a01509965db623",
+    "problems": []
+   }
+  },
+  "research_phase2/09_paper/figures/results/F4_v01.pdf": {
+   "source_path": "results/20261129-1310-e6b0d11/figures/F4_v01.pdf",
+   "sha256": "00c3139303ecb61123748d59adc8c10e99ef5fe308a4f9bfd962f88cff25131d",
+   "source_sha256": "00c3139303ecb61123748d59adc8c10e99ef5fe308a4f9bfd962f88cff25131d",
+   "copied_not_regenerated": true,
+   "generator": "capauth/eval/figures.py:96-105",
+   "input_table": "results/20261129-1310-e6b0d11/bench/e3_sizes.csv",
+   "run": {
+    "run_id": "20261129-1310-e6b0d11",
+    "git_commit": "e6b0d11b7e5a547f1843b7bbdb8a642cde69aee3",
+    "git_dirty": false,
+    "src_sha256": "fc7aca2a64b9d003bd881e12e4f022f55b36b731cecde36740a01509965db623",
+    "problems": []
+   }
+  },
+  "research_phase2/09_paper/figures/results/F4_v01.png": {
+   "source_path": "results/20261129-1310-e6b0d11/figures/F4_v01.png",
+   "sha256": "06aaf9e04621ac42cf8737baaff0f7277fdb9cb15c92a5b5ac941775484fa328",
+   "source_sha256": "06aaf9e04621ac42cf8737baaff0f7277fdb9cb15c92a5b5ac941775484fa328",
+   "copied_not_regenerated": true,
+   "generator": "capauth/eval/figures.py:96-105",
+   "input_table": "results/20261129-1310-e6b0d11/bench/e3_sizes.csv",
+   "run": {
+    "run_id": "20261129-1310-e6b0d11",
+    "git_commit": "e6b0d11b7e5a547f1843b7bbdb8a642cde69aee3",
+    "git_dirty": false,
+    "src_sha256": "fc7aca2a64b9d003bd881e12e4f022f55b36b731cecde36740a01509965db623",
+    "problems": []
+   }
+  },
+  "research_phase2/09_paper/figures/results/F5_v01.pdf": {
+   "source_path": "results/20261129-1310-e6b0d11/figures/F5_v01.pdf",
+   "sha256": "5af89876ba5265840ff668ed3359eb7cf09f3e4da753261f3dff567f52735f81",
+   "source_sha256": "5af89876ba5265840ff668ed3359eb7cf09f3e4da753261f3dff567f52735f81",
+   "copied_not_regenerated": true,
+   "generator": "capauth/eval/figures.py:108-118",
+   "input_table": "results/20261129-1310-e6b0d11/bench/e4_inproc.csv",
+   "run": {
+    "run_id": "20261129-1310-e6b0d11",
+    "git_commit": "e6b0d11b7e5a547f1843b7bbdb8a642cde69aee3",
+    "git_dirty": false,
+    "src_sha256": "fc7aca2a64b9d003bd881e12e4f022f55b36b731cecde36740a01509965db623",
+    "problems": []
+   }
+  },
+  "research_phase2/09_paper/figures/results/F5_v01.png": {
+   "source_path": "results/20261129-1310-e6b0d11/figures/F5_v01.png",
+   "sha256": "c71f616d6312ae794f087aa06dfa43718004dbbb69ed14adf321f112eabf6aed",
+   "source_sha256": "c71f616d6312ae794f087aa06dfa43718004dbbb69ed14adf321f112eabf6aed",
+   "copied_not_regenerated": true,
+   "generator": "capauth/eval/figures.py:108-118",
+   "input_table": "results/20261129-1310-e6b0d11/bench/e4_inproc.csv",
+   "run": {
+    "run_id": "20261129-1310-e6b0d11",
+    "git_commit": "e6b0d11b7e5a547f1843b7bbdb8a642cde69aee3",
+    "git_dirty": false,
+    "src_sha256": "fc7aca2a64b9d003bd881e12e4f022f55b36b731cecde36740a01509965db623",
+    "problems": []
+   }
+  },
+  "research_phase2/09_paper/figures/results/F6_v01.pdf": {
+   "source_path": "results/20261129-1310-e6b0d11/figures/F6_v01.pdf",
+   "sha256": "13660386067107b020125e775056155fe72deb5b79499900eb7c35130e92d4d4",
+   "source_sha256": "13660386067107b020125e775056155fe72deb5b79499900eb7c35130e92d4d4",
+   "copied_not_regenerated": true,
+   "generator": "capauth/eval/figures.py:121-128",
+   "input_table": "results/20261129-1310-e6b0d11/bench/e5.csv",
+   "run": {
+    "run_id": "20261129-1310-e6b0d11",
+    "git_commit": "e6b0d11b7e5a547f1843b7bbdb8a642cde69aee3",
+    "git_dirty": false,
+    "src_sha256": "fc7aca2a64b9d003bd881e12e4f022f55b36b731cecde36740a01509965db623",
+    "problems": []
+   }
+  },
+  "research_phase2/09_paper/figures/results/F6_v01.png": {
+   "source_path": "results/20261129-1310-e6b0d11/figures/F6_v01.png",
+   "sha256": "fb7515f272de53c7e616f63fa5035d6b4dd3373634ebeb508d6a620e56386880",
+   "source_sha256": "fb7515f272de53c7e616f63fa5035d6b4dd3373634ebeb508d6a620e56386880",
+   "copied_not_regenerated": true,
+   "generator": "capauth/eval/figures.py:121-128",
+   "input_table": "results/20261129-1310-e6b0d11/bench/e5.csv",
+   "run": {
+    "run_id": "20261129-1310-e6b0d11",
+    "git_commit": "e6b0d11b7e5a547f1843b7bbdb8a642cde69aee3",
+    "git_dirty": false,
+    "src_sha256": "fc7aca2a64b9d003bd881e12e4f022f55b36b731cecde36740a01509965db623",
+    "problems": []
+   }
+  }
+ }
+}

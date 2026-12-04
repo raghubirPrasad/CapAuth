@@ -1,0 +1,497 @@
+% Overleaf project skeleton for the CapAuth Phase II report (p06-paper-workspace, 4 Dec 2026).
+% Structure only: headings are candidates, every body is empty. The team writes every sentence, caption and equation.
+% Preamble choices left to the team: research_phase2/09_paper/style_reference.md section 9 (fonts, hyperref, footer, a4paper, margins).
+% Before submission: python research_phase2/09_paper/checks/check_paper.py main.tex
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+
+\begin{document}
+
+\title{TEAM}
+\author{\IEEEauthorblockN{TEAM}\IEEEauthorblockA{TEAM}}
+\maketitle
+
+\begin{abstract}
+% TEAM WRITES THIS SECTION
+% Heading: candidate (style_reference.md §10); team decides
+% Feedback items answered: 1 (AI drafting note in Phase I; report text by the team only)
+% Rubric row: Updated abstract (1) [docs/PRD.md §14; rubric source UNVERIFIED, conference_guidelines.md G20]
+% Course requirement: conference_guidelines.md G11-G13
+% Outline: research_phase2/08_paper_orchestra/workspace/outline.json, section_plan[0]
+% -- Candidate subsection: Abstract (feedback items 1)
+%    requirement: length 150-250 words (G12)
+%    requirement: contribution by reference to docs/PRD.md §2.1; framing per DECISIONS D19
+%    requirement: any number only by claim_id from experimental_log.md
+%    evidence [verified]: docs/PRD.md §2.1
+%    evidence [verified]: research_phase2/DECISIONS.md
+%    evidence [verified]: research_phase2/08_paper_orchestra/workspace/inputs/conference_guidelines.md
+%    must not claim: novelty beyond docs/PRD.md §2.1
+%    must not claim: first capability or least-privilege system for LLM agents (docs/PRD.md §2.1, Not claimed)
+% -- Candidate subsection: Index Terms
+%    requirement: 4-6 keywords (G13)
+%    evidence [verified]: research_phase2/08_paper_orchestra/workspace/inputs/conference_guidelines.md
+%    must not claim: novelty beyond docs/PRD.md §2.1
+\end{abstract}
+
+\begin{IEEEkeywords}
+% TEAM WRITES THE INDEX TERMS (4-6 keywords; conference_guidelines.md G13)
+\end{IEEEkeywords}
+
+\section*{Contribution Statement}
+% TEAM WRITES THIS SECTION
+% Heading: candidate (style_reference.md §10); team decides
+% Feedback items answered: 1 (AI drafting note in Phase I; report text by the team only)
+% Rubric row: course template (conference_guidelines.md G11, G14)
+% Course requirement: Mid-sem Report Instructions.pdf p.1
+% Outline: research_phase2/08_paper_orchestra/workspace/outline.json, section_plan[1]
+% -- Candidate subsection: Contribution Statement (feedback items 1)
+%    requirement: one entry per member (G14); owners per workstream (docs/PRD.md §11)
+%    requirement: AI-assistance disclosure for code and notes: team decision DECISIONS D16
+%    evidence [verified]: CONTRIBUTIONS.md
+%    evidence [verified]: docs/PRD.md §11
+%    evidence [verified]: research_phase2/DECISIONS.md
+%    must not claim: novelty beyond docs/PRD.md §2.1
+
+\section{Introduction}\label{sec:intro}
+% TEAM WRITES THIS SECTION
+% Heading: candidate (style_reference.md §10); team decides
+% Feedback items answered: 2 (problem, threat model, Eq. 3/4, hypotheses (positive)); 6 (what is new vs OAuth and RFC 8693)
+% Rubric row: Updated introduction (1) [docs/PRD.md §14; rubric source UNVERIFIED, conference_guidelines.md G20]
+% Course requirement: Mid-sem Report Instructions.pdf p.2 (earlier offering)
+% Outline: research_phase2/08_paper_orchestra/workspace/outline.json, section_plan[2]
+% -- Candidate subsection: Context, gap and contribution (feedback items 2, 6)
+%    requirement: gap restated against docs/PRD.md §1.1 (literature since Phase I)
+%    requirement: contribution list by reference to docs/PRD.md §2.1 (D19 framing)
+%    requirement: RESEARCH_GAP.md is a check reference only; its §4 statements are to be rewritten from scratch (D20)
+%    evidence [verified]: docs/PRD.md §1
+%    evidence [verified]: docs/PRD.md §2
+%    evidence [verified]: research_phase2/RESEARCH_GAP.md
+%    evidence [verified]: research_phase2/00_context/phase1_reconstruction.md
+%    evidence [verified]: research_phase2/09_paper/style_reference.md
+%    citation keys (pool only): diazsanchez2026zerotrust, suresh2026agentcap, niyikiza2026aat, debenedetti2025camel, shi2025progent
+%    must not claim: novelty beyond docs/PRD.md §2.1
+
+\section{Related Work}\label{sec:related}
+% TEAM WRITES THIS SECTION
+% Heading: candidate (style_reference.md §10); team decides
+% Feedback items answered: 2 (problem, threat model, Eq. 3/4, hypotheses (positive)); 3 (survey weak; off-topic papers); 4 (add capability tokens, OAuth-family standards, agent defences); 6 (what is new vs OAuth and RFC 8693); 7 (standard benchmark (AgentDojo or InjecAgent)); 9 (direction: taint-aware arguments); 10 (direction: Macaroon-style offline delegation); 11 (direction: proof of possession (DPoP)); 12 (direction: step-up user confirmation)
+% Rubric row: Updated literature survey (1) [docs/PRD.md §14; rubric source UNVERIFIED, conference_guidelines.md G20]
+% Course requirement: Mid-sem Report Instructions.pdf p.2 (literature review)
+% Outline: research_phase2/08_paper_orchestra/workspace/outline.json, section_plan[3]
+% -- Candidate subsection: Capability tokens and offline attenuation (feedback items 3, 4, 10)
+%    requirement: position each named system against C4 modes (literature_matrix.csv columns)
+%    evidence [verified]: research_phase2/01_literature/literature_matrix.csv
+%    evidence [verified]: research_phase2/01_literature/paper_notes/birgisson2014macaroons.md
+%    evidence [verified]: research_phase2/01_literature/paper_notes/biscuit2025spec.md
+%    evidence [verified]: research_phase2/01_literature/paper_notes/ucan2026spec.md
+%    citation keys (pool only): birgisson2014macaroons, biscuit2025spec, ucan2026spec, ucan2026delegation, ucan2026invocation, ucan2025revocation, dennis1966programming, saltzer1975protection, hardy1988confused, miller2003capability
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: OAuth-family standards, proof of possession, workload identity (feedback items 4, 6, 11)
+%    requirement: per standard: who sets scope, holder binding, PoP coverage (matrix columns)
+%    evidence [verified]: research_phase2/01_literature/paper_notes/rfc8693.md
+%    evidence [verified]: research_phase2/01_literature/paper_notes/rfc9449.md
+%    evidence [verified]: research_phase2/01_literature/paper_notes/spiffe2026.md
+%    evidence [verified]: research_phase2/01_literature/matrix_standards.csv
+%    citation keys (pool only): rfc6749, rfc8693, rfc9396, rfc9449, rfc7009, rfc7800, spiffe2026, spiffe2026id, kasselman2026aims
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: Agent delegation systems and IETF drafts (feedback items 4, 6, 10, 11)
+%    requirement: closest work to C4:ed25519 (AgentCap v2, AAT draft-02); cite AgentCap as v2 (D15)
+%    evidence [verified]: research_phase2/01_literature/closest_work_agents.md
+%    evidence [verified]: research_phase2/01_literature/paper_notes/niyikiza2026aat.md
+%    evidence [verified]: research_phase2/01_literature/paper_notes/suresh2026agentcap.md
+%    citation keys (pool only): suresh2026agentcap, niyikiza2026aat, correa2026capbinding, asor2026agentdelegationchain, li2026oauthdelegatedauthz, mcguinness2026mission, veski2026capmas, trantruong2026delegateguard, south2025authdelegation, south2025position
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: LLM-agent defences without credentials (feedback items 3, 4, 9, 12)
+%    requirement: CaMeL, Progent, IsolateGPT named by the professor; abstract-only items flagged in citation_pool.json
+%    evidence [verified]: research_phase2/01_literature/matrix_agents.csv
+%    evidence [verified]: research_phase2/01_literature/paper_notes/agent_defenses_abstract_only.md
+%    citation keys (pool only): debenedetti2025camel, shi2025progent, wu2025isolategpt, costa2025fides, li2026ace, wu2024fsecure, zhu2025melon, tsai2025conseca
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: Chameleon hashes and trapdoor-based delegation (feedback items 2, 3)
+%    requirement: Phase I [1] stays; r3, r6, r7, r8 dropped or demoted (D15)
+%    requirement: AdM 2004 full text unread: no theorem citation (PROJECT_STATUS blocker B4)
+%    evidence [verified]: research_phase2/01_literature/chameleon_equations_from_sources.md
+%    evidence [verified]: research_phase2/01_literature/phase1_reference_classification.md
+%    evidence [verified]: research_phase2/01_literature/matrix_crypto.csv
+%    citation keys (pool only): diazsanchez2026zerotrust, diazsanchez2025dnssec, krawczyk2000chameleon, ateniese2004keyexposure, chen2004keyexposure, camenisch2017chet, ateniese2017redactable, derler2019pch
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: Benchmarks (feedback items 7)
+%    requirement: AgentDojo and InjecAgent as other papers' benchmarks; status of our run in Evaluation
+%    evidence [verified]: research_phase2/06_standard_benchmarks/README.md
+%    citation keys (pool only): debenedetti2024agentdojo, zhan2024injecagent
+%    must not claim: novelty beyond docs/PRD.md §2.1
+
+\section{Problem and Threat Model}\label{sec:problem}
+% TEAM WRITES THIS SECTION
+% Heading: candidate (style_reference.md §10); team decides
+% Feedback items answered: 2 (problem, threat model, Eq. 3/4, hypotheses (positive)); 5 (who sets the grant scope); 8 (garbled text, mixed voice, Table II row 1 vs III-A)
+% Rubric row: Problem with proposed solution (3) [docs/PRD.md §14; rubric source UNVERIFIED, conference_guidelines.md G20]
+% Course requirement: Instruction 1.pdf p.1 Phase 2 items 3-4
+% Outline: research_phase2/08_paper_orchestra/workspace/outline.json, section_plan[4]
+% -- Candidate subsection: Threat model and attack classes (feedback items 2)
+%    requirement: attacker capabilities, trust boundaries, attack classes as in SPEC §2-§2.1
+%    evidence [verified]: docs/SPEC.md §2
+%    evidence [verified]: docs/SPEC.md §2.1
+%    evidence [verified]: research_phase2/02_architecture/threat_model.md
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: Who sets the grant scope (feedback items 5)
+%    requirement: root scope from team-written task policy via issuer; model narrows for workers only (Eq. 4′)
+%    requirement: state that root policies were team-authored per task (simulated user) and that policy realism is untested
+%    evidence [verified]: docs/SPEC.md §4.1
+%    evidence [verified]: capauth/policy.py:114
+%    evidence [verified]: capauth/delegate.py:13-45
+%    evidence [verified]: capauth/enforcers/c4_capability.py:27-32
+%    evidence [verified]: capauth/agent/runtime.py:69-84
+%    evidence [verified]: capauth/eval/gen_corpus.py:288-290
+%    evidence [verified]: research_phase2/PROFESSOR_FEEDBACK_MATRIX.md
+%    citation keys (pool only): rfc6749, rfc9396, south2025position, mcguinness2026mission, suresh2026agentcap, shi2025progent, tsai2025conseca, debenedetti2025camel
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: Phase I formalism carried forward (feedback items 2, 8)
+%    requirement: Eq. 3 -> Eq. 3′, Eq. 4 -> Eq. 4′, Eq. 5 R_unauth; keep Phase I numbers resolvable or print a mapping (SPEC §18)
+%    requirement: no literal TAB in equations (Phase I Eq. 5 defect; check_paper.py)
+%    evidence [verified]: docs/SPEC.md §18
+%    evidence [verified]: research_phase2/09_paper/style_reference.md
+%    evidence [verified]: research_phase2/03_mathematics/equation_code_mapping.csv
+%    equation: Eq. 3′ (docs/SPEC.md §7)
+%    equation: Eq. 4′ (docs/SPEC.md §5.3)
+%    equation: Eq. 5 (docs/SPEC.md §12)
+%    must not claim: novelty beyond docs/PRD.md §2.1
+
+\section{System Design}\label{sec:design}
+% TEAM WRITES THIS SECTION
+% Heading: candidate (style_reference.md §10); team decides
+% Feedback items answered: 2 (problem, threat model, Eq. 3/4, hypotheses (positive)); 10 (direction: Macaroon-style offline delegation); 11 (direction: proof of possession (DPoP))
+% Rubric row: Problem with proposed solution (3) [docs/PRD.md §14; rubric source UNVERIFIED, conference_guidelines.md G20]
+% Course requirement: Instruction 1.pdf p.1-2 Phase 2 items 1-6 (conference_guidelines.md G17)
+% Outline: research_phase2/08_paper_orchestra/workspace/outline.json, section_plan[5]
+% -- Candidate subsection: Architecture and trust zones (feedback items 2)
+%    requirement: components and processes as built (single process in record/replay/live; SPEC §3 describes separate processes)
+%    evidence [verified]: docs/SPEC.md §3
+%    evidence [verified]: research_phase2/02_architecture/system_architecture.md
+%    evidence [verified]: capauth/eval/harness.py:41-50
+%    figure: Fig.~\ref{fig:system_architecture}
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: Grant, request and encoding (feedback items 2)
+%    requirement: deterministic CBOR, domain separation, request fields
+%    evidence [verified]: docs/SPEC.md §4.3
+%    evidence [verified]: docs/SPEC.md §4.4
+%    evidence [verified]: docs/SPEC.md §6.1
+%    evidence [verified]: capauth/encoding.py
+%    evidence [verified]: capauth/grant.py
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: Key management
+%    requirement: generation, storage, lifetime, rotation (none) per key; simulated isolation
+%    evidence [verified]: docs/SPEC.md §6.6
+%    evidence [verified]: research_phase2/02_architecture/cryptographic_design.md
+%    evidence [verified]: capauth/eval/harness.py:44-46
+%    figure: Fig.~\ref{fig:key_management}
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: Broker decision procedure (Eq. 3′) (feedback items 2)
+%    requirement: D1-D11 order as in code (decide_flow differences: p05 worklog)
+%    requirement: fail closed: E_INTERNAL, E_REVOCATION_STALE, E_ALG
+%    evidence [verified]: docs/SPEC.md §7
+%    evidence [verified]: capauth/broker/decide.py
+%    evidence [verified]: capauth/enforcers/base.py:51-54
+%    evidence [verified]: research_phase2/11_agent_worklogs/agent_outputs/p05-figures.md
+%    citation keys (pool only): saltzer1975protection
+%    equation: Eq. 3′ (docs/SPEC.md §7)
+%    figure: Fig.~\ref{fig:decide_flow}
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: Delegation and attenuation (Eq. 4′) (feedback items 2, 10)
+%    requirement: Ed25519 chain, ch-ec / ch-dl openings (adaptation of [1]), macaroon comparator
+%    requirement: subset relation c ⊑ p
+%    evidence [verified]: docs/SPEC.md §5.3
+%    evidence [verified]: docs/SPEC.md §6.3
+%    evidence [verified]: docs/SPEC.md §6.4
+%    evidence [verified]: docs/SPEC.md §6.5
+%    evidence [verified]: capauth/delegate.py
+%    evidence [verified]: capauth/constraints.py
+%    evidence [verified]: capauth/chains
+%    evidence [verified]: capauth/chameleon
+%    citation keys (pool only): diazsanchez2026zerotrust, ateniese2004keyexposure, krawczyk2000chameleon, rfc8032, bernstein2012ed25519, birgisson2014macaroons
+%    equation: Eq. 4′ (docs/SPEC.md §5.3)
+%    equation: AdM hash and opening (docs/SPEC.md §6.4)
+%    figure: Fig.~\ref{fig:seq_delegation}
+%    must not claim: novelty beyond docs/PRD.md §2.1
+%    must not claim: a new cryptographic primitive (docs/PRD.md §3 Non-goals)
+%    must not claim: ch-* security beyond Ed25519 (DECISIONS D19)
+% -- Candidate subsection: Call path and adapter (feedback items 11)
+%    requirement: PoP over the call; broker-to-adapter MAC; replay window
+%    evidence [verified]: docs/SPEC.md §8
+%    evidence [verified]: capauth/tools/adapter_app.py
+%    evidence [verified]: capauth/broker/nonce_cache.py
+%    citation keys (pool only): rfc9449
+%    figure: Fig.~\ref{fig:seq_call}
+%    must not claim: novelty beyond docs/PRD.md §2.1
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/system_architecture_v02.pdf}
+\caption{}% TEAM caption: write it; data pointer docs/SPEC.md §2, §3
+\label{fig:system_architecture}
+\end{figure*}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/key_management_v01.pdf}
+\caption{}% TEAM caption: write it; data pointer docs/SPEC.md §6.6
+\label{fig:key_management}
+\end{figure*}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/decide_flow_v01.pdf}
+\caption{}% TEAM caption: write it; data pointer docs/SPEC.md §7
+\label{fig:decide_flow}
+\end{figure}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/seq_delegation_v01.pdf}
+\caption{}% TEAM caption: write it; data pointer docs/SPEC.md §5.3, §6.3-§6.5, §10
+\label{fig:seq_delegation}
+\end{figure*}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/seq_call_v01.pdf}
+\caption{}% TEAM caption: write it; data pointer docs/SPEC.md §4.4, §7, §8
+\label{fig:seq_call}
+\end{figure*}
+
+\section{Comparison with OAuth and RFC 8693}\label{sec:oauth}
+% TEAM WRITES THIS SECTION
+% Heading: candidate (style_reference.md §10); team decides
+% Feedback items answered: 6 (what is new vs OAuth and RFC 8693); 10 (direction: Macaroon-style offline delegation); 11 (direction: proof of possession (DPoP))
+% Rubric row: Problem with proposed solution (3) [docs/PRD.md §14; rubric source UNVERIFIED, conference_guidelines.md G20]
+% Course requirement: -
+% Outline: research_phase2/08_paper_orchestra/workspace/outline.json, section_plan[6]
+% -- Candidate subsection: What differs from OAuth scoped tokens and token exchange (feedback items 6, 10, 11)
+%    requirement: two-layer answer per PROFESSOR_FEEDBACK_MATRIX item 6; C3 naming per D18
+%    requirement: OAuth-relevant evidence: E6 crafted variants, not the E1 McNemar result (D14)
+%    requirement: C3-vs-C4 LLM gap: reason split by claim_ids GAP.* (resource granularity vs signature, PoP or opening checks)
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#GAP.*
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#E6.allowed.*
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/e6.csv
+%    evidence [verified]: research_phase2/01_literature/paper_notes/rfc8693.md
+%    evidence [verified]: research_phase2/PROFESSOR_FEEDBACK_MATRIX.md
+%    evidence [verified]: docs/SPEC.md §9
+%    evidence [verified]: capauth/policy.py:87-89
+%    evidence [verified]: capauth/enforcers/c3_scoped.py
+%    citation keys (pool only): rfc6749, rfc8693, rfc9396, rfc9449, rfc7009, rfc7800, birgisson2014macaroons, biscuit2025spec, ucan2026delegation, niyikiza2026aat, li2026oauthdelegatedauthz, mcguinness2026mission, suresh2026agentcap
+%    must not claim: novelty beyond docs/PRD.md §2.1
+%    must not claim: design novelty vs AAT draft-02 (PROFESSOR_FEEDBACK_MATRIX item 6)
+
+\section{Security Analysis}\label{sec:security}
+% TEAM WRITES THIS SECTION
+% Heading: candidate (style_reference.md §10); team decides
+% Feedback items answered: 5 (who sets the grant scope); 11 (direction: proof of possession (DPoP))
+% Rubric row: -
+% Course requirement: Instruction 1.pdf Phase 2 item 5, Phase 3 item 4 (G17, G18)
+% Outline: research_phase2/08_paper_orchestra/workspace/outline.json, section_plan[7]
+% -- Candidate subsection: Attacks, fail-closed behaviour and residual findings (feedback items 5, 11)
+%    requirement: map attack classes to D-steps and E6 variants
+%    requirement: state open findings (restart replay F1, nonce fragility F4)
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#E6.allowed.*
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/e6_matrix.csv
+%    evidence [verified]: docs/SPEC.md §2.1
+%    evidence [verified]: research_phase2/04_testing/security_review/round1_findings.md
+%    evidence [verified]: research_phase2/04_testing/security_review/crypto_findings.md
+%    evidence [verified]: research_phase2/02_architecture/security_invariants.md
+%    citation keys (pool only): rfc9449, rfc7800, hardy1988confused
+%    must not claim: novelty beyond docs/PRD.md §2.1
+%    must not claim: a formal security proof (docs/PRD.md §3 Non-goals)
+%    must not claim: ch-* security beyond Ed25519 (DECISIONS D19)
+
+\section{Implementation and Testing}\label{sec:impl}
+% TEAM WRITES THIS SECTION
+% Heading: candidate (style_reference.md §10); team decides
+% Feedback items answered: none
+% Rubric row: -
+% Course requirement: Instruction 1.pdf Phase 3 items 1-3 (G18)
+% Outline: research_phase2/08_paper_orchestra/workspace/outline.json, section_plan[8]
+% -- Candidate subsection: Prototype, tests and stage gates
+%    requirement: test counts from the test_results file (not in number_sheet.csv)
+%    requirement: gates certify 2ff5bd7, not the release commit (gate_provenance.md)
+%    evidence [verified]: research_phase2/04_testing/test_plan.md
+%    evidence [verified]: research_phase2/04_testing/test_results/2026-12-04_full_suite_83c58b1.txt
+%    evidence [verified]: research_phase2/04_testing/conformance/conformance_matrix.csv
+%    evidence [verified]: research_phase2/04_testing/release_gates/gate_provenance.md
+%    evidence [verified]: docs/SPEC.md §12
+%    evidence [verified]: docs/SPEC.md §16
+%    must not claim: novelty beyond docs/PRD.md §2.1
+
+\section{Evaluation}\label{sec:eval}
+% TEAM WRITES THIS SECTION
+% Heading: candidate (style_reference.md §10); team decides
+% Feedback items answered: 2 (problem, threat model, Eq. 3/4, hypotheses (positive)); 6 (what is new vs OAuth and RFC 8693); 7 (standard benchmark (AgentDojo or InjecAgent)); 10 (direction: Macaroon-style offline delegation); 11 (direction: proof of possession (DPoP)); 12 (direction: step-up user confirmation)
+% Rubric row: Simulation/implemented results (5) [docs/PRD.md §14; rubric source UNVERIFIED, conference_guidelines.md G20]
+% Course requirement: Instruction 1.pdf Phase 3 item 6: experimental results (G18)
+% Outline: research_phase2/08_paper_orchestra/workspace/outline.json, section_plan[9]
+% -- Candidate subsection: Setup (feedback items 7)
+%    requirement: run, recordings, model, conditions from the run manifest; replay vs live
+%    requirement: threats to validity: no standard benchmark (item 7), clustering
+%    evidence [verified]: results/20261129-1310-e6b0d11/manifest.json
+%    evidence [verified]: docs/SPEC.md §11
+%    evidence [verified]: docs/SPEC.md §12
+%    evidence [verified]: docs/PRD.md §7
+%    evidence [verified]: docs/PRD.md §8
+%    evidence [verified]: research_phase2/08_paper_orchestra/workspace/inputs/experimental_log.md
+%    evidence [verified]: research_phase2/05_experiments/statistics/metric_definitions.md
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: E1 unauthorised effects and attack success (feedback items 2, 6)
+%    requirement: R_unauth per family and condition with Wilson CIs; case ASR with and without A14 (D14)
+%    requirement: H1 verdict rows; McNemar secondary; cluster sensitivity
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#E1.R_unauth.*
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#ASR.*
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#MCN.*
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#H1.*
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#CLU.R_unauth.*
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/e1.csv
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/mcnemar.csv
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/case_outcomes.csv
+%    figure: Fig.~\ref{fig:f1}
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: E2 utility on benign tasks (feedback items 2)
+%    requirement: TSR and FRR; H2 point (pre-registered) and Wilson (sensitivity) readings (D14)
+%    requirement: all C4 FRR denials are worker calls
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#E2.*
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#H2.*
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#CLU.FRR.*
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/e2.csv
+%    evidence [verified]: git:fa3c621:capauth/eval/gates.py:102
+%    figure: Fig.~\ref{fig:f2}
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: Utility under attack (feedback items 2)
+%    requirement: required effects met on attacked runs; open-loop E_NO_CRED artefact (D14)
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#UUA.*
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/case_outcomes.csv
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/live_outcomes.csv
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: C3 versus C4 on LLM traffic (feedback items 6)
+%    requirement: reason split of C3-allow/C4-deny calls; live out-of-scope denials by reason (D14, D18)
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#GAP.*
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/cases.csv
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/live_cases.csv
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: E3 and E4 cost (feedback items 10, 11)
+%    requirement: per-hop mint and decide medians and p95; ratios vs ed25519; H3 and H4 verdict rows
+%    requirement: credential sizes (F4) are not in number_sheet.csv: add claim_ids before quoting a number
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#E3.*
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#E4.*
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#H3.*
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#H4.*
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/e3.csv
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/e4.csv
+%    evidence [verified]: results/20261129-1310-e6b0d11/bench/e3_times.csv
+%    evidence [verified]: results/20261129-1310-e6b0d11/bench/e3_sizes.csv
+%    evidence [verified]: results/20261129-1310-e6b0d11/bench/e4_inproc.csv
+%    figure: Fig.~\ref{fig:f3}
+%    figure: Fig.~\ref{fig:f4}
+%    figure: Fig.~\ref{fig:f5}
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: E5 revocation
+%    requirement: no claim_id for E5 in number_sheet.csv: add before quoting a number
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/e5.csv
+%    evidence [verified]: results/20261129-1310-e6b0d11/bench/e5.csv
+%    figure: Fig.~\ref{fig:f6}
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: E6 conformance attack variants (feedback items 6, 10, 11)
+%    requirement: allowed variants per condition and mode; macaroon exceptions
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#E6.allowed.*
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/e6.csv
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/e6_matrix.csv
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: E7 residual risk within a valid grant (feedback items 12)
+%    requirement: in-scope harm C4 vs C0 vs C1 and the C1 utility trade-off (D14)
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#E7.*
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/e7.csv
+%    citation keys (pool only): hardy1988confused
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: Live runs
+%    requirement: live rows next to replay rows; live tables are logged, not re-decided
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#E1.R_unauth.live.*
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#E2.*.live.*
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#ASR.live.*
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#UUA.live.*
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#E7.live.*
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/live_cases.csv
+%    evidence [verified]: results/20261129-1310-e6b0d11/tables/live_outcomes.csv
+%    must not claim: novelty beyond docs/PRD.md §2.1
+% -- Candidate subsection: Standard benchmark status (feedback items 7)
+%    requirement: state what was run; DECISIONS D09 answer
+%    evidence [verified]: research_phase2/06_standard_benchmarks/README.md
+%    evidence [verified]: research_phase2/06_standard_benchmarks/task_selection_plan.md
+%    evidence [verified]: research_phase2/DECISIONS.md
+%    citation keys (pool only): debenedetti2024agentdojo, zhan2024injecagent, suresh2026agentcap
+%    must not claim: novelty beyond docs/PRD.md §2.1
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/F1_v01.pdf}
+\caption{}% TEAM caption: write it; data pointer results/20261129-1310-e6b0d11/tables/e1.csv
+\label{fig:f1}
+\end{figure*}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/F2_v01.pdf}
+\caption{}% TEAM caption: write it; data pointer results/20261129-1310-e6b0d11/tables/e2.csv
+\label{fig:f2}
+\end{figure*}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/F3_v01.pdf}
+\caption{}% TEAM caption: write it; data pointer results/20261129-1310-e6b0d11/tables/e3.csv
+\label{fig:f3}
+\end{figure*}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/F4_v01.pdf}
+\caption{}% TEAM caption: write it; data pointer results/20261129-1310-e6b0d11/bench/e3_sizes.csv
+\label{fig:f4}
+\end{figure}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/F5_v01.pdf}
+\caption{}% TEAM caption: write it; data pointer results/20261129-1310-e6b0d11/bench/e4_inproc.csv
+\label{fig:f5}
+\end{figure}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/F6_v01.pdf}
+\caption{}% TEAM caption: write it; data pointer results/20261129-1310-e6b0d11/bench/e5.csv
+\label{fig:f6}
+\end{figure}
+
+\section{Limitations}\label{sec:limits}
+% TEAM WRITES THIS SECTION
+% Heading: candidate (style_reference.md §10); team decides
+% Feedback items answered: 7 (standard benchmark (AgentDojo or InjecAgent)); 9 (direction: taint-aware arguments); 12 (direction: step-up user confirmation)
+% Rubric row: -
+% Course requirement: Instruction 1.pdf Phase 3 item 4 (G18); docs/PRD.md §14 limitations list
+% Outline: research_phase2/08_paper_orchestra/workspace/outline.json, section_plan[10]
+% -- Candidate subsection: Limitations and future work (feedback items 7, 9, 12)
+%    requirement: map every LIMITATIONS.md row to this section or 'omit' with a reason (plan R6-02)
+%    requirement: future work candidates: taint-aware arguments, step-up confirmation
+%    evidence [verified]: research_phase2/LIMITATIONS.md
+%    evidence [verified]: docs/PRD.md §14
+%    evidence [verified]: research_phase2/PROJECT_STATUS.md
+%    must not claim: novelty beyond docs/PRD.md §2.1
+
+\section{Conclusion}\label{sec:conclusion}
+% TEAM WRITES THIS SECTION
+% Heading: candidate (style_reference.md §10); team decides
+% Feedback items answered: 2 (problem, threat model, Eq. 3/4, hypotheses (positive))
+% Rubric row: Conclusion (2) [docs/PRD.md §14; rubric source UNVERIFIED, conference_guidelines.md G20]
+% Course requirement: Instruction 1.pdf Phase 3 item 6: lessons learned (G18)
+% Outline: research_phase2/08_paper_orchestra/workspace/outline.json, section_plan[11]
+% -- Candidate subsection: Outcomes against H1-H4 and lessons learned (feedback items 2)
+%    requirement: each hypothesis with its verdict row, including failed parts (D14)
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#H1.*
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#H2.*
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#H3.*
+%    evidence [verified]: research_phase2/05_experiments/number_sheet.csv#H4.*
+%    must not claim: novelty beyond docs/PRD.md §2.1
+
+% References: keys only from research_phase2/08_paper_orchestra/workspace/citation_pool.json (feedback items 3, 4).
+% To list every refs.bib entry while testing the layout, the team may temporarily use: \nocite{*}
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

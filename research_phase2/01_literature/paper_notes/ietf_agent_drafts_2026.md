@@ -1,0 +1,30 @@
+> Internal research notes prepared with AI assistance for the CapAuth team. Not report text; do not paste into the submission.
+
+# Other IETF Internet-Drafts on agent delegation and authorization (snapshot 4 Dec 2026)
+
+All items are **Internet-Drafts (work in progress), not RFCs**. Name, revision, title, date and abstract come from the datatracker API (`https://datatracker.ietf.org/api/v1/doc/document/<name>/?format=json`), queried 4 Dec 2026. Only draft-niyikiza-oauth-attenuating-agent-tokens-02 (own note `niyikiza2026aat.md`) and draft-correa-agent-capability-binding-00 were read in full; everything else here is **abstract-only**.
+
+## Scale of the landscape
+A datatracker query for drafts whose name contains "agent" returned 425 documents; filtering names for auth/oauth/wimse/deleg/token/scope/identity terms leaves about 85 (raw listing kept in the agent's scratch folder, not in the repo). Almost all are individual submissions (group "none"). Takeaway for the team: "signed attenuating agent tokens" is a crowded area in standards drafts in late 2026; a novelty claim cannot rest on the token format.
+
+## Drafts most relevant to CapAuth
+
+| Draft (name-rev) | Date | Stream / group | What it does (abstract unless noted) | Relevance to CapAuth |
+|---|---|---|---|---|
+| draft-niyikiza-oauth-attenuating-agent-tokens-02 | 2026-10-27 | individual | Ed25519 JWS tokens, typed tool-argument constraints, offline attenuation, holder PoP. Full note separately. | Closest standards analogue of CapAuth's Ed25519 mode |
+| draft-correa-agent-capability-binding-00 | 2026-11-17 | Independent Submission, Informational (header) | **Full text read (7 pp.).** Profiles AAT plus "Agent Action Receipts" (draft-sahu-agent-action-receipts, not checked) and adds three verifier rules at the tool-call boundary: (1) argument constraints incl. a `host_in` egress allowlist with userinfo-safe URL parsing (§4); (2) **taint propagation**: tools marked tainting or clean-only; after a tainting tool returns, every holder in the chain is tainted and clean-only tools are refused until a human clears it; delegating to a fresh sub-agent MUST NOT clear taint (§5); (3) consent binding: digest over the resolved action and the displayed values, recomputed before dispatch (§6). Requires distinct reason codes for denial vs escalation (§7) and lists six conformance vectors (§8). | Directly matches two of the professor's suggested directions (taint-aware arguments; step-up user confirmation). CapAuth has neither (no taint/confirmation logic in `capauth/`; grep in worklog). |
+| draft-asor-wimse-agent-delegation-chain-03 | 2026-10-28 | individual | "Agent Delegation Chain": profile of RFC 9068 JWT access tokens with RAR authority, offline verification that hop N ≤ hop N−1, one accountable principal. Per the AAT draft §1.3: DPoP for PoP, Token Status List for revocation, reuses AAT claim names (AAT draft L457-464). | Like CapAuth, keeps a single principal across the chain (CapAuth Eq. 4′ requires `sub(g′) = sub(g)`, `capauth/delegate.py:15`) |
+| draft-li-oauth-delegated-authorization-04 | 2026-11-02 | individual | Key-bound Delegated Authorization Tokens; client delegates a subset to another client without the AS; RS validates chain, per-step restrictions, DPoP proof by the leaf key. | Same pattern as CapAuth hop + PoP, in OAuth terms |
+| draft-mcguinness-oauth-mission-02 | 2026-11-02 | individual | "Mission": AS-side record of an approved task and its authority, derived from a Mission Intent via PAR; tokens carry a subset and a `mission` claim; revoking the Mission stops further issuance but "does not recall tokens already issued" (abstract). 166 pages. | Answers "who sets the scope" with an approver-consented, AS-recorded task authority; analogous to CapAuth's per-task YAML policy as the single source of truth (SPEC §4.1) |
+| draft-ietf-wimse-aims-01 | 2026-11-02 | **WIMSE working group** | "AI Identity Management System": best practices for agent authN/authZ using WIMSE and OAuth; defines no new protocol. Normative refs (datatracker relations) include RFC 8693, RFC 9068, transaction tokens, WIMSE arch/workload creds/WPT. | Only WG-adopted agent draft found here. Abstract identical to draft-klrc-aiagent-auth-03 (2026-09-09), whose datatracker state is "Replaced"; replacement link itself not queried (inference) |
+| draft-chen-oauth-agent-authz-use-cases-05 | 2026-10-27 | individual | Use cases and gap analysis of agent authorization against OAuth 2.0 and extensions. | Background for "what is new vs OAuth/RFC 8693" (professor point 6) |
+| draft-pelov-bounded-agent-capabilities-01 | 2026-11-02 | individual | Problem statement: JSON Schema tool declarations are not contracts (self-certified, unpinned, untyped errors); proposes no mechanism. | Supports CapAuth's choice of a fixed typed argument schema per tool (SPEC §8, `capauth/tools/registry.py`) |
+| draft-hamr-oauth-agent-delegation-04 | 2026-11-15 | individual | `Agent-Delegation` HTTP header on RFC 9421 signatures; links narrow scope, floors and expiry; per-call class r/w/x with counts. | Another attenuation-chain format; adds call-count budgets (CapAuth has none) |
+| draft-pandey-agent-identity-00 | 2026-11-17 | individual | Session-scoped per-tool-call authorization; effective permission = intersection of agent, sponsor and session scope. | Intersection semantics comparable to CAPMAS and to Eq. 4′ subset |
+
+Also referenced by the AAT draft and verified to exist on datatracker (not agent-specific, normally covered by the standards agent): draft-ietf-oauth-transaction-tokens-11 (2026-08-21), draft-ietf-oauth-identity-chaining-17 (2026-12-03), draft-ietf-oauth-status-list-21 (2026-12-03), all OAuth WG drafts. None has an RFC number in the API response.
+
+## Not done
+- No draft other than niyikiza-02 and correa-00 was read beyond its abstract.
+- Author names of abstract-only drafts were not recorded (bib entries mark the surname as inferred from the draft name).
+- The ~75 remaining agent identity/authorization drafts were not triaged.

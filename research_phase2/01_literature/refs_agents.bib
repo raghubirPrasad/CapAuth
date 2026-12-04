@@ -1,0 +1,318 @@
+% Internal research notes prepared with AI assistance for the CapAuth team. Not report text; do not paste into the submission.
+% Agent a02b-lit-agents, 4 Dec 2026. Every entry below was checked against the arXiv abstract page
+% (title, authors, version dates) and, where a venue is given, against the publisher page named in the
+% "verified" field. Fields not verified are left out rather than guessed.
+% IETF Internet-Drafts are work in progress, NOT RFCs; cite them with name and revision only.
+
+% ---------------------------------------------------------------- closest work
+
+@misc{suresh2026agentcap,
+  title         = {{AgentCap}: Capability-Based Runtime Authorization for Secure {LLM} Agent Execution},
+  author        = {Suresh, Aravinda Kashyap Kabbinamakki and Gao, Peng},
+  year          = {2026},
+  eprint        = {2611.00729},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CR},
+  note          = {v2, 3 Dec 2026 (v1 31 Oct 2026). arXiv comment: accepted at the Third Workshop on Agents in the Wild, NeurIPS 2026 (non-archival)},
+  url           = {https://arxiv.org/abs/2611.00729},
+  verified      = {arxiv.org/abs/2611.00729 (both versions downloaded); workshop acceptance only as stated in the arXiv comment}
+}
+
+@misc{debenedetti2025camel,
+  title         = {Defeating Prompt Injections by Design},
+  author        = {Debenedetti, Edoardo and Shumailov, Ilia and Fan, Tianqi and Hayes, Jamie and Carlini, Nicholas and Fabian, Daniel and Kern, Christoph and Shi, Chongyang and Terzis, Andreas and Tram{\`e}r, Florian},
+  year          = {2025},
+  eprint        = {2503.18813},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CR},
+  note          = {v2, 24 Jun 2025. The system is called CaMeL},
+  url           = {https://arxiv.org/abs/2503.18813},
+  verified      = {arxiv.org/abs/2503.18813; no peer-reviewed venue found on the abstract page}
+}
+
+@misc{shi2025progent,
+  title         = {Progent: Securing {AI} Agents with Privilege Control},
+  author        = {Shi, Tianneng and He, Jingxuan and Wang, Zhun and Li, Hongwei and Wu, Linyu and Guo, Wenbo and Song, Dawn},
+  year          = {2025},
+  eprint        = {2504.11703},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CR},
+  note          = {v3, 14 May 2026 (v1 16 Apr 2025). PDF header says Preprint},
+  url           = {https://arxiv.org/abs/2504.11703},
+  verified      = {arxiv.org/abs/2504.11703}
+}
+
+@misc{niyikiza2026aat,
+  title        = {Attenuating Authorization Tokens for Agentic Delegation Chains},
+  author       = {Niyikiza, N. A.},
+  year         = {2026},
+  month        = oct,
+  howpublished = {Internet-Draft draft-niyikiza-oauth-attenuating-agent-tokens-02, IETF},
+  note         = {Work in Progress; individual submission, intended status Standards Track; expires 29 April 2027},
+  url          = {https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/02/},
+  verified     = {datatracker API (rev 02, 2026-10-27) and full text from ietf.org/archive/id}
+}
+
+% ---------------------------------------------------------------- other agent authorization / delegation
+
+@misc{veski2026capmas,
+  title         = {{CAPMAS}: Capability-Based Delegation of Privileges in Multi-Agent Systems},
+  author        = {Veski, Rasmus Moorits and Guerraoui, Rachid and Froelicher, David},
+  year          = {2026},
+  eprint        = {2609.06500},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.MA},
+  note          = {v1, 6 Sep 2026},
+  url           = {https://arxiv.org/abs/2609.06500},
+  verified      = {arxiv.org/abs/2609.06500}
+}
+
+@misc{trantruong2026delegateguard,
+  title         = {{DelegateGuard}: Purpose-Bound Capabilities for Delegated {LLM} Agent Workflows},
+  author        = {Tran-Truong, Phat T. and Vo, Ha and Tran, Nhut and Vo, Khang and Truong, Thai-Minh},
+  year          = {2026},
+  eprint        = {2610.16005},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CR},
+  note          = {v1, 12 Oct 2026. arXiv comment: Presented at SecAssure@ESORICS'26 (not checked against the workshop page)},
+  url           = {https://arxiv.org/abs/2610.16005},
+  verified      = {arxiv.org/abs/2610.16005}
+}
+
+@misc{south2025authdelegation_arxiv,
+  title         = {Authenticated Delegation and Authorized {AI} Agents},
+  author        = {South, Tobin and Marro, Samuele and Hardjono, Thomas and Mahari, Robert and Whitney, Cedric Deslandes and Greenwood, Dazza and Chan, Alan and Pentland, Alex},
+  year          = {2025},
+  eprint        = {2501.09674},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CY},
+  note          = {v1, 16 Jan 2025},
+  url           = {https://arxiv.org/abs/2501.09674},
+  verified      = {arxiv.org/abs/2501.09674}
+}
+
+@inproceedings{south2025authdelegation_icml,
+  title     = {Position: {AI} Agents Need Authenticated Delegation},
+  author    = {South, Tobin and others},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {267},
+  pages     = {82211--},
+  year      = {2025},
+  url       = {https://proceedings.mlr.press/v267/south25a.html},
+  note      = {Published (position-paper) version under a different title. Full author list and last page NOT copied: check the PMLR page before citing. Relation to the arXiv version (same work, revised) is an inference from the title, first author and the AgentCap citation [15], not checked text-by-text},
+  verified  = {proceedings.mlr.press/v267/south25a.html (title, conference, first page 82211)}
+}
+
+@inproceedings{wu2025isolategpt,
+  title     = {{IsolateGPT}: An Execution Isolation Architecture for {LLM}-Based Agentic Systems},
+  author    = {Wu, Yuhao and Roesner, Franziska and Kohno, Tadayoshi and Zhang, Ning and Iqbal, Umar},
+  booktitle = {Network and Distributed System Security (NDSS) Symposium 2025},
+  year      = {2025},
+  doi       = {10.14722/ndss.2025.241131},
+  eprint    = {2403.04960},
+  archiveprefix = {arXiv},
+  note      = {arXiv v1 8 Mar 2024, v2 30 Jan 2025; earlier name of the code release is SecGPT},
+  verified  = {arXiv journal-ref; NDSS paper page title; DOI printed on PDF p.1}
+}
+
+% ---------------------------------------------------------------- information-flow / tool-boundary defenses
+
+@misc{costa2025fides,
+  title         = {Securing {AI} Agents with Information-Flow Control},
+  author        = {Costa, Manuel and K{\"o}pf, Boris and Kolluri, Aashish and Paverd, Andrew and Russinovich, Mark and Salem, Ahmed and Tople, Shruti and Wutschitz, Lukas and Zanella-B{\'e}guelin, Santiago},
+  year          = {2025},
+  eprint        = {2505.23643},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CR},
+  note          = {v2, 3 Sep 2025. The planner is called FIDES. A NeurIPS 2026 poster page with this title exists (neurips.cc/virtual/2026/poster/152696); proceedings entry not checked},
+  url           = {https://arxiv.org/abs/2505.23643},
+  verified      = {arxiv.org/abs/2505.23643; neurips.cc poster page title}
+}
+
+@inproceedings{zhu2025melon,
+  title     = {{MELON}: Provable Defense Against Indirect Prompt Injection Attacks in {AI} Agents},
+  author    = {Zhu, Kaijie and Yang, Xianjun and Wang, Jindong and Guo, Wenbo and Wang, William Yang},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {267},
+  pages     = {80310--},
+  year      = {2025},
+  url       = {https://proceedings.mlr.press/v267/zhu25z.html},
+  eprint    = {2502.05174},
+  archiveprefix = {arXiv},
+  note      = {last page not copied; check PMLR page},
+  verified  = {proceedings.mlr.press/v267/zhu25z.html (title, first page); PDF p.1 PMLR 267 stamp}
+}
+
+@inproceedings{li2026ace,
+  title     = {{ACE}: A Security Architecture for {LLM}-Integrated App Systems},
+  author    = {Li, Evan and Mallick, Tushin and Rose, Evan and Robertson, William and Oprea, Alina and Nita-Rotaru, Cristina},
+  booktitle = {Network and Distributed System Security (NDSS) Symposium 2026},
+  year      = {2026},
+  eprint    = {2504.20984},
+  archiveprefix = {arXiv},
+  note      = {DOI not found in the arXiv PDF; check the NDSS page},
+  verified  = {arXiv journal-ref; NDSS paper page title}
+}
+
+@inproceedings{tsai2025conseca,
+  title     = {Contextual Agent Security: A Policy for Every Purpose},
+  author    = {Tsai, Lillian and Bagdasarian, Eugene},
+  booktitle = {Workshop on Hot Topics in Operating Systems (HotOS) 2025},
+  year      = {2025},
+  eprint    = {2501.17070},
+  archiveprefix = {arXiv},
+  note      = {Venue from the arXiv comment and the PDF footer only; ACM DL record, pages and DOI NOT checked},
+  verified  = {arxiv.org/abs/2501.17070}
+}
+
+@misc{wu2024fsecure,
+  title         = {System-Level Defense against Indirect Prompt Injection Attacks: An Information Flow Control Perspective},
+  author        = {Wu, Fangzhou and Cecchetti, Ethan and Xiao, Chaowei},
+  year          = {2024},
+  eprint        = {2409.19091},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CR},
+  note          = {v2, 10 Oct 2024. The system is called an f-secure LLM system},
+  url           = {https://arxiv.org/abs/2409.19091},
+  verified      = {arxiv.org/abs/2409.19091; no venue on the abstract page}
+}
+
+% ---------------------------------------------------------------- benchmarks
+
+@inproceedings{debenedetti2024agentdojo,
+  title     = {{AgentDojo}: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for {LLM} Agents},
+  author    = {Debenedetti, Edoardo and Zhang, Jie and Balunovi{\'c}, Mislav and Beurer-Kellner, Luca and Fischer, Marc and Tram{\`e}r, Florian},
+  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024), Datasets and Benchmarks Track},
+  volume    = {37},
+  pages     = {82895--},
+  year      = {2024},
+  doi       = {10.52202/079017-2636},
+  eprint    = {2406.13352},
+  archiveprefix = {arXiv},
+  note      = {last page not copied; check the proceedings page},
+  verified  = {proceedings.neurips.cc page 97091a5177d8dc64b1da8bf3e1f6fb54 (citation_* metadata)}
+}
+
+@inproceedings{zhan2024injecagent,
+  title     = {{InjecAgent}: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents},
+  author    = {Zhan, Qiusi and Liang, Zhixiang and Ying, Zifan and Kang, Daniel},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2024},
+  pages     = {10471--10506},
+  year      = {2024},
+  doi       = {10.18653/v1/2024.findings-acl.624},
+  eprint    = {2403.02691},
+  archiveprefix = {arXiv},
+  verified  = {aclanthology.org/2024.findings-acl.624 (title, pages, DOI)}
+}
+
+% ---------------------------------------------------------------- abstract-only (existence and abstract verified, full text not read)
+
+@misc{zhong2025rtbas,
+  title         = {{RTBAS}: Defending {LLM} Agents Against Prompt Injection and Privacy Leakage},
+  author        = {Zhong, Peter Yong and Chen, Siyuan and Wang, Ruiqi and McCall, McKenna and Titzer, Ben L. and Miller, Heather and Gibbons, Phillip B.},
+  year          = {2025},
+  eprint        = {2502.08966},
+  archiveprefix = {arXiv},
+  note          = {v2, 14 Feb 2025; abstract only read},
+  url           = {https://arxiv.org/abs/2502.08966}
+}
+
+@misc{beurerkellner2025designpatterns,
+  title         = {Design Patterns for Securing {LLM} Agents against Prompt Injections},
+  author        = {Beurer-Kellner, Luca and Buesser, Beat and Cre{\c{t}}u, Ana-Maria and Debenedetti, Edoardo and Dobos, Daniel and Fabian, Daniel and Fischer, Marc and Froelicher, David and Grosse, Kathrin and Naeff, Daniel and Ozoani, Ezinwanne and Paverd, Andrew and Tram{\`e}r, Florian and Volhejn, V{\'a}clav},
+  year          = {2025},
+  eprint        = {2506.08837},
+  archiveprefix = {arXiv},
+  note          = {v3, 27 Jun 2025; abstract only read},
+  url           = {https://arxiv.org/abs/2506.08837}
+}
+
+@inproceedings{wang2026agentspec,
+  title     = {{AgentSpec}: Customizable Runtime Enforcement for Safe and Reliable {LLM} Agents},
+  author    = {Wang, Haoyu and Poskitt, Christopher M. and Sun, Jun},
+  booktitle = {Proceedings of the 48th IEEE/ACM International Conference on Software Engineering (ICSE 2026)},
+  pages     = {2938--2950},
+  year      = {2026},
+  eprint    = {2503.18666},
+  archiveprefix = {arXiv},
+  note      = {journal-ref from arXiv abstract page; abstract only read}
+}
+
+@misc{kim2025pfi,
+  title         = {Prompt Flow Integrity to Prevent Privilege Escalation in {LLM} Agents},
+  author        = {Kim, Juhee and Choi, Woohyuk and Lee, Byoungyoung},
+  year          = {2025},
+  eprint        = {2503.15547},
+  archiveprefix = {arXiv},
+  note          = {v2, 21 Apr 2025; abstract only read},
+  url           = {https://arxiv.org/abs/2503.15547}
+}
+
+@misc{wang2025agentarmor,
+  title         = {{AgentArmor}: Enforcing Program Analysis on Agent Runtime Trace to Defend Against Prompt Injection},
+  author        = {Wang, Peiran and Liu, Yang and Lu, Yunfei and Cai, Yifeng and Chen, Hongbo and Yang, Qingyou and Zhang, Jie and Hong, Jue and Wu, Ye},
+  year          = {2025},
+  eprint        = {2508.01249},
+  archiveprefix = {arXiv},
+  note          = {v3, 18 Nov 2025; abstract only read},
+  url           = {https://arxiv.org/abs/2508.01249}
+}
+
+% ---------------------------------------------------------------- other IETF Internet-Drafts on agent delegation (all work in progress)
+% Revision and date from the datatracker API on 4 Dec 2026. Only the abstract was read unless noted.
+
+@misc{correa2026capbinding,
+  title        = {Enforcement Profile for Agent Capabilities: Argument Constraints, Taint Propagation, and Consent Binding},
+  author       = {Correa Bezerra, Cleiton Augusto},
+  year         = {2026},
+  howpublished = {Internet-Draft draft-correa-agent-capability-binding-00, IETF},
+  note         = {Work in Progress; Independent Submission, intended status Informational; rev 00 dated 2026-11-17; expires 21 May 2027; full text (7 pages) read},
+  url          = {https://datatracker.ietf.org/doc/draft-correa-agent-capability-binding/}
+}
+
+@misc{asor2026agentdelegationchain,
+  title        = {Verifiable Attenuated Delegation for {AI} Agent Chains},
+  author       = {Asor},
+  year         = {2026},
+  howpublished = {Internet-Draft draft-asor-wimse-agent-delegation-chain-03, IETF},
+  note         = {Work in Progress; individual submission; rev 03 dated 2026-10-28; abstract only. Author surname inferred from the draft name, NOT verified},
+  url          = {https://datatracker.ietf.org/doc/draft-asor-wimse-agent-delegation-chain/}
+}
+
+@misc{li2026oauthdelegatedauthz,
+  title        = {{OAuth} 2.0 Delegated Authorization},
+  author       = {Li},
+  year         = {2026},
+  howpublished = {Internet-Draft draft-li-oauth-delegated-authorization-04, IETF},
+  note         = {Work in Progress; individual submission; rev 04 dated 2026-11-02; abstract only. Author surname inferred from the draft name, NOT verified},
+  url          = {https://datatracker.ietf.org/doc/draft-li-oauth-delegated-authorization/}
+}
+
+@misc{mcguinness2026mission,
+  title        = {Mission-Bound Authorization for {OAuth} 2.0},
+  author       = {McGuinness},
+  year         = {2026},
+  howpublished = {Internet-Draft draft-mcguinness-oauth-mission-02, IETF},
+  note         = {Work in Progress; individual submission; rev 02 dated 2026-11-02; abstract only. Author surname inferred from the draft name, NOT verified},
+  url          = {https://datatracker.ietf.org/doc/draft-mcguinness-oauth-mission/}
+}
+
+@misc{ietfwimse2026aims,
+  title        = {{AI} Identity Management System},
+  author       = {{IETF WIMSE Working Group}},
+  year         = {2026},
+  howpublished = {Internet-Draft draft-ietf-wimse-aims-01, IETF},
+  note         = {Work in Progress; WIMSE working-group draft; rev 01 dated 2026-11-02; abstract only; abstract identical to draft-klrc-aiagent-auth-03 (datatracker state Replaced). Editors not recorded},
+  url          = {https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/}
+}
+
+@misc{chen2026agentauthzusecases,
+  title        = {Agent Authorization use cases and gap analysis},
+  author       = {Chen},
+  year         = {2026},
+  howpublished = {Internet-Draft draft-chen-oauth-agent-authz-use-cases-05, IETF},
+  note         = {Work in Progress; individual submission; rev 05 dated 2026-10-27; abstract only. Author surname inferred from the draft name, NOT verified},
+  url          = {https://datatracker.ietf.org/doc/draft-chen-oauth-agent-authz-use-cases/}
+}

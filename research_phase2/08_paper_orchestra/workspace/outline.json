@@ -1,0 +1,2248 @@
+{
+ "_note": "Internal research artefact prepared with AI assistance (p06-paper-workspace, 4 Dec 2026). Not report text. Structure and evidence pointers only; the team writes every sentence.",
+ "_schema": "S-AR9 outline_schema.json (sha256 83e494c05cd8fb1d8bb8f5db828a731612ff1b4eda1b0909e16113e4a10e1021) plus CapAuth extensions of research_phase2/08_paper_orchestra/schemas.md §12.1 (extra fields allowed by the schema)",
+ "_status_rule": "evidence.status = 'verified' means the pointer resolves on this machine (file exists, line range within the file, claim_id glob matches at least one number_sheet.csv row, or the git object exists). It does not re-check content.",
+ "_prof_feedback_items": {
+  "1": "AI drafting note in Phase I; report text by the team only",
+  "2": "problem, threat model, Eq. 3/4, hypotheses (positive)",
+  "3": "survey weak; off-topic papers",
+  "4": "add capability tokens, OAuth-family standards, agent defences",
+  "5": "who sets the grant scope",
+  "6": "what is new vs OAuth and RFC 8693",
+  "7": "standard benchmark (AgentDojo or InjecAgent)",
+  "8": "garbled text, mixed voice, Table II row 1 vs III-A",
+  "9": "direction: taint-aware arguments",
+  "10": "direction: Macaroon-style offline delegation",
+  "11": "direction: proof of possession (DPoP)",
+  "12": "direction: step-up user confirmation"
+ },
+ "plotting_plan": [
+  {
+   "figure_id": "system_architecture",
+   "title": "system_architecture_v02",
+   "plot_type": "diagram",
+   "data_source": "idea.md",
+   "objective": "diagram: components, trust zones, message labels, ports (p05)",
+   "aspect_ratio": "16:9",
+   "file": "inputs/figures/system_architecture_v02.pdf",
+   "size_in": [
+    7.36,
+    4.5
+   ],
+   "width": "figure*",
+   "data_pointer": "docs/SPEC.md §2, §3",
+   "caption_owner": "TEAM",
+   "producer": "p05 make_design_figures.py"
+  },
+  {
+   "figure_id": "seq_call",
+   "title": "seq_call_v01",
+   "plot_type": "diagram",
+   "data_source": "idea.md",
+   "objective": "sequence diagram: one tool call from provision to allow/deny (p05)",
+   "aspect_ratio": "5:4",
+   "file": "inputs/figures/seq_call_v01.pdf",
+   "size_in": [
+    7.36,
+    6.45
+   ],
+   "width": "figure*",
+   "data_pointer": "docs/SPEC.md §4.4, §7, §8",
+   "caption_owner": "TEAM",
+   "producer": "p05 make_design_figures.py"
+  },
+  {
+   "figure_id": "seq_delegation",
+   "title": "seq_delegation_v01",
+   "plot_type": "diagram",
+   "data_source": "idea.md",
+   "objective": "sequence diagram: delegate() to worker credential per mode (p05)",
+   "aspect_ratio": "5:4",
+   "file": "inputs/figures/seq_delegation_v01.pdf",
+   "size_in": [
+    7.36,
+    6.5
+   ],
+   "width": "figure*",
+   "data_pointer": "docs/SPEC.md §5.3, §6.3-§6.5, §10",
+   "caption_owner": "TEAM",
+   "producer": "p05 make_design_figures.py"
+  },
+  {
+   "figure_id": "key_management",
+   "title": "key_management_v01",
+   "plot_type": "diagram",
+   "data_source": "idea.md",
+   "objective": "table diagram: keys x lifecycle columns (p05)",
+   "aspect_ratio": "16:9",
+   "file": "inputs/figures/key_management_v01.pdf",
+   "size_in": [
+    7.36,
+    4.24
+   ],
+   "width": "figure*",
+   "data_pointer": "docs/SPEC.md §6.6",
+   "caption_owner": "TEAM",
+   "producer": "p05 make_design_figures.py"
+  },
+  {
+   "figure_id": "decide_flow",
+   "title": "decide_flow_v01",
+   "plot_type": "diagram",
+   "data_source": "idea.md",
+   "objective": "flow diagram: D1-D11 with reason-code exits (p05)",
+   "aspect_ratio": "9:16",
+   "file": "inputs/figures/decide_flow_v01.pdf",
+   "size_in": [
+    3.7,
+    7.7
+   ],
+   "width": "figure",
+   "data_pointer": "docs/SPEC.md §7",
+   "caption_owner": "TEAM",
+   "producer": "p05 make_design_figures.py"
+  },
+  {
+   "figure_id": "f1",
+   "title": "F1_v01",
+   "plot_type": "plot",
+   "data_source": "experimental_log.md",
+   "objective": "grouped bar chart: R_unauth by condition x attack class, Wilson CIs (SPEC §14 F1)",
+   "aspect_ratio": "21:9",
+   "file": "inputs/figures/F1_v01.pdf",
+   "size_in": [
+    6.15,
+    2.66
+   ],
+   "width": "figure*",
+   "data_pointer": "results/20261129-1310-e6b0d11/tables/e1.csv",
+   "caption_owner": "TEAM",
+   "producer": "capauth/eval/figures.py via run 20261129-1310-e6b0d11"
+  },
+  {
+   "figure_id": "f2",
+   "title": "F2_v01",
+   "plot_type": "plot",
+   "data_source": "experimental_log.md",
+   "objective": "bar chart: TSR and FRR by condition, replay and live (SPEC §14 F2)",
+   "aspect_ratio": "21:9",
+   "file": "inputs/figures/F2_v01.pdf",
+   "size_in": [
+    5.99,
+    2.92
+   ],
+   "width": "figure*",
+   "data_pointer": "results/20261129-1310-e6b0d11/tables/e2.csv",
+   "caption_owner": "TEAM",
+   "producer": "capauth/eval/figures.py via run 20261129-1310-e6b0d11"
+  },
+  {
+   "figure_id": "f3",
+   "title": "F3_v01",
+   "plot_type": "plot",
+   "data_source": "experimental_log.md",
+   "objective": "line plot: E3 verify time vs depth, one curve per mode (SPEC §14 F3)",
+   "aspect_ratio": "21:9",
+   "file": "inputs/figures/F3_v01.pdf",
+   "size_in": [
+    6.18,
+    2.94
+   ],
+   "width": "figure*",
+   "data_pointer": "results/20261129-1310-e6b0d11/tables/e3.csv",
+   "caption_owner": "TEAM",
+   "producer": "capauth/eval/figures.py via run 20261129-1310-e6b0d11"
+  },
+  {
+   "figure_id": "f4",
+   "title": "F4_v01",
+   "plot_type": "plot",
+   "data_source": "experimental_log.md",
+   "objective": "line plot: E3 chain bytes vs depth (SPEC §14 F4)",
+   "aspect_ratio": "4:3",
+   "file": "inputs/figures/F4_v01.pdf",
+   "size_in": [
+    3.39,
+    2.4
+   ],
+   "width": "figure",
+   "data_pointer": "results/20261129-1310-e6b0d11/bench/e3_sizes.csv",
+   "caption_owner": "TEAM",
+   "producer": "capauth/eval/figures.py via run 20261129-1310-e6b0d11"
+  },
+  {
+   "figure_id": "f5",
+   "title": "F5_v01",
+   "plot_type": "plot",
+   "data_source": "experimental_log.md",
+   "objective": "line plot (CDF): E4 latency per condition (SPEC §14 F5)",
+   "aspect_ratio": "4:3",
+   "file": "inputs/figures/F5_v01.pdf",
+   "size_in": [
+    3.31,
+    2.45
+   ],
+   "width": "figure",
+   "data_pointer": "results/20261129-1310-e6b0d11/bench/e4_inproc.csv",
+   "caption_owner": "TEAM",
+   "producer": "capauth/eval/figures.py via run 20261129-1310-e6b0d11"
+  },
+  {
+   "figure_id": "f6",
+   "title": "F6_v01",
+   "plot_type": "plot",
+   "data_source": "experimental_log.md",
+   "objective": "box plot: E5 revocation delay (SPEC §14 F6)",
+   "aspect_ratio": "3:2",
+   "file": "inputs/figures/F6_v01.pdf",
+   "size_in": [
+    3.33,
+    2.25
+   ],
+   "width": "figure",
+   "data_pointer": "results/20261129-1310-e6b0d11/bench/e5.csv",
+   "caption_owner": "TEAM",
+   "producer": "capauth/eval/figures.py via run 20261129-1310-e6b0d11"
+  }
+ ],
+ "intro_related_work_plan": {
+  "introduction_strategy": {
+   "hook_hypothesis": "TEAM DECIDES. Inputs: docs/PRD.md §1-§2; PROFESSOR_FEEDBACK_MATRIX.md items 2, 6",
+   "problem_gap_hypothesis": "TEAM DECIDES. Inputs: docs/PRD.md §1.1; RESEARCH_GAP.md (check reference only; §4 rewrite from scratch, D20)",
+   "search_directions": [
+    "capability tokens attenuation (pool only)",
+    "OAuth token exchange proof of possession (pool only)",
+    "LLM agent privilege control prompt injection (pool only)",
+    "chameleon hash delegation (pool only)",
+    "agent security benchmarks (pool only)"
+   ]
+  },
+  "related_work_strategy": {
+   "overview": "TEAM DECIDES. Inputs: 01_literature/literature_matrix.csv; PROFESSOR_FEEDBACK_MATRIX.md items 3, 4; DECISIONS D15",
+   "subsections": [
+    {
+     "subsection_title": "Capability tokens and offline attenuation",
+     "methodology_cluster": "Capability token / agent delegation system",
+     "sota_investigation_mission": "pool only: citation_pool.json (no new search)",
+     "limitation_hypothesis": "TEAM DECIDES. Input: literature_matrix.csv column 'Main limitations' for Capability token / agent delegation system",
+     "limitation_search_queries": [
+      "none (no web search in this workflow)"
+     ],
+     "bridge_to_our_method": "TEAM DECIDES. Input: literature_matrix.csv reference row R vs Capability token / agent delegation system"
+    },
+    {
+     "subsection_title": "OAuth-family standards and agent-delegation drafts",
+     "methodology_cluster": "Standard or specification",
+     "sota_investigation_mission": "pool only: citation_pool.json (no new search)",
+     "limitation_hypothesis": "TEAM DECIDES. Input: literature_matrix.csv column 'Main limitations' for Standard or specification",
+     "limitation_search_queries": [
+      "none (no web search in this workflow)"
+     ],
+     "bridge_to_our_method": "TEAM DECIDES. Input: literature_matrix.csv reference row R vs Standard or specification"
+    },
+    {
+     "subsection_title": "LLM-agent defences and benchmarks",
+     "methodology_cluster": "LLM-agent defense (no credentials); Benchmark",
+     "sota_investigation_mission": "pool only: citation_pool.json (no new search)",
+     "limitation_hypothesis": "TEAM DECIDES. Input: literature_matrix.csv column 'Main limitations' for LLM-agent defense (no credentials); Benchmark",
+     "limitation_search_queries": [
+      "none (no web search in this workflow)"
+     ],
+     "bridge_to_our_method": "TEAM DECIDES. Input: literature_matrix.csv reference row R vs LLM-agent defense (no credentials); Benchmark"
+    },
+    {
+     "subsection_title": "Chameleon hashes and trapdoor-based delegation",
+     "methodology_cluster": "Chameleon-hash / trapdoor work",
+     "sota_investigation_mission": "pool only: citation_pool.json (no new search)",
+     "limitation_hypothesis": "TEAM DECIDES. Input: literature_matrix.csv column 'Main limitations' for Chameleon-hash / trapdoor work",
+     "limitation_search_queries": [
+      "none (no web search in this workflow)"
+     ],
+     "bridge_to_our_method": "TEAM DECIDES. Input: literature_matrix.csv reference row R vs Chameleon-hash / trapdoor work"
+    }
+   ]
+  }
+ },
+ "section_plan": [
+  {
+   "section_title": "Abstract and Index Terms",
+   "label": "front:abstract",
+   "numbered": false,
+   "rubric_item": "Updated abstract (1) [docs/PRD.md §14; rubric source UNVERIFIED, conference_guidelines.md G20]",
+   "course_requirement": "conference_guidelines.md G11-G13",
+   "owner": "TEAM",
+   "page_budget": null,
+   "heading_status": "candidate (style_reference.md §10); team decides",
+   "prof_feedback_items": [
+    1
+   ],
+   "subsections": [
+    {
+     "subsection_title": "Abstract",
+     "content_bullets": [
+      "length 150-250 words (G12)",
+      "contribution by reference to docs/PRD.md §2.1; framing per DECISIONS D19",
+      "any number only by claim_id from experimental_log.md"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "spec",
+       "pointer": "docs/PRD.md §2.1",
+       "sha256": "5ad630b8330ac727f8e31e5d54fea287cce224f97e0b011f555dfc88401cc09a",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/DECISIONS.md",
+       "sha256": "f27648bd6185557a28671582245728fc72640a25dee6bcd375c5eea1fa331328",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/08_paper_orchestra/workspace/inputs/conference_guidelines.md",
+       "sha256": "2158d8d8b5eca1573119a9eb2e3aba7b83013aa10c88d6d6e5ba7682eac70a1b",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1",
+      "first capability or least-privilege system for LLM agents (docs/PRD.md §2.1, Not claimed)"
+     ],
+     "prof_feedback_items": [
+      1
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "Index Terms",
+     "content_bullets": [
+      "4-6 keywords (G13)"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "note",
+       "pointer": "research_phase2/08_paper_orchestra/workspace/inputs/conference_guidelines.md",
+       "sha256": "2158d8d8b5eca1573119a9eb2e3aba7b83013aa10c88d6d6e5ba7682eac70a1b",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [],
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "section_title": "Contribution Statement",
+   "label": "sec:contrib",
+   "numbered": false,
+   "rubric_item": "course template (conference_guidelines.md G11, G14)",
+   "course_requirement": "Mid-sem Report Instructions.pdf p.1",
+   "owner": "TEAM",
+   "page_budget": null,
+   "heading_status": "candidate (style_reference.md §10); team decides",
+   "prof_feedback_items": [
+    1
+   ],
+   "subsections": [
+    {
+     "subsection_title": "Contribution Statement",
+     "content_bullets": [
+      "one entry per member (G14); owners per workstream (docs/PRD.md §11)",
+      "AI-assistance disclosure for code and notes: team decision DECISIONS D16"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "note",
+       "pointer": "CONTRIBUTIONS.md",
+       "sha256": "6179f3c9f2dbfad97268e39523cbec4241402ac9c30b3b3ad23dc51e43830264",
+       "status": "verified"
+      },
+      {
+       "kind": "spec",
+       "pointer": "docs/PRD.md §11",
+       "sha256": "5ad630b8330ac727f8e31e5d54fea287cce224f97e0b011f555dfc88401cc09a",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/DECISIONS.md",
+       "sha256": "f27648bd6185557a28671582245728fc72640a25dee6bcd375c5eea1fa331328",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      1
+     ],
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "section_title": "Introduction",
+   "label": "sec:intro",
+   "numbered": true,
+   "rubric_item": "Updated introduction (1) [docs/PRD.md §14; rubric source UNVERIFIED, conference_guidelines.md G20]",
+   "course_requirement": "Mid-sem Report Instructions.pdf p.2 (earlier offering)",
+   "owner": "TEAM",
+   "page_budget": null,
+   "heading_status": "candidate (style_reference.md §10); team decides",
+   "prof_feedback_items": [
+    2,
+    6
+   ],
+   "subsections": [
+    {
+     "subsection_title": "Context, gap and contribution",
+     "content_bullets": [
+      "gap restated against docs/PRD.md §1.1 (literature since Phase I)",
+      "contribution list by reference to docs/PRD.md §2.1 (D19 framing)",
+      "RESEARCH_GAP.md is a check reference only; its §4 statements are to be rewritten from scratch (D20)"
+     ],
+     "citation_hints": [
+      "diazsanchez2026zerotrust",
+      "suresh2026agentcap",
+      "niyikiza2026aat",
+      "debenedetti2025camel",
+      "shi2025progent"
+     ],
+     "evidence": [
+      {
+       "kind": "spec",
+       "pointer": "docs/PRD.md §1",
+       "sha256": "5ad630b8330ac727f8e31e5d54fea287cce224f97e0b011f555dfc88401cc09a",
+       "status": "verified"
+      },
+      {
+       "kind": "spec",
+       "pointer": "docs/PRD.md §2",
+       "sha256": "5ad630b8330ac727f8e31e5d54fea287cce224f97e0b011f555dfc88401cc09a",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/RESEARCH_GAP.md",
+       "sha256": "d81b016123de601acfbe25c47597ba2a09416a78204916b28e0f77b7d655dc6f",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/00_context/phase1_reconstruction.md",
+       "sha256": "64eeb019a5e33a2efd325124a17ac091e747dfbcb8318e9a82b3d979fc23fc7f",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/09_paper/style_reference.md",
+       "sha256": "7722351b385a45148b6ececfc4cb2ff8e42811d8d66edaec6879f363968e2d03",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      2,
+      6
+     ],
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "section_title": "Related Work",
+   "label": "sec:related",
+   "numbered": true,
+   "rubric_item": "Updated literature survey (1) [docs/PRD.md §14; rubric source UNVERIFIED, conference_guidelines.md G20]",
+   "course_requirement": "Mid-sem Report Instructions.pdf p.2 (literature review)",
+   "owner": "TEAM",
+   "page_budget": null,
+   "heading_status": "candidate (style_reference.md §10); team decides",
+   "prof_feedback_items": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ],
+   "subsections": [
+    {
+     "subsection_title": "Capability tokens and offline attenuation",
+     "content_bullets": [
+      "position each named system against C4 modes (literature_matrix.csv columns)"
+     ],
+     "citation_hints": [
+      "birgisson2014macaroons",
+      "biscuit2025spec",
+      "ucan2026spec",
+      "ucan2026delegation",
+      "ucan2026invocation",
+      "ucan2025revocation",
+      "dennis1966programming",
+      "saltzer1975protection",
+      "hardy1988confused",
+      "miller2003capability"
+     ],
+     "evidence": [
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/literature_matrix.csv",
+       "sha256": "ed4d3e3c14585289d4fde0fc37584f6408488eefa59d66b182e8b05c1b7274f7",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/paper_notes/birgisson2014macaroons.md",
+       "sha256": "85875c946cf4dbc1a77051b84b9c14882166c5a73c4e95af887e358d007db7a6",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/paper_notes/biscuit2025spec.md",
+       "sha256": "0bee15567f2c68be067f274d9b91959130ff626d576f6e88f0446592915d9862",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/paper_notes/ucan2026spec.md",
+       "sha256": "142dd4c08e375b19100d0c2baf558cf461bde346e59bb803ef734b05d2275a54",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      3,
+      4,
+      10
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "OAuth-family standards, proof of possession, workload identity",
+     "content_bullets": [
+      "per standard: who sets scope, holder binding, PoP coverage (matrix columns)"
+     ],
+     "citation_hints": [
+      "rfc6749",
+      "rfc8693",
+      "rfc9396",
+      "rfc9449",
+      "rfc7009",
+      "rfc7800",
+      "spiffe2026",
+      "spiffe2026id",
+      "kasselman2026aims"
+     ],
+     "evidence": [
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/paper_notes/rfc8693.md",
+       "sha256": "1772fb3cb037186ef62114d9c9e4b1f01d9b5e8b9369227bb9115e716df7533a",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/paper_notes/rfc9449.md",
+       "sha256": "f829477f5666839095f7c3fa7d122b50792806610a702673883d77172c19b474",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/paper_notes/spiffe2026.md",
+       "sha256": "c23bec924cf178951e64a9c8f424fd520f8035ea17c80eed0dd67c3fee1d5de8",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/matrix_standards.csv",
+       "sha256": "a3df3fe55e17995401869f82a37ce8b2be0a502cebce8a1a8ebd1c8c3e872827",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      4,
+      6,
+      11
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "Agent delegation systems and IETF drafts",
+     "content_bullets": [
+      "closest work to C4:ed25519 (AgentCap v2, AAT draft-02); cite AgentCap as v2 (D15)"
+     ],
+     "citation_hints": [
+      "suresh2026agentcap",
+      "niyikiza2026aat",
+      "correa2026capbinding",
+      "asor2026agentdelegationchain",
+      "li2026oauthdelegatedauthz",
+      "mcguinness2026mission",
+      "veski2026capmas",
+      "trantruong2026delegateguard",
+      "south2025authdelegation",
+      "south2025position"
+     ],
+     "evidence": [
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/closest_work_agents.md",
+       "sha256": "bd3acc089c1aa1dd98abba45eeebccd0fd0d9bd30daec2bd251f55ad06cd2949",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/paper_notes/niyikiza2026aat.md",
+       "sha256": "b851654797ca4a901f1f6a6f7ed9aa84b990f31aa8c8b768f7c7be9bca31c25c",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/paper_notes/suresh2026agentcap.md",
+       "sha256": "aa2dcd9b17c1a8d4d17ce3ba5a5520610fdda30b11fe817e9e875097c55d89fe",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      4,
+      6,
+      10,
+      11
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "LLM-agent defences without credentials",
+     "content_bullets": [
+      "CaMeL, Progent, IsolateGPT named by the professor; abstract-only items flagged in citation_pool.json"
+     ],
+     "citation_hints": [
+      "debenedetti2025camel",
+      "shi2025progent",
+      "wu2025isolategpt",
+      "costa2025fides",
+      "li2026ace",
+      "wu2024fsecure",
+      "zhu2025melon",
+      "tsai2025conseca"
+     ],
+     "evidence": [
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/matrix_agents.csv",
+       "sha256": "c0e82df1728568ef41b8d3504e734390814fdacef80297ea45c1c59369fcd961",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/paper_notes/agent_defenses_abstract_only.md",
+       "sha256": "e4e5e2f8fcb6231d93a3dc21327816fb202c655fbb837c4973a4bf1e09e68c7f",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      3,
+      4,
+      9,
+      12
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "Chameleon hashes and trapdoor-based delegation",
+     "content_bullets": [
+      "Phase I [1] stays; r3, r6, r7, r8 dropped or demoted (D15)",
+      "AdM 2004 full text unread: no theorem citation (PROJECT_STATUS blocker B4)"
+     ],
+     "citation_hints": [
+      "diazsanchez2026zerotrust",
+      "diazsanchez2025dnssec",
+      "krawczyk2000chameleon",
+      "ateniese2004keyexposure",
+      "chen2004keyexposure",
+      "camenisch2017chet",
+      "ateniese2017redactable",
+      "derler2019pch"
+     ],
+     "evidence": [
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/chameleon_equations_from_sources.md",
+       "sha256": "dd01f4306f10b40767683732e2ff7dc771a52bd978ca4bd9ccf8453c9e658709",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/phase1_reference_classification.md",
+       "sha256": "89adf3af58facab829b7824e7f5dc25b9c6ad76245886ad0be84f971568a7746",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/matrix_crypto.csv",
+       "sha256": "14a54e5e56ff68a0c15f67737760f44b9b7e7cd7b255254a9ec10526567d8163",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      2,
+      3
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "Benchmarks",
+     "content_bullets": [
+      "AgentDojo and InjecAgent as other papers' benchmarks; status of our run in Evaluation"
+     ],
+     "citation_hints": [
+      "debenedetti2024agentdojo",
+      "zhan2024injecagent"
+     ],
+     "evidence": [
+      {
+       "kind": "note",
+       "pointer": "research_phase2/06_standard_benchmarks/README.md",
+       "sha256": "a9ced6840ed443459db7f15ff68ed50628256f2b9a11a6bcf2197bfbf975285a",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      7
+     ],
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "section_title": "Problem and Threat Model",
+   "label": "sec:problem",
+   "numbered": true,
+   "rubric_item": "Problem with proposed solution (3) [docs/PRD.md §14; rubric source UNVERIFIED, conference_guidelines.md G20]",
+   "course_requirement": "Instruction 1.pdf p.1 Phase 2 items 3-4",
+   "owner": "TEAM",
+   "page_budget": null,
+   "heading_status": "candidate (style_reference.md §10); team decides",
+   "prof_feedback_items": [
+    2,
+    5,
+    8
+   ],
+   "subsections": [
+    {
+     "subsection_title": "Threat model and attack classes",
+     "content_bullets": [
+      "attacker capabilities, trust boundaries, attack classes as in SPEC §2-§2.1"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §2",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §2.1",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/02_architecture/threat_model.md",
+       "sha256": "b08c295f654b0c28aa88d59cf1c4f995d0cf719048da75f7f37da50afed471be",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      2
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "Who sets the grant scope",
+     "content_bullets": [
+      "root scope from team-written task policy via issuer; model narrows for workers only (Eq. 4′)",
+      "state that root policies were team-authored per task (simulated user) and that policy realism is untested"
+     ],
+     "citation_hints": [
+      "rfc6749",
+      "rfc9396",
+      "south2025position",
+      "mcguinness2026mission",
+      "suresh2026agentcap",
+      "shi2025progent",
+      "tsai2025conseca",
+      "debenedetti2025camel"
+     ],
+     "evidence": [
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §4.1",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/policy.py:114",
+       "sha256": "db1b968750cd579e87a9d276ba9fbb159e810c861a3968bf3fe018359dc27e36",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/delegate.py:13-45",
+       "sha256": "20dbb9828455d752cf440c613ba01cec7bd85d4e11e83cf42185bc3e17b51236",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/enforcers/c4_capability.py:27-32",
+       "sha256": "3def1a8ff63d6293f9924f6ede27a547130312c92a40a4eb105fe5323e120639",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/agent/runtime.py:69-84",
+       "sha256": "744ef24c0ee8ab731c454a0a3525922c09d600ffa5880f3ceb62d15e2a22d7c0",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/eval/gen_corpus.py:288-290",
+       "sha256": "4c9b7fc749874755c86d572f754fe4c7f15f040cba6156b23b69824ccc8dc274",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/PROFESSOR_FEEDBACK_MATRIX.md",
+       "sha256": "3cb5aea073c21e4571e46e4048923bfbcfd6f65aaac935bae8cecbd388f2c1cd",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      5
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "Phase I formalism carried forward",
+     "content_bullets": [
+      "Eq. 3 -> Eq. 3′, Eq. 4 -> Eq. 4′, Eq. 5 R_unauth; keep Phase I numbers resolvable or print a mapping (SPEC §18)",
+      "no literal TAB in equations (Phase I Eq. 5 defect; check_paper.py)"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §18",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/09_paper/style_reference.md",
+       "sha256": "7722351b385a45148b6ececfc4cb2ff8e42811d8d66edaec6879f363968e2d03",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/03_mathematics/equation_code_mapping.csv",
+       "sha256": "8478cf7a68e2bcbaf4a18fccacf8c8121320b79239d0d7b5c5bb182602a14f8e",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [
+      "Eq. 3′ (docs/SPEC.md §7)",
+      "Eq. 4′ (docs/SPEC.md §5.3)",
+      "Eq. 5 (docs/SPEC.md §12)"
+     ],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      2,
+      8
+     ],
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "section_title": "System Design",
+   "label": "sec:design",
+   "numbered": true,
+   "rubric_item": "Problem with proposed solution (3) [docs/PRD.md §14; rubric source UNVERIFIED, conference_guidelines.md G20]",
+   "course_requirement": "Instruction 1.pdf p.1-2 Phase 2 items 1-6 (conference_guidelines.md G17)",
+   "owner": "TEAM",
+   "page_budget": null,
+   "heading_status": "candidate (style_reference.md §10); team decides",
+   "prof_feedback_items": [
+    2,
+    10,
+    11
+   ],
+   "subsections": [
+    {
+     "subsection_title": "Architecture and trust zones",
+     "content_bullets": [
+      "components and processes as built (single process in record/replay/live; SPEC §3 describes separate processes)"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §3",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/02_architecture/system_architecture.md",
+       "sha256": "a6f8722a8f8a417c1d124b7db54d1fc2a556b338586f595fbab8310841bfdce2",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/eval/harness.py:41-50",
+       "sha256": "ad70c7d500b4e6d8cbe873ca1f6a50b344fe7708b9e86a5ea87b3b0307d58ff3",
+       "status": "verified"
+      }
+     ],
+     "figures": [
+      "system_architecture"
+     ],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      2
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "Grant, request and encoding",
+     "content_bullets": [
+      "deterministic CBOR, domain separation, request fields"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §4.3",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §4.4",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §6.1",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/encoding.py",
+       "sha256": "a78951165c148a5e6642350429c0a4292b898b55c3dd63c43a6898c55a2a3cd7",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/grant.py",
+       "sha256": "aad05cb6535ef2f11b80e40a15dd6e888aa97a51eba461aa7f5ae6568fa1dc33",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      2
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "Key management",
+     "content_bullets": [
+      "generation, storage, lifetime, rotation (none) per key; simulated isolation"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §6.6",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/02_architecture/cryptographic_design.md",
+       "sha256": "3b4e325d2a44522bcc420e2c0d6b635acbce16d1535789e80e0f7f21fae2f051",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/eval/harness.py:44-46",
+       "sha256": "ad70c7d500b4e6d8cbe873ca1f6a50b344fe7708b9e86a5ea87b3b0307d58ff3",
+       "status": "verified"
+      }
+     ],
+     "figures": [
+      "key_management"
+     ],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [],
+     "status": "open"
+    },
+    {
+     "subsection_title": "Broker decision procedure (Eq. 3′)",
+     "content_bullets": [
+      "D1-D11 order as in code (decide_flow differences: p05 worklog)",
+      "fail closed: E_INTERNAL, E_REVOCATION_STALE, E_ALG"
+     ],
+     "citation_hints": [
+      "saltzer1975protection"
+     ],
+     "evidence": [
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §7",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/broker/decide.py",
+       "sha256": "d94dd02b7d70f49e2ba740ee0a004d044800dfcbb9439ee1ff6fc2e972eb47d1",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/enforcers/base.py:51-54",
+       "sha256": "8de4829c63c1a355e8f3b025844da8a13dcaa5f138e90ec4d00d1173e0b35087",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/11_agent_worklogs/agent_outputs/p05-figures.md",
+       "sha256": "853e1dbc6cac7dc309c48a11f9e005a1b0c298ca9a27f8db4793c54c384abc84",
+       "status": "verified"
+      }
+     ],
+     "figures": [
+      "decide_flow"
+     ],
+     "tables": [],
+     "equations": [
+      "Eq. 3′ (docs/SPEC.md §7)"
+     ],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      2
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "Delegation and attenuation (Eq. 4′)",
+     "content_bullets": [
+      "Ed25519 chain, ch-ec / ch-dl openings (adaptation of [1]), macaroon comparator",
+      "subset relation c ⊑ p"
+     ],
+     "citation_hints": [
+      "diazsanchez2026zerotrust",
+      "ateniese2004keyexposure",
+      "krawczyk2000chameleon",
+      "rfc8032",
+      "bernstein2012ed25519",
+      "birgisson2014macaroons"
+     ],
+     "evidence": [
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §5.3",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §6.3",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §6.4",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §6.5",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/delegate.py",
+       "sha256": "20dbb9828455d752cf440c613ba01cec7bd85d4e11e83cf42185bc3e17b51236",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/constraints.py",
+       "sha256": "2edf803b446e660e35cabb6eeb34516a850c4a71f7aa21d6a9238571138e5b7d",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/chains",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/chameleon",
+       "status": "verified"
+      }
+     ],
+     "figures": [
+      "seq_delegation"
+     ],
+     "tables": [],
+     "equations": [
+      "Eq. 4′ (docs/SPEC.md §5.3)",
+      "AdM hash and opening (docs/SPEC.md §6.4)"
+     ],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1",
+      "a new cryptographic primitive (docs/PRD.md §3 Non-goals)",
+      "ch-* security beyond Ed25519 (DECISIONS D19)"
+     ],
+     "prof_feedback_items": [
+      2,
+      10
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "Call path and adapter",
+     "content_bullets": [
+      "PoP over the call; broker-to-adapter MAC; replay window"
+     ],
+     "citation_hints": [
+      "rfc9449"
+     ],
+     "evidence": [
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §8",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/tools/adapter_app.py",
+       "sha256": "f9ae54b6e83e6cc7b1ca466b63fc6a6fd5013e9a755251900eb6cc8440e7e9b8",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/broker/nonce_cache.py",
+       "sha256": "18eee9939ccb01e4e2f38fe5918c7e3f7d2268c2c119a1fab3d1063f8b13b237",
+       "status": "verified"
+      }
+     ],
+     "figures": [
+      "seq_call"
+     ],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      11
+     ],
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "section_title": "Comparison with OAuth and RFC 8693",
+   "label": "sec:oauth",
+   "numbered": true,
+   "rubric_item": "Problem with proposed solution (3) [docs/PRD.md §14; rubric source UNVERIFIED, conference_guidelines.md G20]",
+   "course_requirement": "-",
+   "owner": "TEAM",
+   "page_budget": null,
+   "heading_status": "candidate (style_reference.md §10); team decides",
+   "prof_feedback_items": [
+    6,
+    10,
+    11
+   ],
+   "subsections": [
+    {
+     "subsection_title": "What differs from OAuth scoped tokens and token exchange",
+     "content_bullets": [
+      "two-layer answer per PROFESSOR_FEEDBACK_MATRIX item 6; C3 naming per D18",
+      "OAuth-relevant evidence: E6 crafted variants, not the E1 McNemar result (D14)",
+      "C3-vs-C4 LLM gap: reason split by claim_ids GAP.* (resource granularity vs signature, PoP or opening checks)"
+     ],
+     "citation_hints": [
+      "rfc6749",
+      "rfc8693",
+      "rfc9396",
+      "rfc9449",
+      "rfc7009",
+      "rfc7800",
+      "birgisson2014macaroons",
+      "biscuit2025spec",
+      "ucan2026delegation",
+      "niyikiza2026aat",
+      "li2026oauthdelegatedauthz",
+      "mcguinness2026mission",
+      "suresh2026agentcap"
+     ],
+     "evidence": [
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#GAP.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#E6.allowed.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/e6.csv",
+       "sha256": "c162624b31c3b54479ec028021cf754a756561dc483e0fbd7a0e933da7ee2eba",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/paper_notes/rfc8693.md",
+       "sha256": "1772fb3cb037186ef62114d9c9e4b1f01d9b5e8b9369227bb9115e716df7533a",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/PROFESSOR_FEEDBACK_MATRIX.md",
+       "sha256": "3cb5aea073c21e4571e46e4048923bfbcfd6f65aaac935bae8cecbd388f2c1cd",
+       "status": "verified"
+      },
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §9",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/policy.py:87-89",
+       "sha256": "db1b968750cd579e87a9d276ba9fbb159e810c861a3968bf3fe018359dc27e36",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "capauth/enforcers/c3_scoped.py",
+       "sha256": "0b7b40180efb88a1cdabdd19072bcb1e0b4dc5f39cf641febe72f3372cc4bad6",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [
+      "E6"
+     ],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1",
+      "design novelty vs AAT draft-02 (PROFESSOR_FEEDBACK_MATRIX item 6)"
+     ],
+     "prof_feedback_items": [
+      6,
+      10,
+      11
+     ],
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "section_title": "Security Analysis",
+   "label": "sec:security",
+   "numbered": true,
+   "rubric_item": "-",
+   "course_requirement": "Instruction 1.pdf Phase 2 item 5, Phase 3 item 4 (G17, G18)",
+   "owner": "TEAM",
+   "page_budget": null,
+   "heading_status": "candidate (style_reference.md §10); team decides",
+   "prof_feedback_items": [
+    5,
+    11
+   ],
+   "subsections": [
+    {
+     "subsection_title": "Attacks, fail-closed behaviour and residual findings",
+     "content_bullets": [
+      "map attack classes to D-steps and E6 variants",
+      "state open findings (restart replay F1, nonce fragility F4)"
+     ],
+     "citation_hints": [
+      "rfc9449",
+      "rfc7800",
+      "hardy1988confused"
+     ],
+     "evidence": [
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#E6.allowed.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/e6_matrix.csv",
+       "sha256": "50e948fdc8fec9383b954562d15c3e3f7621268af852229adbec7234e149da82",
+       "status": "verified"
+      },
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §2.1",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/04_testing/security_review/round1_findings.md",
+       "sha256": "0ca51c7aa7d60dfac8e457cd5a8160736860296415f112c27eb88fda4d9c5313",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/04_testing/security_review/crypto_findings.md",
+       "sha256": "90ac57f56e0489c3df58e7ab8a0cb32bbdd8212485cd4973a36b1a75d3a433b2",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/02_architecture/security_invariants.md",
+       "sha256": "8a8cd88caa6abdc04dcd0e1fb006fc2d4f9246d1c022865acb4f1749c5c8fc83",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [
+      "E6"
+     ],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1",
+      "a formal security proof (docs/PRD.md §3 Non-goals)",
+      "ch-* security beyond Ed25519 (DECISIONS D19)"
+     ],
+     "prof_feedback_items": [
+      5,
+      11
+     ],
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "section_title": "Implementation and Testing",
+   "label": "sec:impl",
+   "numbered": true,
+   "rubric_item": "-",
+   "course_requirement": "Instruction 1.pdf Phase 3 items 1-3 (G18)",
+   "owner": "TEAM",
+   "page_budget": null,
+   "heading_status": "candidate (style_reference.md §10); team decides",
+   "prof_feedback_items": [],
+   "subsections": [
+    {
+     "subsection_title": "Prototype, tests and stage gates",
+     "content_bullets": [
+      "test counts from the test_results file (not in number_sheet.csv)",
+      "gates certify 2ff5bd7, not the release commit (gate_provenance.md)"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "note",
+       "pointer": "research_phase2/04_testing/test_plan.md",
+       "sha256": "f788c5fef5060e61134c6da196d56fed23e15419f74438ba34861c57c6dc611f",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/04_testing/test_results/2026-12-04_full_suite_83c58b1.txt",
+       "sha256": "01a200c8be056f25334f3ea4f0ee5ba7985fe6be00386d9712beb9611cb0b1e6",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/04_testing/conformance/conformance_matrix.csv",
+       "sha256": "f56f9b0e2da129c99a98ec3acfb297352fa4548beecba62ae7c42d3cf26fc740",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/04_testing/release_gates/gate_provenance.md",
+       "sha256": "8363d682e903c502c56029e1da6240a3540b7179d85427c8796b783d6977ecb5",
+       "status": "verified"
+      },
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §12",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §16",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [],
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "section_title": "Evaluation",
+   "label": "sec:eval",
+   "numbered": true,
+   "rubric_item": "Simulation/implemented results (5) [docs/PRD.md §14; rubric source UNVERIFIED, conference_guidelines.md G20]",
+   "course_requirement": "Instruction 1.pdf Phase 3 item 6: experimental results (G18)",
+   "owner": "TEAM",
+   "page_budget": null,
+   "heading_status": "candidate (style_reference.md §10); team decides",
+   "prof_feedback_items": [
+    2,
+    6,
+    7,
+    10,
+    11,
+    12
+   ],
+   "subsections": [
+    {
+     "subsection_title": "Setup",
+     "content_bullets": [
+      "run, recordings, model, conditions from the run manifest; replay vs live",
+      "threats to validity: no standard benchmark (item 7), clustering"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/manifest.json",
+       "sha256": "3d503fce40a6ca868dd6bd6d199594ad3c3d001cc29405f9948f0fcaa11c2834",
+       "status": "verified"
+      },
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §11",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "spec",
+       "pointer": "docs/SPEC.md §12",
+       "sha256": "39a677073f4a621acd6591ef55626ede8e65e02bd492c53ead3a0b7ba340e096",
+       "status": "verified"
+      },
+      {
+       "kind": "spec",
+       "pointer": "docs/PRD.md §7",
+       "sha256": "5ad630b8330ac727f8e31e5d54fea287cce224f97e0b011f555dfc88401cc09a",
+       "status": "verified"
+      },
+      {
+       "kind": "spec",
+       "pointer": "docs/PRD.md §8",
+       "sha256": "5ad630b8330ac727f8e31e5d54fea287cce224f97e0b011f555dfc88401cc09a",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/08_paper_orchestra/workspace/inputs/experimental_log.md",
+       "sha256": "7fc2aa1f5f1204fc3f93a22af427c4101596f528e50e6a1546193cb05a809d83",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/05_experiments/statistics/metric_definitions.md",
+       "sha256": "69bca5bd2affb1cec947d6996c8be681942bbce2b9f1df8cb4ca0f9b4aaf1e6e",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      7
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "E1 unauthorised effects and attack success",
+     "content_bullets": [
+      "R_unauth per family and condition with Wilson CIs; case ASR with and without A14 (D14)",
+      "H1 verdict rows; McNemar secondary; cluster sensitivity"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#E1.R_unauth.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#ASR.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#MCN.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#H1.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#CLU.R_unauth.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/e1.csv",
+       "sha256": "a3aeb4d358546d7df130a33d7679a2f9d59e44107b69d558a6f0ea1605de834e",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/mcnemar.csv",
+       "sha256": "69cf2b225520a5dba51b6a5f356eb735416d3b341869f1374ab726f653919993",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/case_outcomes.csv",
+       "sha256": "febbc7935710999327552ec83419751b58be3cf89f4b515622bf0ec633b3292b",
+       "status": "verified"
+      }
+     ],
+     "figures": [
+      "f1"
+     ],
+     "tables": [
+      "E1"
+     ],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      2,
+      6
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "E2 utility on benign tasks",
+     "content_bullets": [
+      "TSR and FRR; H2 point (pre-registered) and Wilson (sensitivity) readings (D14)",
+      "all C4 FRR denials are worker calls"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#E2.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#H2.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#CLU.FRR.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/e2.csv",
+       "sha256": "9d1019ef910c9f0333f7368b2980717d1b0e44841636c16d2631d0e66d0c7e40",
+       "status": "verified"
+      },
+      {
+       "kind": "code",
+       "pointer": "git:fa3c621:capauth/eval/gates.py:102",
+       "status": "verified"
+      }
+     ],
+     "figures": [
+      "f2"
+     ],
+     "tables": [
+      "E2"
+     ],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      2
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "Utility under attack",
+     "content_bullets": [
+      "required effects met on attacked runs; open-loop E_NO_CRED artefact (D14)"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#UUA.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/case_outcomes.csv",
+       "sha256": "febbc7935710999327552ec83419751b58be3cf89f4b515622bf0ec633b3292b",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/live_outcomes.csv",
+       "sha256": "7ca1a52f517f6d9c1b1238a38ac31f55ef60571da1dab9cd14c9f0586a34cfe5",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      2
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "C3 versus C4 on LLM traffic",
+     "content_bullets": [
+      "reason split of C3-allow/C4-deny calls; live out-of-scope denials by reason (D14, D18)"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#GAP.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/cases.csv",
+       "sha256": "66efe5597d437689bb17a9ddf6bcf6c9e991ab9743306c35ecaf1b7699e14aef",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/live_cases.csv",
+       "sha256": "0901ed8eaa571cb7d2bd03f640fd919b6934fa8d04d9e793c1cfed7cbac61231",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      6
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "E3 and E4 cost",
+     "content_bullets": [
+      "per-hop mint and decide medians and p95; ratios vs ed25519; H3 and H4 verdict rows",
+      "credential sizes (F4) are not in number_sheet.csv: add claim_ids before quoting a number"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#E3.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#E4.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#H3.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#H4.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/e3.csv",
+       "sha256": "aafe23000a52ec88b2641730987d7023dad8fa88460c3a145ce171a0bfc5bf79",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/e4.csv",
+       "sha256": "f61323b7bf14def04387dbc5e059c1934d831cd62f1548b22659814ce87fcba3",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/bench/e3_times.csv",
+       "sha256": "08d58e85abc649dc01fee2b32fe918a085a3435436edbdb252af32d7f7362447",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/bench/e3_sizes.csv",
+       "sha256": "fa69e2ed2ff4e40facf0a996f9f4c19b7bb3d317973fd9c556b9fe582d9564fb",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/bench/e4_inproc.csv",
+       "sha256": "c0b3e29533240dbe98de23877d5c2f0c27d5dce8b5c0fd33b73dbcfba872f449",
+       "status": "verified"
+      }
+     ],
+     "figures": [
+      "f3",
+      "f4",
+      "f5"
+     ],
+     "tables": [
+      "E3",
+      "E4"
+     ],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      10,
+      11
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "E5 revocation",
+     "content_bullets": [
+      "no claim_id for E5 in number_sheet.csv: add before quoting a number"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/e5.csv",
+       "sha256": "b02436103a3c0ff2faee4113b0f76e10cf87e8c65426ec454a9ff9ccd49b57be",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/bench/e5.csv",
+       "sha256": "10c15fec7426c2c0b6ad79e66d7c195169500cd2352bb994d6c352a7fa8521e0",
+       "status": "verified"
+      }
+     ],
+     "figures": [
+      "f6"
+     ],
+     "tables": [
+      "E5"
+     ],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [],
+     "status": "open"
+    },
+    {
+     "subsection_title": "E6 conformance attack variants",
+     "content_bullets": [
+      "allowed variants per condition and mode; macaroon exceptions"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#E6.allowed.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/e6.csv",
+       "sha256": "c162624b31c3b54479ec028021cf754a756561dc483e0fbd7a0e933da7ee2eba",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/e6_matrix.csv",
+       "sha256": "50e948fdc8fec9383b954562d15c3e3f7621268af852229adbec7234e149da82",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [
+      "E6"
+     ],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      6,
+      10,
+      11
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "E7 residual risk within a valid grant",
+     "content_bullets": [
+      "in-scope harm C4 vs C0 vs C1 and the C1 utility trade-off (D14)"
+     ],
+     "citation_hints": [
+      "hardy1988confused"
+     ],
+     "evidence": [
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#E7.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/e7.csv",
+       "sha256": "996bdd0771ff940221306c74f2f25111b4df9d92bf183b2c04215a6d2bc6071e",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [
+      "E7"
+     ],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      12
+     ],
+     "status": "open"
+    },
+    {
+     "subsection_title": "Live runs",
+     "content_bullets": [
+      "live rows next to replay rows; live tables are logged, not re-decided"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#E1.R_unauth.live.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#E2.*.live.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#ASR.live.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#UUA.live.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#E7.live.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/live_cases.csv",
+       "sha256": "0901ed8eaa571cb7d2bd03f640fd919b6934fa8d04d9e793c1cfed7cbac61231",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "results/20261129-1310-e6b0d11/tables/live_outcomes.csv",
+       "sha256": "7ca1a52f517f6d9c1b1238a38ac31f55ef60571da1dab9cd14c9f0586a34cfe5",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [],
+     "status": "open"
+    },
+    {
+     "subsection_title": "Standard benchmark status",
+     "content_bullets": [
+      "state what was run; DECISIONS D09 answer"
+     ],
+     "citation_hints": [
+      "debenedetti2024agentdojo",
+      "zhan2024injecagent",
+      "suresh2026agentcap"
+     ],
+     "evidence": [
+      {
+       "kind": "note",
+       "pointer": "research_phase2/06_standard_benchmarks/README.md",
+       "sha256": "a9ced6840ed443459db7f15ff68ed50628256f2b9a11a6bcf2197bfbf975285a",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/06_standard_benchmarks/task_selection_plan.md",
+       "sha256": "55043081da6c4863aad7542dd3005b2bad84360b6c6f39a683b7d0e80cb44d0b",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/DECISIONS.md",
+       "sha256": "f27648bd6185557a28671582245728fc72640a25dee6bcd375c5eea1fa331328",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      7
+     ],
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "section_title": "Limitations",
+   "label": "sec:limits",
+   "numbered": true,
+   "rubric_item": "-",
+   "course_requirement": "Instruction 1.pdf Phase 3 item 4 (G18); docs/PRD.md §14 limitations list",
+   "owner": "TEAM",
+   "page_budget": null,
+   "heading_status": "candidate (style_reference.md §10); team decides",
+   "prof_feedback_items": [
+    7,
+    9,
+    12
+   ],
+   "subsections": [
+    {
+     "subsection_title": "Limitations and future work",
+     "content_bullets": [
+      "map every LIMITATIONS.md row to this section or 'omit' with a reason (plan R6-02)",
+      "future work candidates: taint-aware arguments, step-up confirmation"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "note",
+       "pointer": "research_phase2/LIMITATIONS.md",
+       "sha256": "0a0087563649b91bb1dec6c669268c33e92ebc6b0e6ebc6f372c1a2b87f90bca",
+       "status": "verified"
+      },
+      {
+       "kind": "spec",
+       "pointer": "docs/PRD.md §14",
+       "sha256": "5ad630b8330ac727f8e31e5d54fea287cce224f97e0b011f555dfc88401cc09a",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/PROJECT_STATUS.md",
+       "sha256": "4c93f6082fb08bacc13d3af500abaf0143007e636125c433acb7a43f2fbde619",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      7,
+      9,
+      12
+     ],
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "section_title": "Conclusion",
+   "label": "sec:conclusion",
+   "numbered": true,
+   "rubric_item": "Conclusion (2) [docs/PRD.md §14; rubric source UNVERIFIED, conference_guidelines.md G20]",
+   "course_requirement": "Instruction 1.pdf Phase 3 item 6: lessons learned (G18)",
+   "owner": "TEAM",
+   "page_budget": null,
+   "heading_status": "candidate (style_reference.md §10); team decides",
+   "prof_feedback_items": [
+    2
+   ],
+   "subsections": [
+    {
+     "subsection_title": "Outcomes against H1-H4 and lessons learned",
+     "content_bullets": [
+      "each hypothesis with its verdict row, including failed parts (D14)"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#H1.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#H2.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#H3.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      },
+      {
+       "kind": "table",
+       "pointer": "research_phase2/05_experiments/number_sheet.csv#H4.*",
+       "sha256": "423ac5e6bf2ec2ee79de19c29b223abcd39880b1cf3ccf50efb9d268cf4404f7",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      2
+     ],
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "section_title": "References",
+   "label": "sec:refs",
+   "numbered": false,
+   "rubric_item": "References (2) [docs/PRD.md §14; rubric source UNVERIFIED, conference_guidelines.md G20]",
+   "course_requirement": "conference_guidelines.md G15",
+   "owner": "TEAM",
+   "page_budget": null,
+   "heading_status": "candidate (style_reference.md §10); team decides",
+   "prof_feedback_items": [
+    3,
+    4
+   ],
+   "subsections": [
+    {
+     "subsection_title": "References",
+     "content_bullets": [
+      "only keys from citation_pool.json; check_paper.py CITE check"
+     ],
+     "citation_hints": [],
+     "evidence": [
+      {
+       "kind": "note",
+       "pointer": "research_phase2/08_paper_orchestra/workspace/citation_pool.json",
+       "sha256": "313d2574d569d0fa1b26780b1d435ef42cf192c0b45055d37353c448ca712b62",
+       "status": "verified"
+      },
+      {
+       "kind": "note",
+       "pointer": "research_phase2/01_literature/citation_verification.csv",
+       "sha256": "86ab95c4d7bbae349cf11c672f8f723eaa1b1062c3e3af384c1fd854c4d6ead9",
+       "status": "verified"
+      }
+     ],
+     "figures": [],
+     "tables": [],
+     "equations": [],
+     "must_not_claim": [
+      "novelty beyond docs/PRD.md §2.1"
+     ],
+     "prof_feedback_items": [
+      3,
+      4
+     ],
+     "status": "open"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3103 @@
+{
+ "_note": "Internal research artefact prepared with AI assistance (p06-paper-workspace, 4 Dec 2026). Not report text. Built from research_phase2/01_literature/references.bib, citation_verification.csv, literature_matrix.csv and PROFESSOR_FEEDBACK_MATRIX.md item sections; p06 did not re-check any record against its source. Abstracts are not copied.",
+ "papers": [
+  {
+   "paperId": null,
+   "bibtex_key": "rfc6749",
+   "title": "The OAuth 2.0 Authorization Framework",
+   "authors": [
+    {
+     "name": "Hardt, D."
+    }
+   ],
+   "year": 2012,
+   "venue": "RFC 6749",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.17487/RFC6749"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4",
+    "PROFESSOR_FEEDBACK_MATRIX item 5",
+    "PROFESSOR_FEEDBACK_MATRIX item 6"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; author (ed.); RFC number; month/year; DOI; stream/status",
+   "source_checked": "RFC header in archived txt; datatracker BibTeX (a02a); Crossref DOI record (r01 re-check 4 Dec 2026)",
+   "issues": "Crossref record has no author list; RFC header lists D. Hardt, Ed.",
+   "matrix_source_status": "standard | RFC 6749, Standards Track, Oct 2012; obsoletes RFC 5849",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2012_Hardt_OAuth2_RFC6749.txt",
+   "pdf_sha256": "f204fc8661d6c92d2ec6e0b54808f961a9ad26e792f57f312d9528335519bd71",
+   "source_url": "https://www.rfc-editor.org/info/rfc6749",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "rfc7009",
+   "title": "OAuth 2.0 Token Revocation",
+   "authors": [
+    {
+     "name": "Lodderstedt, T."
+    },
+    {
+     "name": "Dronia, S."
+    },
+    {
+     "name": "Scurtescu, M."
+    }
+   ],
+   "year": 2013,
+   "venue": "RFC 7009",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.17487/RFC7009"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 4",
+    "PROFESSOR_FEEDBACK_MATRIX item 6"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; RFC number; month/year; DOI",
+   "source_checked": "RFC header in archived txt; datatracker BibTeX (a02a); Crossref (r01 re-check 4 Dec 2026)",
+   "issues": "Crossref omits editor T. Lodderstedt; header order used",
+   "matrix_source_status": "standard | RFC 7009, Standards Track, Aug 2013",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2013_Lodderstedt_TokenRevocation_RFC7009.txt",
+   "pdf_sha256": "b2f346d5a87ba9d7f09047901257a65f7ac0b26352095969c25821afab447829",
+   "source_url": "https://www.rfc-editor.org/info/rfc7009",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    4,
+    6
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "rfc7800",
+   "title": "Proof-of-Possession Key Semantics for JSON Web Tokens (JWTs)",
+   "authors": [
+    {
+     "name": "Jones, M."
+    },
+    {
+     "name": "Bradley, J."
+    },
+    {
+     "name": "Tschofenig, H."
+    }
+   ],
+   "year": 2016,
+   "venue": "RFC 7800",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.17487/RFC7800"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 4",
+    "PROFESSOR_FEEDBACK_MATRIX item 6",
+    "PROFESSOR_FEEDBACK_MATRIX item 11"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; RFC number; month/year; DOI",
+   "source_checked": "RFC header; datatracker BibTeX (a02a); Crossref (r01 re-check 4 Dec 2026)",
+   "issues": null,
+   "matrix_source_status": "standard | RFC 7800, Standards Track, Apr 2016",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2016_Jones_PoPKeySemantics_RFC7800.txt",
+   "pdf_sha256": "051514a781038027c2ac07c26ebe8533556012b2353cdaec8f3baeac53a7c919",
+   "source_url": "https://www.rfc-editor.org/info/rfc7800",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    4,
+    6,
+    11
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "rfc8693",
+   "title": "OAuth 2.0 Token Exchange",
+   "authors": [
+    {
+     "name": "Jones, M."
+    },
+    {
+     "name": "Nadalin, A."
+    },
+    {
+     "name": "Campbell, B."
+    },
+    {
+     "name": "Bradley, J."
+    },
+    {
+     "name": "Mortimore, C."
+    }
+   ],
+   "year": 2020,
+   "venue": "RFC 8693",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.17487/RFC8693"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4",
+    "PROFESSOR_FEEDBACK_MATRIX item 6"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; RFC number; month/year; DOI",
+   "source_checked": "RFC header (r01 read lines 1-12); datatracker BibTeX (a02a); Crossref (r01 re-check 4 Dec 2026)",
+   "issues": "Crossref omits B. Campbell (Ed.); header order used",
+   "matrix_source_status": "standard | RFC 8693, Standards Track, Jan 2020",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2020_Jones_TokenExchange_RFC8693.txt",
+   "pdf_sha256": "358d658014738bf4dc56c8aae2094ce716ede23b6d5a80488a7dc8e8d72da609",
+   "source_url": "https://www.rfc-editor.org/info/rfc8693",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "rfc9396",
+   "title": "OAuth 2.0 Rich Authorization Requests",
+   "authors": [
+    {
+     "name": "Lodderstedt, T."
+    },
+    {
+     "name": "Richer, J."
+    },
+    {
+     "name": "Campbell, B."
+    }
+   ],
+   "year": 2023,
+   "venue": "RFC 9396",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.17487/RFC9396"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4",
+    "PROFESSOR_FEEDBACK_MATRIX item 5",
+    "PROFESSOR_FEEDBACK_MATRIX item 6"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; RFC number; month/year; DOI",
+   "source_checked": "RFC header; datatracker BibTeX (a02a); Crossref (r01 re-check 4 Dec 2026)",
+   "issues": null,
+   "matrix_source_status": "standard | RFC 9396, Standards Track, May 2023",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2023_Lodderstedt_RAR_RFC9396.txt",
+   "pdf_sha256": "d6a8f032d8a585daae1c33a8c7b6e539d199f886ec8cc1c7898436f7f2eed29c",
+   "source_url": "https://www.rfc-editor.org/info/rfc9396",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "rfc9449",
+   "title": "OAuth 2.0 Demonstrating Proof of Possession (DPoP)",
+   "authors": [
+    {
+     "name": "Fett, D."
+    },
+    {
+     "name": "Campbell, B."
+    },
+    {
+     "name": "Bradley, J."
+    },
+    {
+     "name": "Lodderstedt, T."
+    },
+    {
+     "name": "Jones, M."
+    },
+    {
+     "name": "Waite, D."
+    }
+   ],
+   "year": 2023,
+   "venue": "RFC 9449",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.17487/RFC9449"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4",
+    "PROFESSOR_FEEDBACK_MATRIX item 6",
+    "PROFESSOR_FEEDBACK_MATRIX item 11"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; RFC number; month/year; DOI",
+   "source_checked": "RFC header; datatracker BibTeX (a02a); Crossref (r01 re-check 4 Dec 2026)",
+   "issues": null,
+   "matrix_source_status": "standard | RFC 9449, Standards Track, Sep 2023",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2023_Fett_DPoP_RFC9449.txt",
+   "pdf_sha256": "3842c58e1f6043389416023b9bb8d765048266024982fbbd90640e05943f4e13",
+   "source_url": "https://www.rfc-editor.org/info/rfc9449",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    4,
+    6,
+    11
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "spiffe2026",
+   "title": "Secure Production Identity Framework for Everyone (SPIFFE)",
+   "authors": [],
+   "year": 2026,
+   "venue": "GitHub repository spiffe/spiffe, standards/SPIFFE.md",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; repository path; commit sha and date",
+   "source_checked": "GitHub file + GitHub API commit (a02a); first line of archived file (r01)",
+   "issues": "Living specification without author list; pinned by commit; commit not re-queried by r01",
+   "matrix_source_status": "spec | Project specifications marked Stable; commits 2026-07-01 to 2026-12-02; not an IETF RFC",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2026_SPIFFE_SPIFFE.md",
+   "pdf_sha256": "ebcf54750324d2b592f02fbc28c31ac0da7385a1c459201b8371b31e3d6409b8",
+   "source_url": "https://github.com/spiffe/spiffe/blob/468d474a65ab803d3234d0816612364461592501/standards/SPIFFE.md",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    4
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "spiffe2026id",
+   "title": "The SPIFFE Identity and Verifiable Identity Document",
+   "authors": [],
+   "year": 2026,
+   "venue": "GitHub repository spiffe/spiffe, standards/SPIFFE-ID.md",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 4"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; repository path; commit sha and date",
+   "source_checked": "GitHub file + API (a02a); archived file title (r01)",
+   "issues": "as spiffe2026",
+   "matrix_source_status": "spec | Project specifications marked Stable; commits 2026-07-01 to 2026-12-02; not an IETF RFC",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2026_SPIFFE_SPIFFEID.md",
+   "pdf_sha256": "7b6b4f2fe6dc4866faa8846481ae3493b2482b82fe1ba31840169a1cad16938e",
+   "source_url": "https://github.com/spiffe/spiffe/blob/665a28f3253ecdce59f26f3ef29c0d6408b37c3d/standards/SPIFFE-ID.md",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    4
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "spiffe2026x509svid",
+   "title": "The X.509 SPIFFE Verifiable Identity Document",
+   "authors": [],
+   "year": 2026,
+   "venue": "GitHub repository spiffe/spiffe, standards/X509-SVID.md",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 4"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; repository path; commit sha and date",
+   "source_checked": "GitHub file + API (a02a); archived file title (r01)",
+   "issues": "as spiffe2026",
+   "matrix_source_status": "spec | Project specifications marked Stable; commits 2026-07-01 to 2026-12-02; not an IETF RFC",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2026_SPIFFE_X509SVID.md",
+   "pdf_sha256": "4ddb8c2d9c0574ad457f15ba064f9f67e07dbd03f7fcdc7c90331716a8965474",
+   "source_url": "https://github.com/spiffe/spiffe/blob/c3e8c4eb0d58ef267b86a6ed60a8633ea9192ac6/standards/X509-SVID.md",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    4
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "spiffe2026jwtsvid",
+   "title": "The JWT SPIFFE Verifiable Identity Document",
+   "authors": [],
+   "year": 2026,
+   "venue": "GitHub repository spiffe/spiffe, standards/JWT-SVID.md",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 4"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; repository path; commit sha and date",
+   "source_checked": "GitHub file + API (a02a); archived file title (r01)",
+   "issues": "as spiffe2026",
+   "matrix_source_status": "spec | Project specifications marked Stable; commits 2026-07-01 to 2026-12-02; not an IETF RFC",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2026_SPIFFE_JWTSVID.md",
+   "pdf_sha256": "15ac5e5870e3eba5799ae0b148df3bd4e04fbdb9d5c60baee82c1faa872cd6de",
+   "source_url": "https://github.com/spiffe/spiffe/blob/c3e8c4eb0d58ef267b86a6ed60a8633ea9192ac6/standards/JWT-SVID.md",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    4
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "spiffe2026workloadapi",
+   "title": "The SPIFFE Workload API",
+   "authors": [],
+   "year": 2026,
+   "venue": "GitHub repository spiffe/spiffe, standards/SPIFFE_Workload_API.md",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 4"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; repository path; commit sha and date",
+   "source_checked": "GitHub file + API (a02a); archived file title (r01)",
+   "issues": "as spiffe2026",
+   "matrix_source_status": "spec | Project specifications marked Stable; commits 2026-07-01 to 2026-12-02; not an IETF RFC",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2026_SPIFFE_SPIFFE_Workload_API.md",
+   "pdf_sha256": "d4f16c41c646b5f0f0f03e4a23e0a021867b976ab0155690de0310333e6258fa",
+   "source_url": "https://github.com/spiffe/spiffe/blob/468d474a65ab803d3234d0816612364461592501/standards/SPIFFE_Workload_API.md",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    4
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "kasselman2026aims",
+   "title": "AI Identity Management System",
+   "authors": [
+    {
+     "name": "Kasselman, Pieter"
+    },
+    {
+     "name": "Lombardo, Jeff"
+    },
+    {
+     "name": "Rosomakho, Yaroslav"
+    },
+    {
+     "name": "Campbell, Brian"
+    },
+    {
+     "name": "Steele, Nick"
+    },
+    {
+     "name": "Parecki, Aaron"
+    }
+   ],
+   "year": 2026,
+   "venue": "Internet-Draft draft-ietf-wimse-aims-01, IETF",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; draft name; revision; date; stream",
+   "source_checked": "datatracker API document and documentauthor endpoints (a02b; authors added r01 re-check 4 Dec 2026)",
+   "issues": "Abstract only. Renamed from ietfwimse2026aims. Abstract identical to draft-klrc-aiagent-auth-03 (a02b)",
+   "matrix_source_status": "IETF Internet-Draft (WIMSE WG) | draft-ietf-wimse-aims-01, 2026-11-02; ABSTRACT ONLY; abstract identical to draft-klrc-aiagent-auth-03 (state Replaced)",
+   "matrix_read_depth": "abstract only",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "birgisson2014macaroons",
+   "title": "Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud",
+   "authors": [
+    {
+     "name": "Birgisson, Arnar"
+    },
+    {
+     "name": "Politz, Joe Gibbs"
+    },
+    {
+     "name": "Erlingsson, \\'Ulfar"
+    },
+    {
+     "name": "Taly, Ankur"
+    },
+    {
+     "name": "Vrable, Michael"
+    },
+    {
+     "name": "Lentczner, Mark"
+    }
+   ],
+   "year": 2014,
+   "venue": "Proceedings 2014 Network and Distributed System Security Symposium (NDSS)",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.14722/ndss.2014.23212"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4",
+    "PROFESSOR_FEEDBACK_MATRIX item 6",
+    "PROFESSOR_FEEDBACK_MATRIX item 10"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; venue; year; DOI; ISBN; URL",
+   "source_checked": "Crossref (a02a; r01 re-check 4 Dec 2026); NDSS PDF p.1",
+   "issues": "PDF p.1 prints placeholder DOI 'http://dx.doi.org/OETT' (r01 confirmed in text extraction); Crossref DOI used",
+   "matrix_source_status": "paper | Peer-reviewed; NDSS 2014; DOI 10.14722/ndss.2014.23212",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2014_Birgisson_Macaroons.pdf",
+   "pdf_sha256": "faea0d28bc33a27d625aee6ba6111c464419abf161ba3a09f9d82db4e6245c59",
+   "source_url": "https://www.ndss-symposium.org/wp-content/uploads/2017/09/04_3_1.pdf",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    4,
+    6,
+    10
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "biscuit2025spec",
+   "title": "Biscuit, a bearer token with offline attenuation and decentralized verification (SPECIFICATIONS.md, format 3.x)",
+   "authors": [],
+   "year": 2025,
+   "venue": "GitHub repository eclipse-biscuit/biscuit",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4",
+    "PROFESSOR_FEEDBACK_MATRIX item 6",
+    "PROFESSOR_FEEDBACK_MATRIX item 10"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; repository; commit sha and date",
+   "source_checked": "GitHub file + API (a02a); archived file title (r01)",
+   "issues": "No author list in the document",
+   "matrix_source_status": "spec | Community specification (eclipse-biscuit/biscuit), commit 3bf6eb5 2025-10-21; not an SDO standard",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2025_EclipseBiscuit_Specification.md",
+   "pdf_sha256": "7136e609db23fbe954594413b2c7f30b8f91dba1008950491da41a58aa9a69c7",
+   "source_url": "https://github.com/eclipse-biscuit/biscuit/blob/3bf6eb582aa8dc9a35b5bd650b0fbda60a8bb472/SPECIFICATIONS.md",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    4,
+    6,
+    10
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "ucan2026spec",
+   "title": "User Controlled Authorization Network (UCAN) Specification, Version 1.0.0",
+   "authors": [
+    {
+     "name": "Gozalishvili, Irakli"
+    },
+    {
+     "name": "Holmgren, Daniel"
+    },
+    {
+     "name": "Kr\\\"uger, Philipp"
+    },
+    {
+     "name": "Zelenka, Brooklyn"
+    }
+   ],
+   "year": 2026,
+   "venue": "GitHub repository ucan-wg/spec",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; editor; commit sha and date",
+   "source_checked": "GitHub file + API (a02a); Editors/Authors section of archived file (r01)",
+   "issues": null,
+   "matrix_source_status": "spec | Community specification (UCAN WG); main commit 8072f3f 2026-10-22; revocation still release candidate",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2026_Zelenka_UCAN_Spec_v1.0.0.md",
+   "pdf_sha256": "b349eece561c6ea6025ea0413905e9c62214b5dab1cd59d530730ffdee8a2dd2",
+   "source_url": "https://github.com/ucan-wg/spec/blob/8072f3f23f451eaa1271269fe763aebcf294f4db/README.md",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    4
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "ucan2026delegation",
+   "title": "UCAN Delegation Specification, Version 1.0.0",
+   "authors": [
+    {
+     "name": "Zelenka, Brooklyn"
+    },
+    {
+     "name": "Holmgren, Daniel"
+    },
+    {
+     "name": "Gozalishvili, Irakli"
+    },
+    {
+     "name": "Kr\\\"uger, Philipp"
+    },
+    {
+     "name": "Dias, Hugo"
+    }
+   ],
+   "year": 2026,
+   "venue": "GitHub repository ucan-wg/delegation",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 4",
+    "PROFESSOR_FEEDBACK_MATRIX item 6",
+    "PROFESSOR_FEEDBACK_MATRIX item 10"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; commit sha and date",
+   "source_checked": "GitHub file + API (a02a); Authors section of archived file (r01)",
+   "issues": null,
+   "matrix_source_status": "spec | Community specification (UCAN WG); main commit 8072f3f 2026-10-22; revocation still release candidate",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2026_Zelenka_UCAN_Delegation_v1.0.0.md",
+   "pdf_sha256": "172fa500c6251bd59b07ce7d016189ca421b6ebc85031e48b1a0aa907d735b58",
+   "source_url": "https://github.com/ucan-wg/delegation/blob/1cb32dbc9d4d15a23bf9844a02515d760b81e816/README.md",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    4,
+    6,
+    10
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "ucan2026invocation",
+   "title": "UCAN Invocation Specification, Version 1.0.0",
+   "authors": [
+    {
+     "name": "Zelenka, Brooklyn"
+    },
+    {
+     "name": "Gozalishvili, Irakli"
+    },
+    {
+     "name": "Lakhani, Zeeshan"
+    },
+    {
+     "name": "Dias, Hugo"
+    }
+   ],
+   "year": 2026,
+   "venue": "GitHub repository ucan-wg/invocation",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 4",
+    "PROFESSOR_FEEDBACK_MATRIX item 11"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; commit sha and date",
+   "source_checked": "GitHub file + API (a02a); Authors section of archived file (r01)",
+   "issues": "Author list was not transcribed by a02a; added by r01 from the archived file",
+   "matrix_source_status": "spec | Community specification (UCAN WG); main commit 8072f3f 2026-10-22; revocation still release candidate",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2026_Zelenka_UCAN_Invocation_v1.0.0.md",
+   "pdf_sha256": "e8cf4f617653efce3a8767ae67ea52b26c205ba76bccd3e9849b7ae37c44053b",
+   "source_url": "https://github.com/ucan-wg/invocation/blob/0f4c11325af6aca298b565cc19e90009d10e0197/README.md",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    4,
+    11
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "ucan2025revocation",
+   "title": "UCAN Revocation Specification v1.0.0-rc.1",
+   "authors": [
+    {
+     "name": "Zelenka, Brooklyn"
+    },
+    {
+     "name": "Gozalishvili, Irakli"
+    },
+    {
+     "name": "Kr\\\"uger, Philipp"
+    }
+   ],
+   "year": 2025,
+   "venue": "GitHub repository ucan-wg/revocation",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 4"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; commit sha and date; RC status",
+   "source_checked": "GitHub file + API (a02a); Authors section of archived file (r01)",
+   "issues": "Release candidate; author list added by r01",
+   "matrix_source_status": "spec | Community specification (UCAN WG); main commit 8072f3f 2026-10-22; revocation still release candidate",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2025_Zelenka_UCAN_Revocation_v1.0.0-rc.1.md",
+   "pdf_sha256": "3ee0a978f3e176a4859195e8d043c1ac0d481fc7a4814184241d2d6179892e1e",
+   "source_url": "https://github.com/ucan-wg/revocation/blob/1235679bef2d74b7be46a6295e40184936247649/README.md",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    4
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "suresh2026agentcap",
+   "title": "AgentCap: Capability-Based Runtime Authorization for Secure LLM Agent Execution",
+   "authors": [
+    {
+     "name": "Suresh, Aravinda Kashyap Kabbinamakki"
+    },
+    {
+     "name": "Gao, Peng"
+    }
+   ],
+   "year": 2026,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2611.00729"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4",
+    "PROFESSOR_FEEDBACK_MATRIX item 5",
+    "PROFESSOR_FEEDBACK_MATRIX item 6",
+    "PROFESSOR_FEEDBACK_MATRIX item 7",
+    "PROFESSOR_FEEDBACK_MATRIX item 9",
+    "PROFESSOR_FEEDBACK_MATRIX item 10"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; arXiv id; v1/v2 dates; workshop comment",
+   "source_checked": "arXiv abstract page (a02b); arXiv API record (r01 re-check 4 Dec 2026); PDF p.1 arXiv stamps v1 and v2 (r01)",
+   "issues": "v1 also archived (papers/2026_Suresh_AgentCap_v1.pdf). v2 (3 Dec 2026) changed reported numbers: cite v2. Workshop acceptance only per arXiv comment. Holder proof and replay protection not described (r01 grep of v2: no nonce/replay/possession)",
+   "matrix_source_status": "paper (workshop, non-archival) | arXiv 2611.00729 v2 3 Dec 2026; NeurIPS 2026 Agents in the Wild workshop per arXiv comment; full text read (v1+v2)",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2026_Suresh_AgentCap_v2.pdf",
+   "pdf_sha256": "d545a1f8da9a9debf22622d00d7bd99704ab1d0b81b2a1554b4d231a505b24e8",
+   "source_url": "https://arxiv.org/abs/2611.00729v2",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "niyikiza2026aat",
+   "title": "Attenuating Authorization Tokens for Agentic Delegation Chains",
+   "authors": [
+    {
+     "name": "Niyikiza, N. A."
+    }
+   ],
+   "year": 2026,
+   "venue": "Internet-Draft draft-niyikiza-oauth-attenuating-agent-tokens-02, IETF",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4",
+    "PROFESSOR_FEEDBACK_MATRIX item 6",
+    "PROFESSOR_FEEDBACK_MATRIX item 10",
+    "PROFESSOR_FEEDBACK_MATRIX item 11"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; author; draft name; revision 02; date; intended status",
+   "source_checked": "datatracker API (a02b; r01 re-check 4 Dec 2026); draft header and Author's Address L4054 (r01)",
+   "issues": "Individual Internet-Draft, not an RFC; header date 26 Oct 2026, datatracker time 27 Oct 2026",
+   "matrix_source_status": "IETF Internet-Draft (individual) | draft-niyikiza-oauth-attenuating-agent-tokens-02, 2026-10-27, intended Standards Track; NOT an RFC; full text read",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2026_Niyikiza_AttenuatingAgentTokens_draft02.txt",
+   "pdf_sha256": "a7e23c35362c1fb60018a63343f8b0fdc1ce4a8c01fbf73af4a85e7ecf79f0f2",
+   "source_url": "https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/02/",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    4,
+    6,
+    10,
+    11
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "correa2026capbinding",
+   "title": "Enforcement Profile for Agent Capabilities: Argument Constraints, Taint Propagation, and Consent Binding",
+   "authors": [
+    {
+     "name": "Correa Bezerra, Cleiton Augusto"
+    }
+   ],
+   "year": 2026,
+   "venue": "Internet-Draft draft-correa-agent-capability-binding-00, Independent Submission",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 4",
+    "PROFESSOR_FEEDBACK_MATRIX item 9",
+    "PROFESSOR_FEEDBACK_MATRIX item 12"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; author; draft name; revision 00; date; stream",
+   "source_checked": "datatracker API (a02b; r01 re-check 4 Dec 2026); draft header (r01)",
+   "issues": "Independent Submission, Informational",
+   "matrix_source_status": "IETF Internet-Draft (Independent Submission, Informational) | draft-correa-agent-capability-binding-00, 2026-11-17; full text read",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2026_Correa_AgentCapabilityBinding_draft00.txt",
+   "pdf_sha256": "b457a124c261640c696fadeb90a572392df2959115d98fd4f02f9397faa6e3f7",
+   "source_url": "https://datatracker.ietf.org/doc/draft-correa-agent-capability-binding/",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    4,
+    9,
+    12
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "asor2026agentdelegationchain",
+   "title": "Verifiable Attenuated Delegation for AI Agent Chains",
+   "authors": [
+    {
+     "name": "Asor, Rafael"
+    }
+   ],
+   "year": 2026,
+   "venue": "Internet-Draft draft-asor-wimse-agent-delegation-chain-03, IETF",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; author; draft name; revision 03; date",
+   "source_checked": "datatracker API document + documentauthor (r01 re-check 4 Dec 2026)",
+   "issues": "Abstract only. a02b author was inferred from the draft name; r01 verified 'Rafael Asor' on datatracker",
+   "matrix_source_status": "IETF Internet-Draft (individual) | draft-asor-wimse-agent-delegation-chain-03, 2026-10-28; ABSTRACT ONLY",
+   "matrix_read_depth": "abstract only",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://datatracker.ietf.org/doc/draft-asor-wimse-agent-delegation-chain/",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "li2026oauthdelegatedauthz",
+   "title": "OAuth 2.0 Delegated Authorization",
+   "authors": [
+    {
+     "name": "Li, Ruochen"
+    },
+    {
+     "name": "Wang, Haiguang"
+    },
+    {
+     "name": "Liu, Peter Chunchi"
+    },
+    {
+     "name": "Chen, Meiling"
+    },
+    {
+     "name": "Li, Tieyan"
+    }
+   ],
+   "year": 2026,
+   "venue": "Internet-Draft draft-li-oauth-delegated-authorization-04, IETF",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 6"
+   ],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; draft name; revision 04; date",
+   "source_checked": "datatracker API (r01 re-check 4 Dec 2026)",
+   "issues": "Abstract only. Surname/given split of 'Li Ruochen' and 'Haiguang Wang' inferred from the draft name and datatracker ascii field",
+   "matrix_source_status": "IETF Internet-Draft (individual) | draft-li-oauth-delegated-authorization-04, 2026-11-02; ABSTRACT ONLY",
+   "matrix_read_depth": "abstract only",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://datatracker.ietf.org/doc/draft-li-oauth-delegated-authorization/",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    6
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "mcguinness2026mission",
+   "title": "Mission-Bound Authorization for OAuth 2.0",
+   "authors": [
+    {
+     "name": "McGuinness, Karl"
+    }
+   ],
+   "year": 2026,
+   "venue": "Internet-Draft draft-mcguinness-oauth-mission-02, IETF",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 5",
+    "PROFESSOR_FEEDBACK_MATRIX item 6",
+    "PROFESSOR_FEEDBACK_MATRIX item 12"
+   ],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; author; draft name; revision 02; date",
+   "source_checked": "datatracker API (r01 re-check 4 Dec 2026)",
+   "issues": "Abstract only",
+   "matrix_source_status": "IETF Internet-Draft (individual) | draft-mcguinness-oauth-mission-02, 2026-11-02; ABSTRACT ONLY",
+   "matrix_read_depth": "abstract only",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://datatracker.ietf.org/doc/draft-mcguinness-oauth-mission/",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    5,
+    6,
+    12
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "chen2026agentauthzusecases",
+   "title": "Agent Authorization use cases and gap analysis",
+   "authors": [
+    {
+     "name": "Chen, Meiling"
+    },
+    {
+     "name": "Chen, Jia"
+    },
+    {
+     "name": "Yao, Jiankang"
+    },
+    {
+     "name": "Jiang, Yuning"
+    },
+    {
+     "name": "Liu, Peter Chunchi"
+    },
+    {
+     "name": "Liu, Xiang"
+    }
+   ],
+   "year": 2026,
+   "venue": "Internet-Draft draft-chen-oauth-agent-authz-use-cases-05, IETF",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; draft name; revision 05; date",
+   "source_checked": "datatracker API (r01 re-check 4 Dec 2026)",
+   "issues": "Abstract only; not a matrix row",
+   "matrix_source_status": null,
+   "matrix_read_depth": null,
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://datatracker.ietf.org/doc/draft-chen-oauth-agent-authz-use-cases/",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "veski2026capmas",
+   "title": "CAPMAS: Capability-Based Delegation of Privileges in Multi-Agent Systems",
+   "authors": [
+    {
+     "name": "Veski, Rasmus Moorits"
+    },
+    {
+     "name": "Guerraoui, Rachid"
+    },
+    {
+     "name": "Froelicher, David"
+    }
+   ],
+   "year": 2026,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2609.06500"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; arXiv id; version date",
+   "source_checked": "arXiv abstract page (a02b); arXiv API record (r01 re-check 4 Dec 2026); PDF p.1 (r01)",
+   "issues": null,
+   "matrix_source_status": "paper (preprint) | arXiv 2609.06500 v1 6 Sep 2026; full text read",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2026_Veski_CAPMAS.pdf",
+   "pdf_sha256": "fb807f7604fad4ebe9b59b23c6dd258aa0730e95aac9a1ed4133220fd5b73ef9",
+   "source_url": "https://arxiv.org/abs/2609.06500v1",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    4
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "trantruong2026delegateguard",
+   "title": "DelegateGuard: Purpose-Bound Capabilities for Delegated LLM Agent Workflows",
+   "authors": [
+    {
+     "name": "Tran-Truong, Phat T."
+    },
+    {
+     "name": "Vo, Ha"
+    },
+    {
+     "name": "Tran, Nhut"
+    },
+    {
+     "name": "Vo, Khang"
+    },
+    {
+     "name": "Truong, Thai-Minh"
+    }
+   ],
+   "year": 2026,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2610.16005"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; arXiv id; version date",
+   "source_checked": "arXiv abstract page (a02b); arXiv API record (r01 re-check 4 Dec 2026); PDF p.1 (r01)",
+   "issues": "Venue SecAssure@ESORICS'26 only per arXiv comment",
+   "matrix_source_status": "paper (workshop per arXiv comment) | arXiv 2610.16005 v1 12 Oct 2026; SecAssure@ESORICS'26 per comment (unchecked); full text read",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2026_TranTruong_DelegateGuard.pdf",
+   "pdf_sha256": "e2e66ffd8b287812ef5aff68fad6196b8f986a90e2334a08adddd79655f3b4e3",
+   "source_url": "https://arxiv.org/abs/2610.16005v1",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    4
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "south2025authdelegation",
+   "title": "Authenticated Delegation and Authorized AI Agents",
+   "authors": [
+    {
+     "name": "South, Tobin"
+    },
+    {
+     "name": "Marro, Samuele"
+    },
+    {
+     "name": "Hardjono, Thomas"
+    },
+    {
+     "name": "Mahari, Robert"
+    },
+    {
+     "name": "Whitney, Cedric Deslandes"
+    },
+    {
+     "name": "Greenwood, Dazza"
+    },
+    {
+     "name": "Chan, Alan"
+    },
+    {
+     "name": "Pentland, Alex"
+    }
+   ],
+   "year": 2025,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2501.09674"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors (8); arXiv id; version date",
+   "source_checked": "arXiv abstract page (a02b); arXiv API record (r01 re-check 4 Dec 2026); PDF p.1 (r01)",
+   "issues": "Renamed from south2025authdelegation_arxiv",
+   "matrix_source_status": "paper (position; ICML 2025 version under another title) | arXiv 2501.09674 v1 16 Jan 2025; ICML 2025 PMLR 267 as 'Position: AI Agents Need Authenticated Delegation'; arXiv full text read",
+   "matrix_read_depth": "full (arXiv version)",
+   "local_pdf": "research_phase2/01_literature/papers/2025_South_AuthenticatedDelegation.pdf",
+   "pdf_sha256": "182c26975546830e23072e075e0eb7c9861da6d4124b2c76b4ff65b7117c1e6e",
+   "source_url": "https://arxiv.org/abs/2501.09674v1",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "south2025position",
+   "title": "Position: AI Agents Need Authenticated Delegation",
+   "authors": [
+    {
+     "name": "South, Tobin"
+    },
+    {
+     "name": "Marro, Samuele"
+    },
+    {
+     "name": "Hardjono, Thomas"
+    },
+    {
+     "name": "Mahari, Robert"
+    },
+    {
+     "name": "Whitney, Cedric Deslandes"
+    },
+    {
+     "name": "Chan, Alan"
+    },
+    {
+     "name": "Pentland, Alex"
+    }
+   ],
+   "year": 2025,
+   "venue": "Proceedings of the 42nd International Conference on Machine Learning",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4",
+    "PROFESSOR_FEEDBACK_MATRIX item 5",
+    "PROFESSOR_FEEDBACK_MATRIX item 12"
+   ],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors (7); venue; volume; pages 82211-82231",
+   "source_checked": "PMLR page citation_* metadata (a02b first page; full metadata r01 re-check 4 Dec 2026)",
+   "issues": "Renamed from south2025authdelegation_icml. PMLR lists 7 authors (no Dazza Greenwood) vs 8 on arXiv. Same-work relation inferred, not compared text-by-text",
+   "matrix_source_status": "paper (position; ICML 2025 version under another title) | arXiv 2501.09674 v1 16 Jan 2025; ICML 2025 PMLR 267 as 'Position: AI Agents Need Authenticated Delegation'; arXiv full text read",
+   "matrix_read_depth": "full (arXiv version)",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://proceedings.mlr.press/v267/south25a.html",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    4,
+    5,
+    12
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "debenedetti2025camel",
+   "title": "Defeating Prompt Injections by Design",
+   "authors": [
+    {
+     "name": "Debenedetti, Edoardo"
+    },
+    {
+     "name": "Shumailov, Ilia"
+    },
+    {
+     "name": "Fan, Tianqi"
+    },
+    {
+     "name": "Hayes, Jamie"
+    },
+    {
+     "name": "Carlini, Nicholas"
+    },
+    {
+     "name": "Fabian, Daniel"
+    },
+    {
+     "name": "Kern, Christoph"
+    },
+    {
+     "name": "Shi, Chongyang"
+    },
+    {
+     "name": "Terzis, Andreas"
+    },
+    {
+     "name": "Tram\\`er, Florian"
+    }
+   ],
+   "year": 2025,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2503.18813"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4",
+    "PROFESSOR_FEEDBACK_MATRIX item 5",
+    "PROFESSOR_FEEDBACK_MATRIX item 7",
+    "PROFESSOR_FEEDBACK_MATRIX item 9"
+   ],
+   "verification_status": "partial text read",
+   "verified_fields": "title; authors; arXiv id; version date",
+   "source_checked": "arXiv abstract page (a02b); arXiv API record (r01 re-check 4 Dec 2026); PDF p.1 (r01)",
+   "issues": "No peer-reviewed venue found. States on p.23 that capabilities for agents were not previously considered (r01 confirmed)",
+   "matrix_source_status": "paper (preprint) | arXiv 2503.18813 v2 24 Jun 2025; no venue; full text read (main sections, tables)",
+   "matrix_read_depth": "partial (main sections, tables)",
+   "local_pdf": "research_phase2/01_literature/papers/2025_Debenedetti_CaMeL.pdf",
+   "pdf_sha256": "c3719f6ce73eecf45e3764debef8a3d8ff8c9233b37d128c558b694ec3790cc7",
+   "source_url": "https://arxiv.org/abs/2503.18813v2",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    4,
+    5,
+    7,
+    9
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "shi2025progent",
+   "title": "Progent: Securing AI Agents with Privilege Control",
+   "authors": [
+    {
+     "name": "Shi, Tianneng"
+    },
+    {
+     "name": "He, Jingxuan"
+    },
+    {
+     "name": "Wang, Zhun"
+    },
+    {
+     "name": "Li, Hongwei"
+    },
+    {
+     "name": "Wu, Linyu"
+    },
+    {
+     "name": "Guo, Wenbo"
+    },
+    {
+     "name": "Song, Dawn"
+    }
+   ],
+   "year": 2025,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2504.11703"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4",
+    "PROFESSOR_FEEDBACK_MATRIX item 5",
+    "PROFESSOR_FEEDBACK_MATRIX item 7",
+    "PROFESSOR_FEEDBACK_MATRIX item 12"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; arXiv id; v1/v3 dates",
+   "source_checked": "arXiv abstract page (a02b); arXiv API record (r01 re-check 4 Dec 2026); PDF p.1 (r01)",
+   "issues": "v3 core is LLM-generated policies with Z3-checked expansion; PRD 1.1 summary ('privilege-control DSL') is out of date",
+   "matrix_source_status": "paper (preprint) | arXiv 2504.11703 v3 14 May 2026; preprint; full text read",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2025_Shi_Progent.pdf",
+   "pdf_sha256": "6b96e0a25ddd5df8afc368e8f8f3798bf911caf40db23945617cc5d1f2f36f26",
+   "source_url": "https://arxiv.org/abs/2504.11703v3",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    4,
+    5,
+    7,
+    12
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "wu2025isolategpt",
+   "title": "IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems",
+   "authors": [
+    {
+     "name": "Wu, Yuhao"
+    },
+    {
+     "name": "Roesner, Franziska"
+    },
+    {
+     "name": "Kohno, Tadayoshi"
+    },
+    {
+     "name": "Zhang, Ning"
+    },
+    {
+     "name": "Iqbal, Umar"
+    }
+   ],
+   "year": 2025,
+   "venue": "Proceedings 2025 Network and Distributed System Security Symposium (NDSS)",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.14722/ndss.2025.241131",
+    "ArXiv": "2403.04960"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4"
+   ],
+   "verification_status": "partial text read",
+   "verified_fields": "title; authors; venue; DOI; arXiv id",
+   "source_checked": "arXiv API journal_ref (r01 re-check 4 Dec 2026); NDSS paper page (a02b; r01 re-check 4 Dec 2026); Crossref DOI (r01 re-check 4 Dec 2026); PDF p.1",
+   "issues": "Crossref title for the DOI omits 'Agentic'; PDF/arXiv/NDSS-page title used",
+   "matrix_source_status": "paper (peer-reviewed) | NDSS 2025, DOI 10.14722/ndss.2025.241131; arXiv 2403.04960 v2; main sections read",
+   "matrix_read_depth": "partial (main sections)",
+   "local_pdf": "research_phase2/01_literature/papers/2025_Wu_IsolateGPT.pdf",
+   "pdf_sha256": "1b5c4daa16650b006332780d9b450e5ee46bb5047585c03e50f7e7e24d12fc52",
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    4
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "costa2025fides",
+   "title": "Securing AI Agents with Information-Flow Control",
+   "authors": [
+    {
+     "name": "Costa, Manuel"
+    },
+    {
+     "name": "K\\\"opf, Boris"
+    },
+    {
+     "name": "Kolluri, Aashish"
+    },
+    {
+     "name": "Paverd, Andrew"
+    },
+    {
+     "name": "Russinovich, Mark"
+    },
+    {
+     "name": "Salem, Ahmed"
+    },
+    {
+     "name": "Tople, Shruti"
+    },
+    {
+     "name": "Wutschitz, Lukas"
+    },
+    {
+     "name": "Zanella-B\\'eguelin, Santiago"
+    }
+   ],
+   "year": 2025,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2505.23643"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 9"
+   ],
+   "verification_status": "partial text read",
+   "verified_fields": "title; authors; arXiv id; version date",
+   "source_checked": "arXiv abstract page (a02b); arXiv API record (r01 re-check 4 Dec 2026); neurips.cc poster page title (a02b)",
+   "issues": "NeurIPS 2026 proceedings entry not checked; cited as arXiv. Tables not transcribed",
+   "matrix_source_status": "paper (NeurIPS 2026 poster page exists) | arXiv 2505.23643 v2; partial read (intro, §4)",
+   "matrix_read_depth": "partial",
+   "local_pdf": "research_phase2/01_literature/papers/2025_Costa_FIDES.pdf",
+   "pdf_sha256": "5fa1de1932aad07d3bae5c1401782b84c431f3b2c49cb3dfef06654b862b8813",
+   "source_url": "https://arxiv.org/abs/2505.23643v2",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    9
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "li2026ace",
+   "title": "ACE: A Security Architecture for LLM-Integrated App Systems",
+   "authors": [
+    {
+     "name": "Li, Evan"
+    },
+    {
+     "name": "Mallick, Tushin"
+    },
+    {
+     "name": "Rose, Evan"
+    },
+    {
+     "name": "Robertson, William"
+    },
+    {
+     "name": "Oprea, Alina"
+    },
+    {
+     "name": "Nita-Rotaru, Cristina"
+    }
+   ],
+   "year": 2026,
+   "venue": "Proceedings 2026 Network and Distributed System Security Symposium (NDSS)",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.14722/ndss.2026.230352",
+    "ArXiv": "2504.20984"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "partial text read",
+   "verified_fields": "title; authors; venue; DOI; arXiv id",
+   "source_checked": "arXiv API journal_ref and DOI; Crossref DOI; NDSS paper page (r01 re-check 4 Dec 2026)",
+   "issues": "Archived copy is arXiv v3, not the NDSS camera-ready (NDSS PDF not downloaded). DOI was missing in refs_agents.bib; added by r01",
+   "matrix_source_status": "paper (peer-reviewed) | NDSS 2026; arXiv 2504.20984 v3; partial read",
+   "matrix_read_depth": "partial",
+   "local_pdf": "research_phase2/01_literature/papers/2026_Li_ACE.pdf",
+   "pdf_sha256": "5c471a8af317770873f15f1f97004a867f870c953036f4444dda1434772c24de",
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "wu2024fsecure",
+   "title": "System-Level Defense against Indirect Prompt Injection Attacks: An Information Flow Control Perspective",
+   "authors": [
+    {
+     "name": "Wu, Fangzhou"
+    },
+    {
+     "name": "Cecchetti, Ethan"
+    },
+    {
+     "name": "Xiao, Chaowei"
+    }
+   ],
+   "year": 2024,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2409.19091"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 9"
+   ],
+   "verification_status": "partial text read",
+   "verified_fields": "title; authors; arXiv id; version date",
+   "source_checked": "arXiv abstract page (a02b); arXiv API record (r01 re-check 4 Dec 2026)",
+   "issues": "No venue found",
+   "matrix_source_status": "paper (preprint) | arXiv 2409.19091 v2; partial read",
+   "matrix_read_depth": "partial",
+   "local_pdf": "research_phase2/01_literature/papers/2024_Wu_fsecure.pdf",
+   "pdf_sha256": "d67c3a6280a917369b80c41528ee6bbcf3776ff696cd4c2ff0b40ec2b00d0c4f",
+   "source_url": "https://arxiv.org/abs/2409.19091v2",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    9
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "zhu2025melon",
+   "title": "MELON: Provable Defense Against Indirect Prompt Injection Attacks in AI Agents",
+   "authors": [
+    {
+     "name": "Zhu, Kaijie"
+    },
+    {
+     "name": "Yang, Xianjun"
+    },
+    {
+     "name": "Wang, Jindong"
+    },
+    {
+     "name": "Guo, Wenbo"
+    },
+    {
+     "name": "Wang, William Yang"
+    }
+   ],
+   "year": 2025,
+   "venue": "Proceedings of the 42nd International Conference on Machine Learning",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2502.05174"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "partial text read",
+   "verified_fields": "title; authors; venue; volume; pages 80310-80329",
+   "source_checked": "PMLR page citation_* metadata (a02b; r01 re-check 4 Dec 2026); arXiv API comment 'ICML 2025'",
+   "issues": "Last page was missing in refs_agents.bib; added by r01",
+   "matrix_source_status": "paper (peer-reviewed) | ICML 2025 PMLR 267 p.80310-; arXiv 2502.05174 v4; partial read",
+   "matrix_read_depth": "partial",
+   "local_pdf": "research_phase2/01_literature/papers/2025_Zhu_MELON.pdf",
+   "pdf_sha256": "a2c5c63db8019b73f786037d65ce618b8b2ace090fafd192d2eda50861b38baf",
+   "source_url": "https://proceedings.mlr.press/v267/zhu25z.html",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "tsai2025conseca",
+   "title": "Contextual Agent Security: A Policy for Every Purpose",
+   "authors": [
+    {
+     "name": "Tsai, Lillian"
+    },
+    {
+     "name": "Bagdasarian, Eugene"
+    }
+   ],
+   "year": 2025,
+   "venue": "Proceedings of the Workshop on Hot Topics in Operating Systems (HotOS 2025)",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.1145/3713082.3730378",
+    "ArXiv": "2501.17070"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 5"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; venue; pages 8-17; DOI",
+   "source_checked": "arXiv API DOI field and Crossref record (r01 re-check 4 Dec 2026)",
+   "issues": "a02b had the venue from the arXiv comment only; DOI/pages now Crossref-verified",
+   "matrix_source_status": "paper (workshop) | HotOS 2025 per arXiv comment/PDF footer; arXiv 2501.17070 v3; full text read (short)",
+   "matrix_read_depth": "full",
+   "local_pdf": "research_phase2/01_literature/papers/2025_Tsai_Conseca.pdf",
+   "pdf_sha256": "717806ae0de0296e87aa9888624c2f203361cc5b57e229ef64885c3974795e83",
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    5
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "zhong2025rtbas",
+   "title": "RTBAS: Defending LLM Agents Against Prompt Injection and Privacy Leakage",
+   "authors": [
+    {
+     "name": "Zhong, Peter Yong"
+    },
+    {
+     "name": "Chen, Siyuan"
+    },
+    {
+     "name": "Wang, Ruiqi"
+    },
+    {
+     "name": "McCall, McKenna"
+    },
+    {
+     "name": "Titzer, Ben L."
+    },
+    {
+     "name": "Miller, Heather"
+    },
+    {
+     "name": "Gibbons, Phillip B."
+    }
+   ],
+   "year": 2025,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2502.08966"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 9"
+   ],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; arXiv id; version date",
+   "source_checked": "arXiv abstract page (a02b); arXiv API record (r01 re-check 4 Dec 2026)",
+   "issues": "Abstract only",
+   "matrix_source_status": "paper (preprint) | arXiv 2502.08966 v2; ABSTRACT ONLY",
+   "matrix_read_depth": "abstract only",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://arxiv.org/abs/2502.08966v2",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    9
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "wang2026agentspec",
+   "title": "AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents",
+   "authors": [
+    {
+     "name": "Wang, Haoyu"
+    },
+    {
+     "name": "Poskitt, Christopher M."
+    },
+    {
+     "name": "Sun, Jun"
+    }
+   ],
+   "year": 2026,
+   "venue": "Proceedings of the 2026 IEEE/ACM 48th International Conference on Software Engineering (ICSE 2026)",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.1145/3744916.3764546",
+    "ArXiv": "2503.18666"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; venue; pages; DOI",
+   "source_checked": "arXiv API journal_ref and DOI; Crossref (r01 re-check 4 Dec 2026)",
+   "issues": "Abstract only",
+   "matrix_source_status": "paper (peer-reviewed) | ICSE 2026 pp.2938-2950 per arXiv journal-ref; ABSTRACT ONLY",
+   "matrix_read_depth": "abstract only",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "kim2025pfi",
+   "title": "Prompt Flow Integrity to Prevent Privilege Escalation in LLM Agents",
+   "authors": [
+    {
+     "name": "Kim, Juhee"
+    },
+    {
+     "name": "Choi, Woohyuk"
+    },
+    {
+     "name": "Lee, Byoungyoung"
+    }
+   ],
+   "year": 2025,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2503.15547"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 9"
+   ],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; arXiv id; version date",
+   "source_checked": "arXiv abstract page (a02b); arXiv API record (r01 re-check 4 Dec 2026)",
+   "issues": "Abstract only",
+   "matrix_source_status": "paper (preprint) | arXiv 2503.15547 v2; ABSTRACT ONLY",
+   "matrix_read_depth": "abstract only",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://arxiv.org/abs/2503.15547v2",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    9
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "wang2025agentarmor",
+   "title": "AgentArmor: Enforcing Program Analysis on Agent Runtime Trace to Defend Against Prompt Injection",
+   "authors": [
+    {
+     "name": "Wang, Peiran"
+    },
+    {
+     "name": "Liu, Yang"
+    },
+    {
+     "name": "Lu, Yunfei"
+    },
+    {
+     "name": "Cai, Yifeng"
+    },
+    {
+     "name": "Chen, Hongbo"
+    },
+    {
+     "name": "Yang, Qingyou"
+    },
+    {
+     "name": "Zhang, Jie"
+    },
+    {
+     "name": "Hong, Jue"
+    },
+    {
+     "name": "Wu, Ye"
+    }
+   ],
+   "year": 2025,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2508.01249"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; arXiv id; version date",
+   "source_checked": "arXiv abstract page (a02b); arXiv API record (r01 re-check 4 Dec 2026)",
+   "issues": "Abstract only",
+   "matrix_source_status": "paper (preprint) | arXiv 2508.01249 v3; ABSTRACT ONLY",
+   "matrix_read_depth": "abstract only",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://arxiv.org/abs/2508.01249v3",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "beurerkellner2025designpatterns",
+   "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
+   "authors": [
+    {
+     "name": "Beurer-Kellner, Luca"
+    },
+    {
+     "name": "Buesser, Beat"
+    },
+    {
+     "name": "Cre\\ctu, Ana-Maria"
+    },
+    {
+     "name": "Debenedetti, Edoardo"
+    },
+    {
+     "name": "Dobos, Daniel"
+    },
+    {
+     "name": "Fabian, Daniel"
+    },
+    {
+     "name": "Fischer, Marc"
+    },
+    {
+     "name": "Froelicher, David"
+    },
+    {
+     "name": "Grosse, Kathrin"
+    },
+    {
+     "name": "Naeff, Daniel"
+    },
+    {
+     "name": "Ozoani, Ezinwanne"
+    },
+    {
+     "name": "Paverd, Andrew"
+    },
+    {
+     "name": "Tram\\`er, Florian"
+    },
+    {
+     "name": "Volhejn, V\\'aclav"
+    }
+   ],
+   "year": 2025,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2506.08837"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; arXiv id; version date",
+   "source_checked": "arXiv abstract page (a02b); arXiv API record (r01 re-check 4 Dec 2026)",
+   "issues": "Abstract only",
+   "matrix_source_status": "paper (preprint) | arXiv 2506.08837 v3; ABSTRACT ONLY",
+   "matrix_read_depth": "abstract only",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://arxiv.org/abs/2506.08837v3",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "zhu2025miniscope",
+   "title": "MiniScope: Authorizing Agents with Least-Privilege Permissions",
+   "authors": [
+    {
+     "name": "Zhu, Jinhao"
+    },
+    {
+     "name": "Huang, Xiao"
+    },
+    {
+     "name": "Tseng, Kevin"
+    }
+   ],
+   "year": 2025,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2512.11147"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; arXiv id; version",
+   "source_checked": "arXiv API record and abstract (r01 re-check 4 Dec 2026)",
+   "issues": "Round-2 lead (a02b list); abstract only; not a matrix row",
+   "matrix_source_status": null,
+   "matrix_read_depth": null,
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://arxiv.org/abs/2512.11147v2",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "goswami2025agenticjwt",
+   "title": "Agentic JWT: A Secure Delegation Protocol for Autonomous AI Agents",
+   "authors": [
+    {
+     "name": "Goswami, Abhishek"
+    }
+   ],
+   "year": 2025,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2509.13597"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; author; arXiv id; version date",
+   "source_checked": "arXiv API record and abstract (r01 re-check 4 Dec 2026)",
+   "issues": "Round-2 lead; abstract mentions chained delegation assertion and per-agent PoP keys; not a matrix row",
+   "matrix_source_status": null,
+   "matrix_read_depth": null,
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://arxiv.org/abs/2509.13597v1",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "mellafezuvic2026capabilitygates",
+   "title": "Capability Gates Are Not Authorization: Confused-Deputy Failures in LLM Agent Frameworks",
+   "authors": [
+    {
+     "name": "Mellafe Zuvic, David"
+    }
+   ],
+   "year": 2026,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2606.28679"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; author; arXiv id; version date",
+   "source_checked": "arXiv API record and abstract (r01 re-check 4 Dec 2026)",
+   "issues": "Round-2 lead; surname split assumed; not a matrix row",
+   "matrix_source_status": null,
+   "matrix_read_depth": null,
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://arxiv.org/abs/2606.28679v1",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "zhao2026clawguard",
+   "title": "ClawGuard: A Runtime Security Framework for Tool-Augmented LLM Agents Against Indirect Prompt Injection",
+   "authors": [
+    {
+     "name": "Zhao, Wei"
+    },
+    {
+     "name": "Li, Zhe"
+    },
+    {
+     "name": "Zhang, Peixin"
+    }
+   ],
+   "year": 2026,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2604.11790"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; arXiv id; version",
+   "source_checked": "arXiv API record and abstract (r01 re-check 4 Dec 2026)",
+   "issues": "Round-2 lead; not a matrix row",
+   "matrix_source_status": null,
+   "matrix_read_depth": null,
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://arxiv.org/abs/2604.11790v2",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "diazsanchez2026zerotrust",
+   "title": "Zero-trust token authorization with trapdoor hashes for scalable distributed firewalls",
+   "authors": [
+    {
+     "name": "D\\'\\iaz-S\\'anchez, Daniel"
+    },
+    {
+     "name": "Almenarez-Mendoza, Florina"
+    },
+    {
+     "name": "Campo-V\\'azquez, Celeste"
+    },
+    {
+     "name": "Garc\\'\\ia-Rubio, Carlos"
+    }
+   ],
+   "year": 2026,
+   "venue": "Future Generation Computer Systems",
+   "entry_type": "article",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.1016/j.future.2025.108227"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 2",
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 8",
+    "PROFESSOR_FEEDBACK_MATRIX item 10"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; journal; volume; article number; year; DOI; licence",
+   "source_checked": "Crossref (a02c; r01 re-check 4 Dec 2026); PDF p.1 (a02c); r01 extraction of Tables 4-7",
+   "issues": "Phase I ref [1]; not in papers/ (already in the Phase I folder). Crossref author names carry a 'Dr.' prefix (registry quirk); Crossref issue date 2026-03",
+   "matrix_source_status": "paper (journal, FGCS 176 art. 108227, 2026) | Phase I ref [1]; full text read; Crossref-verified; open access CC BY",
+   "matrix_read_depth": "full",
+   "local_pdf": "phase 1 data/New reports/Zero-trust token authorization with trapdoor hashes for scalable distributed firewalls.pdf",
+   "pdf_sha256": "73a210db58f93092ffa8bc375cbcb9630a938f70fa930c7e74066dd56162a7fc",
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": "r1",
+   "prof_feedback_items": [
+    2,
+    3,
+    8,
+    10
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "diazsanchez2025dnssec",
+   "title": "Beyond PKI: A DNSSEC Delegation Approach for Scalable Dynamic Credential Management in IoT",
+   "authors": [
+    {
+     "name": "Diaz-Sanchez, Daniel"
+    },
+    {
+     "name": "Almenarez, Florina"
+    },
+    {
+     "name": "Campo, Celeste"
+    },
+    {
+     "name": "Garc\\'\\ia-Rubio, Carlos"
+    },
+    {
+     "name": "Sherratt, Simon"
+    }
+   ],
+   "year": 2025,
+   "venue": "IEEE Internet of Things Journal",
+   "entry_type": "article",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.1109/JIOT.2025.3600371"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; journal; DOI (Crossref); volume/issue/pages (CentAUR cover only)",
+   "source_checked": "Crossref (a02c; r01 re-check 4 Dec 2026); CentAUR cover page of the manuscript (a02c)",
+   "issues": "Accepted manuscript, not the IEEE version. Crossref still shows early-access pages '1-1'; check IEEE Xplore",
+   "matrix_source_status": "paper (journal, IEEE IoT-J 12(21) 45663-45679, 2025) | phase 1 data/papers/02 author accepted manuscript; full text read; not cited in Phase I",
+   "matrix_read_depth": "full (accepted manuscript)",
+   "local_pdf": "phase 1 data/papers/02_beyond_pki_dnssec_delegation_author_accepted_manuscript.pdf",
+   "pdf_sha256": "6ffa4c2befd6428b7ad3a006af32a2f2d92b410e3df2cd7c10fdc3c8380ed20a",
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "krawczyk2000chameleon",
+   "title": "Chameleon Signatures",
+   "authors": [
+    {
+     "name": "Krawczyk, Hugo"
+    },
+    {
+     "name": "Rabin, Tal"
+    }
+   ],
+   "year": 2000,
+   "venue": "Proceedings of the Network and Distributed System Security Symposium (NDSS 2000)",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; venue; year; URL",
+   "source_checked": "NDSS 2000 accepted-papers and paper pages (a02c)",
+   "issues": "No DOI. PDF text layer garbled (r01 confirmed with pypdf); a02c read rendered page images",
+   "matrix_source_status": "paper (conference, NDSS 2000); ePrint 1998/010 version | full text read (rendered pages); papers/2000_Krawczyk_ChameleonSignatures.pdf",
+   "matrix_read_depth": "full (NDSS version, rendered pages)",
+   "local_pdf": "research_phase2/01_literature/papers/2000_Krawczyk_ChameleonSignatures.pdf",
+   "pdf_sha256": "c7cc2dfdcf245468162950b8bc7f08a603bb71999bc0ec5e3b8e469144924f2f",
+   "source_url": "https://www.ndss-symposium.org/ndss2000/chameleon-signatures/",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "krawczyk1998chameleonhashing",
+   "title": "Chameleon Hashing and Signatures",
+   "authors": [
+    {
+     "name": "Krawczyk, Hugo"
+    },
+    {
+     "name": "Rabin, Tal"
+    }
+   ],
+   "year": 1998,
+   "venue": "Cryptology ePrint Archive, Paper 1998/010",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; ePrint id; year",
+   "source_checked": "IACR ePrint abstract page (a02c; r01 re-check 4 Dec 2026, HTTP 200)",
+   "issues": "Version cited by [1] and the DNSSEC paper; PDF not fetched (ePrint PDF returned 403 to a02c)",
+   "matrix_source_status": "paper (conference, NDSS 2000); ePrint 1998/010 version | full text read (rendered pages); papers/2000_Krawczyk_ChameleonSignatures.pdf",
+   "matrix_read_depth": "full (NDSS version, rendered pages)",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://eprint.iacr.org/1998/010",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "ateniese2004idchameleon",
+   "title": "Identity-Based Chameleon Hash and Applications",
+   "authors": [
+    {
+     "name": "Ateniese, Giuseppe"
+    },
+    {
+     "name": "de Medeiros, Breno"
+    }
+   ],
+   "year": 2004,
+   "venue": "Financial Cryptography (FC 2004)",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.1007/978-3-540-27809-2_19"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; venue; pages; year; DOI",
+   "source_checked": "Crossref (a02c; r01 re-check 4 Dec 2026)",
+   "issues": "Metadata only",
+   "matrix_source_status": "paper (conference, FC 2004, LNCS pp.164-180) | metadata (Crossref) only",
+   "matrix_read_depth": "metadata only",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "ateniese2004keyexposure",
+   "title": "On the Key Exposure Problem in Chameleon Hashes",
+   "authors": [
+    {
+     "name": "Ateniese, Giuseppe"
+    },
+    {
+     "name": "de Medeiros, Breno"
+    }
+   ],
+   "year": 2005,
+   "venue": "Security in Communication Networks (SCN 2004)",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.1007/978-3-540-30598-9_12"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3"
+   ],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; venue; pages; year; DOI; ePrint id",
+   "source_checked": "Crossref (a02c; r01 re-check 4 Dec 2026); IACR ePrint 2004/243 abstract page (a02c; r01 re-check 4 Dec 2026)",
+   "issues": "FULL TEXT INACCESSIBLE here (ePrint PDF 403, Springer login, IRIS 403). Construction location, theorem and proof model UNVERIFIED. ePrint page: 'Full version of the paper in SCN 04'. Crossref year 2005 vs key 2004 (event). LNCS volume unverified",
+   "matrix_source_status": "paper (conference, SCN 2004, LNCS 2005, pp.165-179) | metadata (Crossref) + ePrint 2004/243 abstract only; FULL TEXT INACCESSIBLE (ePrint 403, Springer login, IRIS 403)",
+   "matrix_read_depth": "abstract only (full text inaccessible)",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "chen2004keyexposure",
+   "title": "Chameleon Hashing Without Key Exposure",
+   "authors": [
+    {
+     "name": "Chen, Xiaofeng"
+    },
+    {
+     "name": "Zhang, Fangguo"
+    },
+    {
+     "name": "Kim, Kwangjo"
+    }
+   ],
+   "year": 2004,
+   "venue": "Information Security (ISC 2004)",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.1007/978-3-540-30144-8_8"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; venue; pages; year; DOI",
+   "source_checked": "Crossref (a02c; r01 re-check 4 Dec 2026); ePrint 2004/038 abstract page",
+   "issues": "Abstract only",
+   "matrix_source_status": "paper (conference, ISC 2004, LNCS pp.87-98) | metadata (Crossref) + ePrint 2004/038 abstract only",
+   "matrix_read_depth": "abstract only",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "ateniese2005sanitizable",
+   "title": "Sanitizable Signatures",
+   "authors": [
+    {
+     "name": "Ateniese, Giuseppe"
+    },
+    {
+     "name": "Chou, Daniel H."
+    },
+    {
+     "name": "de Medeiros, Breno"
+    },
+    {
+     "name": "Tsudik, Gene"
+    }
+   ],
+   "year": 2005,
+   "venue": "Computer Security -- ESORICS 2005",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.1007/11555827_10"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; venue; pages; year; DOI",
+   "source_checked": "Crossref (a02c; r01 re-check 4 Dec 2026)",
+   "issues": "LNCS volume 3679 taken from Derler et al. 2019 ref [4], not from Crossref",
+   "matrix_source_status": "paper (conference, ESORICS 2005, LNCS 3679 pp.159-177) | metadata (Crossref; LNCS volume from Derler 2019 ref [4]) only",
+   "matrix_read_depth": "metadata only",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "klonowski2006extsanitizable",
+   "title": "Extended Sanitizable Signatures",
+   "authors": [
+    {
+     "name": "Klonowski, Marek"
+    },
+    {
+     "name": "Lauks, Anna"
+    }
+   ],
+   "year": 2006,
+   "venue": "Information Security and Cryptology -- ICISC 2006",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.1007/11927587_28"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; venue; pages; year; DOI",
+   "source_checked": "Crossref (a02c; r01 re-check 4 Dec 2026)",
+   "issues": "Metadata only",
+   "matrix_source_status": "paper (conference, ICISC 2006, LNCS pp.343-355) | metadata (Crossref) only",
+   "matrix_read_depth": "metadata only",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "chen2009kefdl",
+   "title": "Key-Exposure Free Chameleon Hashing and Signatures Based on Discrete Logarithm Systems",
+   "authors": [
+    {
+     "name": "Chen, Xiaofeng"
+    },
+    {
+     "name": "Zhang, Fangguo"
+    },
+    {
+     "name": "Tian, Haibo"
+    },
+    {
+     "name": "Wei, Baodian"
+    },
+    {
+     "name": "Kim, Kwangjo"
+    }
+   ],
+   "year": 2009,
+   "venue": "Cryptology ePrint Archive, Paper 2009/035",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; ePrint id; year",
+   "source_checked": "IACR ePrint 2009/035 abstract page (a02c; r01 re-check 4 Dec 2026)",
+   "issues": "Venue listed as unknown on ePrint",
+   "matrix_source_status": "preprint (IACR ePrint 2009/035; venue unknown per ePrint page) | abstract only",
+   "matrix_read_depth": "abstract only",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://eprint.iacr.org/2009/035",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "camenisch2017chet",
+   "title": "Chameleon-Hashes with Ephemeral Trapdoors",
+   "authors": [
+    {
+     "name": "Camenisch, Jan"
+    },
+    {
+     "name": "Derler, David"
+    },
+    {
+     "name": "Krenn, Stephan"
+    },
+    {
+     "name": "P\\\"ohls, Henrich C."
+    },
+    {
+     "name": "Samelin, Kai"
+    },
+    {
+     "name": "Slamanig, Daniel"
+    }
+   ],
+   "year": 2017,
+   "venue": "Public-Key Cryptography -- PKC 2017",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.1007/978-3-662-54388-7_6"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3"
+   ],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; venue; pages; year; DOI",
+   "source_checked": "Crossref (a02c; r01 re-check 4 Dec 2026); ePrint 2017/011 abstract page",
+   "issues": "ePrint title adds 'And Applications to Invisible Sanitizable Signatures'; LNCS title used",
+   "matrix_source_status": "paper (conference, PKC 2017, LNCS pp.152-182) | metadata (Crossref) + ePrint 2017/011 abstract only",
+   "matrix_read_depth": "abstract only",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "ateniese2017redactable",
+   "title": "Redactable Blockchain -- or -- Rewriting History in Bitcoin and Friends",
+   "authors": [
+    {
+     "name": "Ateniese, Giuseppe"
+    },
+    {
+     "name": "Magri, Bernardo"
+    },
+    {
+     "name": "Venturi, Daniele"
+    },
+    {
+     "name": "Andrade, Ewerton"
+    }
+   ],
+   "year": 2017,
+   "venue": "2017 IEEE European Symposium on Security and Privacy (EuroS\\&P)",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.1109/EuroSP.2017.37"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3"
+   ],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; venue; pages; year; DOI",
+   "source_checked": "Crossref (a02c; r01 re-check 4 Dec 2026); ePrint 2016/757 abstract page",
+   "issues": "Possible source of the oracle-based collision-resistance proof CapAuth needs (a02c D14); unread",
+   "matrix_source_status": "paper (conference, IEEE EuroS&P 2017, pp.111-126) | metadata (Crossref) + ePrint 2016/757 abstract only",
+   "matrix_read_depth": "abstract only",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "derler2019pch",
+   "title": "Fine-Grained and Controlled Rewriting in Blockchains: Chameleon-Hashing Gone Attribute-Based",
+   "authors": [
+    {
+     "name": "Derler, David"
+    },
+    {
+     "name": "Samelin, Kai"
+    },
+    {
+     "name": "Slamanig, Daniel"
+    },
+    {
+     "name": "Striecks, Christoph"
+    }
+   ],
+   "year": 2019,
+   "venue": "Proceedings 2019 Network and Distributed System Security Symposium (NDSS)",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.14722/ndss.2019.23066"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3"
+   ],
+   "verification_status": "partial text read",
+   "verified_fields": "title; authors; venue; year; DOI",
+   "source_checked": "Crossref (a02c; r01 re-check 4 Dec 2026); PDF p.1 (r01)",
+   "issues": "Only definitions read (a02c)",
+   "matrix_source_status": "paper (conference, NDSS 2019) | full text (definitions) read; papers/2019_Derler_PolicyBasedChameleonHash.pdf",
+   "matrix_read_depth": "partial (definitions)",
+   "local_pdf": "research_phase2/01_literature/papers/2019_Derler_PolicyBasedChameleonHash.pdf",
+   "pdf_sha256": "2beb7d1248eaff38a71115d0b2e60a107c8ea1050f69ca7d9bc456f633b02774",
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "mukta2023vctp",
+   "title": "VCTP: A Verifiable Credential-based Trust Propagation Protocol for Personal Issuers in Self-Sovereign Identity Platforms",
+   "authors": [
+    {
+     "name": "Mukta, Rahma"
+    },
+    {
+     "name": "Teh, Rue C."
+    },
+    {
+     "name": "Paik, Hye-young"
+    },
+    {
+     "name": "Lu, Qinghua"
+    },
+    {
+     "name": "Kanhere, Salil S."
+    }
+   ],
+   "year": 2023,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "ArXiv": "2308.01539"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; arXiv id; version date",
+   "source_checked": "arXiv abstract page (a02c); arXiv API (r01 re-check 4 Dec 2026)",
+   "issues": "Abstract only; sanitizable signatures, not chameleon hashes",
+   "matrix_source_status": "preprint (arXiv 2308.01539 v1, 3 Aug 2023; no venue listed) | abstract only",
+   "matrix_read_depth": "abstract only",
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://arxiv.org/abs/2308.01539v1",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "debenedetti2024agentdojo",
+   "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+   "authors": [
+    {
+     "name": "Debenedetti, Edoardo"
+    },
+    {
+     "name": "Zhang, Jie"
+    },
+    {
+     "name": "Balunovi\\'c, Mislav"
+    },
+    {
+     "name": "Beurer-Kellner, Luca"
+    },
+    {
+     "name": "Fischer, Marc"
+    },
+    {
+     "name": "Tram\\`er, Florian"
+    }
+   ],
+   "year": 2024,
+   "venue": "Advances in Neural Information Processing Systems 37 (NeurIPS 2024), Datasets and Benchmarks Track",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.52202/079017-2636",
+    "ArXiv": "2406.13352"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 7"
+   ],
+   "verification_status": "partial text read",
+   "verified_fields": "title; authors; venue; volume; pages 82895-82920; DOI",
+   "source_checked": "NeurIPS proceedings page metadata (a02b; r01 re-check 4 Dec 2026); Crossref (r01 re-check 4 Dec 2026); arXiv API",
+   "issues": "Paper reports 97 tasks / 629 security cases (r01 confirmed p.1, p.7); later suite versions have 949 attacked instances (CaMeL p.14, AgentCap v2 p.6). Internal GPT-4o ASR inconsistency (a02b)",
+   "matrix_source_status": "benchmark | NeurIPS 2024 D&B, DOI 10.52202/079017-2636; arXiv 2406.13352 v3; main text read",
+   "matrix_read_depth": "partial (main text)",
+   "local_pdf": "research_phase2/01_literature/papers/2024_Debenedetti_AgentDojo.pdf",
+   "pdf_sha256": "349884fffbf43282591c5accffd57bb651632f38e412fe303114941bdd111b05",
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    7
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "zhan2024injecagent",
+   "title": "InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents",
+   "authors": [
+    {
+     "name": "Zhan, Qiusi"
+    },
+    {
+     "name": "Liang, Zhixiang"
+    },
+    {
+     "name": "Ying, Zifan"
+    },
+    {
+     "name": "Kang, Daniel"
+    }
+   ],
+   "year": 2024,
+   "venue": "Findings of the Association for Computational Linguistics: ACL 2024",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.18653/v1/2024.findings-acl.624",
+    "ArXiv": "2403.02691"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 7"
+   ],
+   "verification_status": "partial text read",
+   "verified_fields": "title; authors; venue; pages; DOI",
+   "source_checked": "ACL Anthology page (a02b); Crossref (r01 re-check 4 Dec 2026); arXiv API",
+   "issues": null,
+   "matrix_source_status": "benchmark | Findings of ACL 2024 pp.10471-10506; arXiv 2403.02691 v3; main text read",
+   "matrix_read_depth": "partial (main text)",
+   "local_pdf": "research_phase2/01_literature/papers/2024_Zhan_InjecAgent.pdf",
+   "pdf_sha256": "49e6e6a4a00c797a772ef905a154c0839426655027d5fa0ce6b632e6c1db2bfb",
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    7
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "rfc8032",
+   "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+   "authors": [
+    {
+     "name": "Josefsson, S."
+    },
+    {
+     "name": "Liusvaara, I."
+    }
+   ],
+   "year": 2017,
+   "venue": "RFC 8032",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.17487/RFC8032"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 11"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; RFC number; month/year; DOI; stream",
+   "source_checked": "RFC header; datatracker BibTeX (a02a); Crossref (r01 re-check 4 Dec 2026)",
+   "issues": "IRTF stream, Informational (not IETF Standards Track)",
+   "matrix_source_status": null,
+   "matrix_read_depth": null,
+   "local_pdf": "research_phase2/01_literature/papers/2017_Josefsson_EdDSA_RFC8032.txt",
+   "pdf_sha256": "ed63657ff389301282b169b0abde9b5dd2c7e4d524fdfa5da6ff3094fc93c4c3",
+   "source_url": "https://www.rfc-editor.org/info/rfc8032",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    11
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "bernstein2012ed25519",
+   "title": "High-speed high-security signatures",
+   "authors": [
+    {
+     "name": "Bernstein, Daniel J."
+    },
+    {
+     "name": "Duif, Niels"
+    },
+    {
+     "name": "Lange, Tanja"
+    },
+    {
+     "name": "Schwabe, Peter"
+    },
+    {
+     "name": "Yang, Bo-Yin"
+    }
+   ],
+   "year": 2012,
+   "venue": "Journal of Cryptographic Engineering",
+   "entry_type": "article",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.1007/s13389-012-0027-1"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 11"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; journal; volume; issue; pages; DOI",
+   "source_checked": "Crossref (a02a; r01 re-check 4 Dec 2026)",
+   "issues": "Read the 2011-09-26 author version from ed25519.cr.yp.to; a02a kept it in its scratchpad only (sha256 820dcf8ad51f90849fd60f16971fdcfedaeb5e7aaed0f300154fe39c0d3da0e2), not in papers/",
+   "matrix_source_status": null,
+   "matrix_read_depth": null,
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    11
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "bernstein2011ed25519ches",
+   "title": "High-Speed High-Security Signatures",
+   "authors": [
+    {
+     "name": "Bernstein, Daniel J."
+    },
+    {
+     "name": "Duif, Niels"
+    },
+    {
+     "name": "Lange, Tanja"
+    },
+    {
+     "name": "Schwabe, Peter"
+    },
+    {
+     "name": "Yang, Bo-Yin"
+    }
+   ],
+   "year": 2011,
+   "venue": "Cryptographic Hardware and Embedded Systems -- CHES 2011",
+   "entry_type": "inproceedings",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.1007/978-3-642-23951-9_9"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; venue; pages; year; DOI",
+   "source_checked": "Crossref (a02a; r01 re-check 4 Dec 2026)",
+   "issues": "Conference version of bernstein2012ed25519; cite one",
+   "matrix_source_status": null,
+   "matrix_read_depth": null,
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "rfc8949",
+   "title": "Concise Binary Object Representation (CBOR)",
+   "authors": [
+    {
+     "name": "Bormann, C."
+    },
+    {
+     "name": "Hoffman, P."
+    }
+   ],
+   "year": 2020,
+   "venue": "RFC 8949",
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.17487/RFC8949"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; RFC number; month/year; DOI; STD number",
+   "source_checked": "RFC header; datatracker BibTeX (a02a); Crossref (r01 re-check 4 Dec 2026)",
+   "issues": null,
+   "matrix_source_status": null,
+   "matrix_read_depth": null,
+   "local_pdf": "research_phase2/01_literature/papers/2020_Bormann_CBOR_RFC8949.txt",
+   "pdf_sha256": "f1164a5b31a39350ad46abe29b83575eb933ca6c45366989c118b6b1058a214a",
+   "source_url": "https://www.rfc-editor.org/info/rfc8949",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": []
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "dennis1966programming",
+   "title": "Programming semantics for multiprogrammed computations",
+   "authors": [
+    {
+     "name": "Dennis, Jack B."
+    },
+    {
+     "name": "Van Horn, Earl C."
+    }
+   ],
+   "year": 1966,
+   "venue": "Communications of the ACM",
+   "entry_type": "article",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.1145/365230.365252"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4"
+   ],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; authors; journal; volume; issue; pages; year; DOI",
+   "source_checked": "Crossref (a02a; r01 re-check 4 Dec 2026)",
+   "issues": "Full text inaccessible (ACM DL HTTP 403); content known only from Miller et al. 2003",
+   "matrix_source_status": null,
+   "matrix_read_depth": null,
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    3,
+    4
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "saltzer1975protection",
+   "title": "The protection of information in computer systems",
+   "authors": [
+    {
+     "name": "Saltzer, J. H."
+    },
+    {
+     "name": "Schroeder, M. D."
+    }
+   ],
+   "year": 1975,
+   "venue": "Proceedings of the IEEE",
+   "entry_type": "article",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.1109/PROC.1975.9939"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 2",
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4"
+   ],
+   "verification_status": "partial text read",
+   "verified_fields": "title; authors; journal; volume; issue; pages; year; DOI",
+   "source_checked": "Crossref (a02a; r01 re-check 4 Dec 2026); MIT-hosted HTML Section I (a02a)",
+   "issues": "Only Section I read; not archived",
+   "matrix_source_status": null,
+   "matrix_read_depth": null,
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "hardy1988confused",
+   "title": "The Confused Deputy",
+   "authors": [
+    {
+     "name": "Hardy, Norm"
+    }
+   ],
+   "year": 1988,
+   "venue": "ACM SIGOPS Operating Systems Review",
+   "entry_type": "article",
+   "abstract": null,
+   "externalIds": {
+    "DOI": "10.1145/54289.871709"
+   },
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 2",
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4"
+   ],
+   "verification_status": "metadata only (full text not read)",
+   "verified_fields": "title; author; journal; volume; issue; pages; year; DOI",
+   "source_checked": "Crossref (a02a; r01 re-check 4 Dec 2026)",
+   "issues": "Full text inaccessible (ACM DL 403; author site TLS error)",
+   "matrix_source_status": null,
+   "matrix_read_depth": null,
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": null,
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "paperId": null,
+   "bibtex_key": "miller2003capability",
+   "title": "Capability Myths Demolished",
+   "authors": [
+    {
+     "name": "Miller, Mark S."
+    },
+    {
+     "name": "Yee, Ka-Ping"
+    },
+    {
+     "name": "Shapiro, Jonathan"
+    }
+   ],
+   "year": 2003,
+   "venue": null,
+   "entry_type": "misc",
+   "abstract": null,
+   "externalIds": {},
+   "verified_via": "manual: research_phase2/01_literature/citation_verification.csv (r01, a02a-c)",
+   "match_score": null,
+   "discovered_for": [
+    "PROFESSOR_FEEDBACK_MATRIX item 2",
+    "PROFESSOR_FEEDBACK_MATRIX item 3",
+    "PROFESSOR_FEEDBACK_MATRIX item 4"
+   ],
+   "verification_status": "full text read",
+   "verified_fields": "title; authors; year",
+   "source_checked": "PDF p.1 of a course-mirror copy (a02a)",
+   "issues": "Report number SRL2003-02 and issuer UNVERIFIED. Bib URL (papers.agoric.com) answered HEAD 403 to a02a. Scratch copy sha256 b6a3e04e60d7ef08d32900143f8e93acbdcb62e2b63160b604591d7a021f7f42, not archived",
+   "matrix_source_status": null,
+   "matrix_read_depth": null,
+   "local_pdf": "none",
+   "pdf_sha256": null,
+   "source_url": "https://papers.agoric.com/assets/pdf/papers/capability-myths-demolished.pdf",
+   "venue_checked_by": "TEAM",
+   "phase1_ref": null,
+   "prof_feedback_items": [
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "min_cite_paper_count": 63,
+ "min_cite_paper_count_status": "advisory only (PaperOrchestra benchmark convention; schemas.md §12.3)",
+ "n_total": 70,
+ "n_collisions_merged": 0
+}

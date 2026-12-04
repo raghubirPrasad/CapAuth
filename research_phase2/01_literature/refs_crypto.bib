@@ -1,0 +1,170 @@
+% Internal research notes prepared with AI assistance for the CapAuth team. Not report text; do not paste into the submission.
+% Agent a02c-lit-crypto, 4 Dec 2026. Every DOI below was resolved against api.crossref.org on 4 Dec 2026.
+% The "verified" field says what was checked and where. Fields that could not be verified are left out.
+% Full text read: diazsanchez2026zerotrust, diazsanchez2025dnssec, krawczyk2000chameleon, derler2019pch.
+% Metadata/abstract only: everything else (see status in matrix_crypto.csv).
+
+% ---------------------------------------------------------------- anchor papers (Phase I / papers/02)
+
+@article{diazsanchez2026zerotrust,
+  author   = {D{\'\i}az-S{\'a}nchez, Daniel and Almenarez-Mendoza, Florina and Campo-V{\'a}zquez, Celeste and Garc{\'\i}a-Rubio, Carlos},
+  title    = {Zero-trust token authorization with trapdoor hashes for scalable distributed firewalls},
+  journal  = {Future Generation Computer Systems},
+  volume   = {176},
+  pages    = {108227},
+  year     = {2026},
+  doi      = {10.1016/j.future.2025.108227},
+  note     = {Article 108227; available online 31 Oct 2025; open access CC BY 4.0},
+  verified = {Crossref; PDF p.1 (phase 1 data/New reports/, sha256 73a210db...); Phase I tex l.311}
+}
+
+@article{diazsanchez2025dnssec,
+  author   = {Diaz-Sanchez, Daniel and Almenarez, Florina and Campo, Celeste and Garc{\'\i}a-Rubio, Carlos and Sherratt, Simon},
+  title    = {Beyond {PKI}: A {DNSSEC} Delegation Approach for Scalable Dynamic Credential Management in {IoT}},
+  journal  = {IEEE Internet of Things Journal},
+  volume   = {12},
+  number   = {21},
+  pages    = {45663--45679},
+  year     = {2025},
+  doi      = {10.1109/JIOT.2025.3600371},
+  verified = {Crossref (title, authors, DOI; record still shows early-access pagination); volume/issue/pages from the CentAUR cover page of phase 1 data/papers/02 (PDF p.1). Check IEEE Xplore before final use}
+}
+
+% ---------------------------------------------------------------- chameleon hashes: foundations
+
+@inproceedings{krawczyk2000chameleon,
+  author    = {Krawczyk, Hugo and Rabin, Tal},
+  title     = {Chameleon Signatures},
+  booktitle = {Proceedings of the Network and Distributed System Security Symposium ({NDSS} 2000)},
+  year      = {2000},
+  url       = {https://www.ndss-symposium.org/ndss2000/chameleon-signatures/},
+  verified  = {NDSS 2000 accepted-papers page and paper page; PDF downloaded (research_phase2/01_literature/papers/2000_Krawczyk_ChameleonSignatures.pdf, sha256 c7cc2dfd...); no DOI}
+}
+
+@misc{krawczyk1998chameleonhashing,
+  author        = {Krawczyk, Hugo and Rabin, Tal},
+  title         = {Chameleon Hashing and Signatures},
+  howpublished  = {Cryptology ePrint Archive, Paper 1998/010},
+  year          = {1998},
+  url           = {https://eprint.iacr.org/1998/010},
+  note          = {Version cited by [1] (ref [34]) and the DNSSEC paper (ref [47])},
+  verified      = {ePrint abstract page (received 1998-03-17)}
+}
+
+@inproceedings{ateniese2004keyexposure,
+  author    = {Ateniese, Giuseppe and de Medeiros, Breno},
+  title     = {On the Key Exposure Problem in Chameleon Hashes},
+  booktitle = {Security in Communication Networks ({SCN} 2004)},
+  editor    = {Blundo, C. and Cimato, S.},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  pages     = {165--179},
+  year      = {2005},
+  doi       = {10.1007/978-3-540-30598-9_12},
+  note      = {Full version: Cryptology ePrint Archive, Paper 2004/243},
+  verified  = {Crossref (title, authors, pages, year 2005); editors as printed in [1] ref [36]; ePrint 2004/243 abstract page. LNCS volume (3352 per web search) not verified. FULL TEXT NOT READ}
+}
+
+@inproceedings{ateniese2004idchameleon,
+  author    = {Ateniese, Giuseppe and de Medeiros, Breno},
+  title     = {Identity-Based Chameleon Hash and Applications},
+  booktitle = {Financial Cryptography ({FC} 2004)},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  pages     = {164--180},
+  year      = {2004},
+  doi       = {10.1007/978-3-540-27809-2_19},
+  verified  = {Crossref only}
+}
+
+@inproceedings{chen2004keyexposure,
+  author    = {Chen, Xiaofeng and Zhang, Fangguo and Kim, Kwangjo},
+  title     = {Chameleon Hashing Without Key Exposure},
+  booktitle = {Information Security ({ISC} 2004)},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  pages     = {87--98},
+  year      = {2004},
+  doi       = {10.1007/978-3-540-30144-8_8},
+  verified  = {Crossref; ePrint 2004/038 abstract page}
+}
+
+@misc{chen2009kefdl,
+  author       = {Chen, Xiaofeng and Zhang, Fangguo and Tian, Haibo and Wei, Baodian and Kim, Kwangjo},
+  title        = {Key-Exposure Free Chameleon Hashing and Signatures Based on Discrete Logarithm Systems},
+  howpublished = {Cryptology ePrint Archive, Paper 2009/035},
+  year         = {2009},
+  url          = {https://eprint.iacr.org/2009/035},
+  verified     = {ePrint abstract page (received 2009-01-24, last revised 2009-08-13; venue listed as unknown)}
+}
+
+@inproceedings{camenisch2017chet,
+  author    = {Camenisch, Jan and Derler, David and Krenn, Stephan and P{\"o}hls, Henrich C. and Samelin, Kai and Slamanig, Daniel},
+  title     = {Chameleon-Hashes with Ephemeral Trapdoors},
+  booktitle = {Public-Key Cryptography -- {PKC} 2017},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  pages     = {152--182},
+  year      = {2017},
+  doi       = {10.1007/978-3-662-54388-7_6},
+  note      = {Full version: Cryptology ePrint Archive, Paper 2017/011},
+  verified  = {Crossref; ePrint 2017/011 abstract page; [1] ref [37]}
+}
+
+% ---------------------------------------------------------------- applications and security notions
+
+@inproceedings{ateniese2005sanitizable,
+  author    = {Ateniese, Giuseppe and Chou, Daniel H. and de Medeiros, Breno and Tsudik, Gene},
+  title     = {Sanitizable Signatures},
+  booktitle = {Computer Security -- {ESORICS} 2005},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {3679},
+  publisher = {Springer},
+  pages     = {159--177},
+  year      = {2005},
+  doi       = {10.1007/11555827_10},
+  verified  = {Crossref; volume from Derler et al. 2019 reference [4] (p.12)}
+}
+
+@inproceedings{klonowski2006extsanitizable,
+  author    = {Klonowski, Marek and Lauks, Anna},
+  title     = {Extended Sanitizable Signatures},
+  booktitle = {Information Security and Cryptology -- {ICISC} 2006},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  pages     = {343--355},
+  year      = {2006},
+  doi       = {10.1007/11927587_28},
+  verified  = {Crossref only}
+}
+
+@inproceedings{ateniese2017redactable,
+  author    = {Ateniese, Giuseppe and Magri, Bernardo and Venturi, Daniele and Andrade, Ewerton},
+  title     = {Redactable Blockchain -- or -- Rewriting History in {Bitcoin} and Friends},
+  booktitle = {2017 {IEEE} European Symposium on Security and Privacy ({EuroS\&P})},
+  pages     = {111--126},
+  year      = {2017},
+  doi       = {10.1109/EuroSP.2017.37},
+  note      = {Full version: Cryptology ePrint Archive, Paper 2016/757},
+  verified  = {Crossref; ePrint 2016/757 abstract page}
+}
+
+@inproceedings{derler2019pch,
+  author    = {Derler, David and Samelin, Kai and Slamanig, Daniel and Striecks, Christoph},
+  title     = {Fine-Grained and Controlled Rewriting in Blockchains: Chameleon-Hashing Gone Attribute-Based},
+  booktitle = {Proceedings of the Network and Distributed System Security Symposium ({NDSS} 2019)},
+  year      = {2019},
+  doi       = {10.14722/ndss.2019.23066},
+  verified  = {Crossref; PDF downloaded from ndss-symposium.org (research_phase2/01_literature/papers/2019_Derler_PolicyBasedChameleonHash.pdf, sha256 2beb7d12...)}
+}
+
+@misc{mukta2023vctp,
+  author        = {Mukta, Rahma and Teh, Rue C. and Paik, Hye-young and Lu, Qinghua and Kanhere, Salil S.},
+  title         = {{VCTP}: A Verifiable Credential-based Trust Propagation Protocol for Personal Issuers in Self-Sovereign Identity Platforms},
+  year          = {2023},
+  eprint        = {2308.01539},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2308.01539},
+  verified      = {arXiv abstract page (v1 3 Aug 2023; no venue listed)}
+}

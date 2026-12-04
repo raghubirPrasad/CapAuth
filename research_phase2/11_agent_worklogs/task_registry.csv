@@ -1,0 +1,43 @@
+id,round,title,role,depends_on,status,needs_human,output_paths
+R1-a01,1,Context: course requirements; Phase I reconstruction; contradictions,context agent,,done,no,research_phase2/00_context/*; research_phase2/11_agent_worklogs/agent_outputs/a01-context.md
+R1-a02a,1,Literature: standards (Macaroons; Biscuit; UCAN; RFC 6749/7009/7800/8032/8693/8949/9396/9449; SPIFFE; classics),literature agent,,done,no,research_phase2/01_literature/paper_notes/*; refs_standards.bib; matrix_standards.csv
+R1-a02b,1,Literature: LLM-agent defenses and benchmarks (AgentCap; CaMeL; Progent; IsolateGPT; AgentDojo; InjecAgent; IETF drafts),literature agent,,done,no,research_phase2/01_literature/paper_notes/*; refs_agents.bib; matrix_agents.csv; closest_work_agents.md
+R1-a02c,1,Literature: chameleon-hash crypto sources and Phase I reference classification,literature agent,,partial,yes,research_phase2/01_literature/chameleon_equations_from_sources.md; phase1_reference_classification.md; refs_crypto.bib (AdM full text inaccessible)
+R1-a03,1,Crypto audit (read-only),crypto auditor,,done,no,research_phase2/02_architecture/cryptographic_design.md; 04_testing/security_review/crypto_findings.md
+R1-a05,1,Security review: architecture; threat model; invariants; findings,security agent,,done,no,research_phase2/02_architecture/*; 04_testing/security_review/round1_findings.md
+R1-a06,1,Full test suite at HEAD; test plan; conformance matrix; gate provenance,test agent,,done,no,research_phase2/04_testing/*
+R1-a07,1,Standard benchmark design (AgentDojo vs InjecAgent),eval agent,,done,no,research_phase2/06_standard_benchmarks/*
+R1-a08,1,Results inventory; historical vs current; metric definitions; coverage,results agent,,done,no,research_phase2/05_experiments/*
+R1-a10,1,Mathematical formulation; notation; equation-code mapping,math agent,,done,no,research_phase2/03_mathematics/*
+R1-a12,1,PaperOrchestra analysis and Phase I style reference,paper agent,,done,no,research_phase2/08_paper_orchestra/*; research_phase2/09_paper/style_reference.md
+R2-r03,2,Project status; decisions; limitations; plan; registry; handover; README,planning agent,R1-a01;R1-a02a;R1-a02b;R1-a02c;R1-a03;R1-a05;R1-a06;R1-a07;R1-a08;R1-a10;R1-a12,done,no,research_phase2/PROJECT_STATUS.md; DECISIONS.md; LIMITATIONS.md; README.md; 11_agent_worklogs/orchestration_plan.md; task_registry.csv; session_handover.md
+R2-r05,2,Resolve the Round 2 independent review (24 issues),revision agent,R2-r03,done,no,research_phase2/11_agent_worklogs/review_rounds/round2_resolution.md; DECISIONS.md D18-D20; PROJECT_STATUS.md; orchestration_plan.md
+R3-01,3,Team answers D01-D08,team,R2-r03,pending,yes,research_phase2/DECISIONS.md (Team answer lines)
+R3-02,3,SPEC/PRD wording patch proposal (D08 rows 1-11),doc-proposal agent,R2-r03,pending,no,research_phase2/07_proposals/spec_prd_patch.md
+R3-03,3,Test-only additions as ready-to-apply text (D05),test agent,R2-r03,pending,no,research_phase2/07_proposals/proposed_tests.md
+R3-04,3,Presentation Q&A evidence sheet (pointers only),Q&A agent,R2-r03,pending,no,research_phase2/10_presentation/qa_evidence.md
+R3-05,3,Number sheet from run 20261129-1310-e6b0d11 (incl. D14 utility-under-attack and E7 rows),results agent,R2-r03,pending,no,research_phase2/05_experiments/number_sheet.csv
+R4-01,4,Apply approved doc patch to docs/ (after the tag; doc-only),team member,R3-01;R3-02;R4-05,pending,yes,docs/SPEC.md; docs/PRD.md; docs/DECISIONS.md
+R4-02,4,Apply approved tests to tests/ (freeze path only if already approved; else after the tag),team member,R3-01;R3-03,pending,yes,tests/unit/*
+R4-03,4,Settle research_phase2 in git (D07),team member,R3-01,pending,yes,.git/info/exclude or commit
+R4-04,4,ponytail-debt and README debt list; ponytail-review of b2ddac6 (or re-audit) before the tag,team member,R3-01,pending,yes,README.md
+R4-05,4,Release: pre-checks (demo stopped; port 8701 free; AC power); gate 5 on freeze commit (deletes G*.ok first; rollback git checkout -- gates/); make all; tag v1.0,release lead,R3-01;R4-03;R4-04,pending,yes,gates/G*.ok; results/<v1.0 run>/; tag v1.0
+R4-06,4,Archive pinned runs and v1.0 run to team storage,team member,R4-05,pending,yes,team shared folder
+T-01,5,Report sections written from scratch by named members,team,R3-01,pending,yes,team .tex on Overleaf
+T-02,6,Slides,team,T-01;R4-05,pending,yes,slide deck
+T-03,6,Rehearsal incl. demo dry run,team,T-02,pending,yes,rehearsal notes
+R5-01,5,Survey evidence pack (professor item 4) plus one targeted G1 search with recorded queries,literature agent,R3-01,pending,no,research_phase2/01_literature/survey_evidence_pack.md
+R5-02,5,Delta table vs OAuth/RFC 8693/DPoP/Macaroons/AgentCap/AAT,literature agent,R2-r03,pending,no,research_phase2/01_literature/delta_table.md
+R5-03,5,Design artefacts evidence (messages; key management),architecture agent,R2-r03,pending,no,research_phase2/02_architecture/design_artifacts_evidence.md
+R5-04,5,Phase I correction checklist,paper agent,R2-r03,pending,no,research_phase2/09_paper/phase1_fix_checklist.md
+R5-05,5,Number sheet re-pointed to v1.0 run; diff vs 1310,results agent,R3-05;R4-05,pending,no,research_phase2/05_experiments/number_sheet.csv; research_phase2/05_experiments/v1_vs_1310_diff.md
+R6-01,6,Deterministic paper checks (stdlib; no LLM) incl. verbatim research_phase2 strings (D20),tooling agent,R5-05;R3-01,pending,yes,research_phase2/08_paper_orchestra/checks/ (location per D13)
+R6-02,6,Limitations-to-section map,paper agent,R3-01,pending,no,research_phase2/09_paper/limitations_map.md
+R6-03,6,Go/no-go on optional R7 items,team,R3-01,pending,yes,research_phase2/DECISIONS.md
+R7-01,7,OPTIONAL step-up confirmation extension on a branch,broker engineer + team,R6-03,optional,yes,branch; research_phase2/07_proposals/step_up_spec_proposal.md
+R7-02,7,OPTIONAL AgentDojo Tier S in a separate worktree,eval engineer + team,R6-03,optional,yes,worktree results; research_phase2/06_standard_benchmarks/run_notes.md
+R7-03,7,OPTIONAL replay-only resource-qualified bearer C3+ on a branch (D18-b),eval engineer + team,R6-03,optional,yes,branch; research_phase2/07_proposals/c3plus_spec_proposal.md
+R7-04,7,OPTIONAL LLM-free AgentDojo ground-truth replay through C3/C4 policies (D09-E),eval engineer + team,R6-03,optional,yes,worktree results; research_phase2/06_standard_benchmarks/gt_replay_notes.md
+R8-01,8,Consistency audit of the team draft,audit agent,R5-05;R6-01,pending,no,research_phase2/09_paper/consistency_report.md
+R8-02,8,CONTRIBUTIONS.md entries and owners,team member,R3-01,pending,yes,CONTRIBUTIONS.md
+R8-03,8,Post-presentation hardening plan with re-record costs,security agent,R2-r03,pending,no,research_phase2/04_testing/security_review/hardening_plan.md
