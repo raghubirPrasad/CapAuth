@@ -1,9 +1,9 @@
 {
  "gate": 2,
- "time": "2026-12-04T11:26:34+0400",
- "commit": "83c58b1ffff242da0a4ba31b4fef26b30287b602",
- "src_sha256": "fc7aca2a64b9d003bd881e12e4f022f55b36b731cecde36740a01509965db623",
+ "time": "2026-12-09T18:27:07+0400",
+ "commit": "6ce329384c537d3d977da57eb6b18a4bfccad248",
+ "src_sha256": "38377dc30262683db959449c7b169341542f310926e3788d0451630bd2e35ed9",
  "evidence": {
-  "pytest": "1110 passed, 2 skipped, 1 warning in 328.45s (0:05:28)"
+  "pytest": "1155 passed, 2 skipped, 1 warning in 569.19s (0:09:29)"
  }
 }
