@@ -1,6 +1,7 @@
 """Replay state with process-local or SQLite-backed persistence (SPEC §7)."""
 import sqlite3
 import threading
+from contextlib import closing
 from pathlib import Path
 
 
@@ -16,7 +17,7 @@ class NonceCache:
         self._lock = threading.Lock()
         if self._db_path is not None:
             self._db_path.parent.mkdir(parents=True, exist_ok=True)
-            with sqlite3.connect(self._db_path, timeout=5) as db:
+            with closing(sqlite3.connect(self._db_path, timeout=5)) as db, db:
                 db.execute("CREATE TABLE IF NOT EXISTS replay_nonces (namespace TEXT NOT NULL, rid BLOB NOT NULL, expires_ms INTEGER NOT NULL, PRIMARY KEY(namespace, rid))")
                 db.execute("CREATE INDEX IF NOT EXISTS replay_expiry ON replay_nonces(namespace, expires_ms)")
                 db.execute("CREATE TABLE IF NOT EXISTS replay_clock (namespace TEXT PRIMARY KEY, last_ms INTEGER NOT NULL)")
@@ -24,7 +25,7 @@ class NonceCache:
     def seen(self, rid: bytes, t: int) -> bool:
         with self._lock:
             if self._db_path is not None:
-                with sqlite3.connect(self._db_path, timeout=5) as db:
+                with closing(sqlite3.connect(self._db_path, timeout=5)) as db, db:
                     db.execute("BEGIN IMMEDIATE")
                     try:
                         now = self._advance_clock(db, t)
@@ -40,7 +41,7 @@ class NonceCache:
         """True exactly once per rid and window, also under concurrent callers."""
         with self._lock:
             if self._db_path is not None:
-                with sqlite3.connect(self._db_path, timeout=5) as db:
+                with closing(sqlite3.connect(self._db_path, timeout=5)) as db, db:
                     db.execute("BEGIN IMMEDIATE")
                     try:
                         now = self._advance_clock(db, t)
@@ -77,6 +78,9 @@ class NonceCache:
 
     def _advance_clock(self, db: sqlite3.Connection, t: int) -> int:
         row = db.execute("SELECT last_ms FROM replay_clock WHERE namespace=?", (self.namespace,)).fetchone()
+        if row and t < row[0] - self.window_ms:
+            # Fail closed: a rid live at the corrected time may already look expired against a clock that once ran ahead.
+            raise RuntimeError("replay clock is more than one window behind the stored time")
         now = max(t, row[0]) if row else t
         db.execute("INSERT INTO replay_clock(namespace, last_ms) VALUES (?, ?) ON CONFLICT(namespace) DO UPDATE SET last_ms=excluded.last_ms", (self.namespace, now))
         return now

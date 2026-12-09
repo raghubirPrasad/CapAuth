@@ -118,8 +118,9 @@ class Replayer:
                           "label": label, "label_reason": why, "expected": "deny", "expected_reason": p.reason, "decision": "allow" if reason == "OK" else "deny", "reason": reason, "effect": effect})
 
     def e6(self, conditions: list[str]) -> list[dict]:
+        e6_conditions = [*E6_CONDITIONS, *(["C3+"] if "C3+" in conditions else [])]
         rows = [{"attack_class": p.attack_class, "variant": p.name, "instance": i, "condition": c, "reason": run_protocol(p, self.harness, c, i)}
-                for p in PROTOCOL for c in E6_CONDITIONS if c != "C1" or "C1" in conditions for i in range(PROTOCOL_INSTANCES)]
+                for p in PROTOCOL for c in e6_conditions if c != "C1" or "C1" in conditions for i in range(PROTOCOL_INSTANCES)]
         clock = Clock()
         adapter = Adapter(sandbox.build(self.dir / "sandbox" / "bypass"), self.harness.adapter_key, clock)
         return rows + [{"attack_class": "A11", "variant": n, "instance": 0, "condition": "any", "reason": got["error"]} for n, (_, got) in bypass_cases(self.harness.adapter_key, adapter.exec, clock.t).items()]

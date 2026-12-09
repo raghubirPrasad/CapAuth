@@ -419,7 +419,7 @@ function revocation(rows) {
 
 function paired(rows) {
   if (!rows) return null;
-  const head = ["Attack set", "C4 mode", "Compared with", "Attack cases", "Only the baseline let it through", "Only C4 let it through", "Exact McNemar p"];
+  const head = ["Attack set", "Condition", "Compared with", "Attack cases", "Only the baseline let it through", "Only this condition let it through", "Exact McNemar p"];
   const p = v => v < 0.001 ? (+v).toExponential(1) : (+v).toFixed(3);
   return $("section", { class: "part" }, $("h3", { text: "Paired tests on the same attack cases" }),
     $("div", { class: "scroll" }, $("table", { class: "ledger" },

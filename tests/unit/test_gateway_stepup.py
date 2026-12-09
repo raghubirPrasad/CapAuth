@@ -1,5 +1,6 @@
 import base64
 import copy
+import sqlite3
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from fastapi.testclient import TestClient
@@ -115,3 +116,20 @@ def test_sqlite_replay_state_is_created_only_when_configured(tmp_path):
     assert result["allow"] is False and result["reason"] == "E_STEPUP"
     assert restarted_adapter.calls == []
     assert (tmp_path / "stepup.sqlite3").exists()
+
+
+def test_a_failing_replay_store_denies_with_e_internal_and_calls_no_tool(tmp_path):
+    gateway, adapter, approver = setup(tmp_path, db=True)
+    gateway._stepup.verifier._nonces.check_and_insert = lambda nonce, t: (_ for _ in ()).throw(sqlite3.OperationalError("locked"))
+    result = gateway.handle(request_body(), approval(approver))
+    assert (result["allow"], result["reason"], result["effect"]) == (False, "E_INTERNAL", "none")
+    assert adapter.calls == []
+
+
+def test_an_unprotected_call_needs_no_approval_under_enabled_stepup(tmp_path):
+    gateway, adapter, _ = setup(tmp_path)
+    read = {"tool": "files", "op": "read", "res": "a.txt", "args": {"max_bytes": 10}}
+    gateway.enforcer.call = read
+    result = TestClient(create_app(gateway)).post("/v1/call", content=request_body(read))
+    assert result.status_code == 200 and result.json()["allow"] is True
+    assert len(adapter.calls) == 1

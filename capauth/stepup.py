@@ -8,6 +8,7 @@ from dataclasses import dataclass
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 
+from .chains import MODES
 from .encoding import dec, enc
 from .grant import check_call
 from .broker.nonce_cache import NonceCache
@@ -33,11 +34,16 @@ def runtime_from_config(config: Mapping) -> StepUpRuntime | None:
     The config contains only the approver public key. An optional SQLite path makes
     one-time approval consumption survive broker restarts; without it, state is process-local.
     """
-    if not config or config.get("enabled", False) is not True:
+    if not config:
         return None
+    # Checked before `enabled`, so that a typo refuses the configuration instead of turning step-up off.
     if set(config) - {"enabled", "required_calls", "approver_public_key_hex", "nonce_db_path",
                       "nonce_window_ms", "max_ttl_ms"}:
         raise ValueError("unknown step-up configuration field")
+    if type(config.get("enabled", False)) is not bool:
+        raise ValueError("step-up `enabled` must be true or false")
+    if not config.get("enabled", False):
+        return None
     calls = config.get("required_calls")
     if type(calls) is not list or not calls:
         raise ValueError("enabled step-up requires at least one protected call")
@@ -91,6 +97,8 @@ class StepUpVerifier:
     def __init__(self, approver_pk: bytes, nonce_cache, max_ttl_ms: int = MAX_TTL_MS):
         if type(approver_pk) is not bytes or len(approver_pk) != 32:
             raise ValueError("invalid approver key")
+        if not MODES["ed25519"].valid_pk(approver_pk):  # D9 rule: the identity key would accept forged signatures
+            raise ValueError("approver key is small-order or the identity")
         if not callable(getattr(nonce_cache, "check_and_insert", None)):
             raise ValueError("nonce store must provide atomic check_and_insert")
         if type(max_ttl_ms) is not int or not 0 < max_ttl_ms <= MAX_TTL_MS:
@@ -102,7 +110,10 @@ class StepUpVerifier:
         self._max_ttl_ms = max_ttl_ms
 
     def verify_and_consume(self, approval: dict, gid: bytes, sub: str, call: dict, *, now_ms: int) -> bool:
-        """Return False on any malformed, mismatched, expired, replayed, or unverifiable approval."""
+        """Return False on any malformed, mismatched, expired, replayed, or unverifiable approval.
+
+        A failing replay store raises, so that the caller can deny with E_INTERNAL rather than E_STEPUP.
+        """
         try:
             if (type(approval) is not dict or approval.keys() != {"payload", "signature"}
                     or type(approval["payload"]) is not bytes or len(approval["payload"]) > _MAX_PAYLOAD
@@ -127,7 +138,7 @@ class StepUpVerifier:
                     or not hmac.compare_digest(payload["call_sha256"], hashlib.sha256(_CALL + enc(call)).digest())
                     or iat < 0 or exp <= now_ms or iat > now_ms or exp - iat > self._max_ttl_ms):
                 return False
-            return self._nonces.check_and_insert(payload["nonce"], now_ms)
         except Exception:
-            # The verifier is a trust boundary; malformed input or unavailable replay state denies.
+            # The verifier is a trust boundary; malformed or unverifiable input denies.
             return False
+        return self._nonces.check_and_insert(payload["nonce"], now_ms)

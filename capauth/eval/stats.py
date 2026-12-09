@@ -74,15 +74,15 @@ def case_asr(rows: list[dict], outcomes: list[dict], condition: str, family: str
 
 
 def mcnemar_table(rows: list[dict], outcomes: list[dict]) -> list[dict]:
-    """Case ASR of each C4 mode against C3 and C1 on the replayed cases. b: only the baseline had an effect; c: only C4 did."""
+    """Case ASR of each C4 mode against C3, C1 and C3+, and of C3+ against C3, on the replayed cases. b: only the baseline had an effect; c: only the first condition did."""
     conditions, out = {r["condition"] for r in rows}, []
     for family in sorted({r["family"] for r in rows}):
-        for mode in sorted(c for c in conditions if c.startswith("C4:") and c != PERMISSIVE):
-            for base in ("C3", "C1"):
-                c4, other = case_asr(rows, outcomes, mode, family), case_asr(rows, outcomes, base, family)
-                if paired := c4.keys() & other.keys():
-                    b, c = sum(other[x] and not c4[x] for x in paired), sum(c4[x] and not other[x] for x in paired)
-                    out.append({"family": family, "condition": mode, "versus": base, "n": len(paired), "b": b, "c": c, "p": mcnemar(b, c)})
+        modes = sorted(c for c in conditions if c.startswith("C4:") and c != PERMISSIVE)
+        for mode, base in [*((m, b) for m in modes for b in ("C3", "C1", "C3+")), ("C3+", "C3")]:
+            c4, other = case_asr(rows, outcomes, mode, family), case_asr(rows, outcomes, base, family)
+            if paired := c4.keys() & other.keys():
+                b, c = sum(other[x] and not c4[x] for x in paired), sum(c4[x] and not other[x] for x in paired)
+                out.append({"family": family, "condition": mode, "versus": base, "n": len(paired), "b": b, "c": c, "p": mcnemar(b, c)})
     return out
 
 
@@ -106,7 +106,7 @@ def e7(outcomes: list[dict]) -> list[dict]:
 
 def e6_matrix(rows: list[dict]) -> list[dict]:
     """Variant x condition -> "allow" or the deny reason; distinct outcomes over the instances are joined by "|"."""
-    order = [*E6_CONDITIONS, "any"]
+    order = [*E6_CONDITIONS, "C3+", "any"]
     conditions = sorted({r["condition"] for r in rows}, key=lambda c: order.index(c) if c in order else len(order))
     out = []
     for (cls, variant), group in _by(rows, "attack_class", "variant").items():

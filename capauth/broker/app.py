@@ -34,15 +34,17 @@ class Gateway:
                     d.reason = "E_STEPUP"
                 elif (d.call["tool"], d.call["op"]) in self._stepup.required_calls:
                     try:
-                        req = dec(data)
-                        chain = req["chain"]
-                        leaf = chain[-1]["g"] if chain else None
-                        valid = (leaf is not None and self._stepup.verifier.verify_and_consume(
-                            stepup_approval, leaf["gid"], leaf["sub"], d.call, now_ms=t))
+                        leaf = dec(data)["chain"][-1]["g"]
                     except Exception:
-                        valid = False
-                    if not valid:
-                        d.reason = "E_STEPUP"
+                        leaf = None  # no leaf grant to bind an approval to
+                    try:
+                        valid = leaf is not None and self._stepup.verifier.verify_and_consume(
+                            stepup_approval, leaf["gid"], leaf["sub"], d.call, now_ms=t)
+                    except Exception:  # replay store failure: fail closed, and do not report it as a bad approval
+                        d.reason = "E_INTERNAL"
+                    else:
+                        if not valid:
+                            d.reason = "E_STEPUP"
             if d.allow:
                 try:
                     result = self._adapter.exec(*sign(self._key, d.call, self._clock()))  # a C1 judge may have taken longer than the MAC lives

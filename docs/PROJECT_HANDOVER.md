@@ -4,9 +4,9 @@
 
 **Repository:** `raghubirPrasad/CapAuth`
 
-**Working branch:** `phase2-final-extensions`
+**Working branch:** `phase2-final-extensions`; integrated on 9 Dec on `phase2-integration` (see "Integration, 9 Dec" below)
 
-The current local and remote tag list contains `prerun-freeze`; it does not contain a `v1.0` tag. Historical release-preparation entries should not be read as confirmation that such a tag was published.
+There is no `v1.0` release and no `v1.0` tag; the only tag, locally and on `origin`, is `prerun-freeze`. The run of record is `results/20261129-1310-e6b0d11` (source hash `fc7aca2a`, the same as the 4 Dec freeze commit `d70c65d`). `v1.0` waits for a full `make all` on mains power with Low Power Mode off; the 4 Dec attempt ran on battery in Low Power Mode and has replay tables only.
 
 **Base snapshot:** `d70c65df8b23eb9f607ba7734ca102a69423f975` (`origin/main` before this extension sync)
 
@@ -16,20 +16,29 @@ This is the single Git-tracked continuation page for the current CapAuth Phase I
 
 The branch contains three implementation extensions and a pinned offline benchmark adapter, developed after the frozen historical evaluation:
 
-1. **Resource-qualified C3+ baseline:** an HMAC-authenticated bearer comparator whose policy can be locally narrowed by trusted configuration and whose tool, operation, resource, and typed arguments are checked. It is a controlled comparator, not a complete RFC 8693 implementation.
+1. **Resource-qualified C3+ baseline:** an HMAC-authenticated bearer comparator whose tool, operation, resource, and typed arguments are checked, and whose delegation is a narrower token re-issued by the key holder. It is a controlled comparator, not a complete RFC 8693 implementation.
 2. **Step-up authorization:** optional Ed25519 approval for configured high-impact calls. The signed approval binds the exact call (including resource and arguments), leaf grant ID, principal, expiry, and one-use nonce. The signing key belongs outside the agent and broker; the prototype provides no user-consent interface.
-3. **Persistent replay state:** `NonceCache` can use SQLite for atomic nonce consumption that survives a process restart. In-memory operation remains the default. This is not a distributed or multi-host coordination guarantee.
-4. **AgentDojo offline adapter:** a pinned banking-task fixture replays a small set of ground-truth calls through the authorization conditions. It was run in a separate local environment; that adapter/reproducer is not included in this Git snapshot. It does not run an LLM in a closed loop and is not the official AgentDojo attack-success benchmark.
+3. **Persistent replay state:** `NonceCache` can use SQLite for atomic nonce consumption that survives a process restart (broker: `CapabilityBroker(nonce_db_path=...)`; adapter: `PersistentAdapter` in `capauth/adapter_persistence.py`; step-up: `nonce_db_path` in its config). In-memory operation remains the default, and no CLI command or `config.yaml` key turns it on. This is not a distributed or multi-host coordination guarantee.
+4. **AgentDojo offline adapter: not in git.** The adapter and its reproducer are not in this repository, so the AgentDojo numbers cannot be reproduced from it. They come from a separate local environment, where a pinned banking-task fixture replayed a few ground-truth calls through the conditions. It does not run an LLM in a closed loop and is not the official AgentDojo attack-success benchmark.
 
-The implementation entry points are `capauth/enforcers/c3plus.py`, `capauth/stepup.py`, `capauth/broker/app.py`, `capauth/broker/nonce_cache.py`, `capauth/enforcers/c4_capability.py`, and `capauth/tools/adapter_app.py`. Detailed flow and trust assumptions are in [`ARCHITECTURE.md`](ARCHITECTURE.md); numerical outcomes and provenance are in [`VERIFIED_RESULTS.md`](VERIFIED_RESULTS.md).
+The implementation entry points are `capauth/enforcers/c3plus.py`, `capauth/stepup.py`, `capauth/broker/app.py`, `capauth/broker/nonce_cache.py`, `capauth/enforcers/c4_capability.py`, and `capauth/adapter_persistence.py`. `capauth/tools/adapter_app.py` is byte-identical to `main`. Detailed flow and trust assumptions are in [`ARCHITECTURE.md`](ARCHITECTURE.md); numerical outcomes and provenance are in [`VERIFIED_RESULTS.md`](VERIFIED_RESULTS.md).
 
 ## Evidence and authorship boundaries
 
 - The E1–E7 run `20261129-1310-e6b0d11` is frozen historical evidence from source commit `e6b0d11b7e5a547f1843b7bbdb8a642cde69aee3`. It was not rerun or changed by the extension work.
 - The C3+ and AgentDojo values are small deterministic fixtures. Step-up and persistent replay findings are scripted/local regression evidence, not user studies or multi-host deployment measurements.
 - The previous engineering worklog records a focused test command with **83 passed and one existing deprecation warning**. Tests were not rerun for this documentation and GitHub sync task.
-- The course requires the team to author and verify report prose and individual contributions. The repository's canonical submission source remains `research_phase2/09_paper/overleaf/main.tex` (local research workspace); do not treat generated text as team-authored.
+- The course requires the team to author and verify report prose and individual contributions. The canonical manuscript is the team's Overleaf project; its skeleton `research_phase2/09_paper/overleaf/main.tex` is on branch `research-phase2-notes` and in git-excluded local folders, not on this branch. Do not treat generated text as team-authored.
 - `docs/educational-reference/CapAuth_IEEE_Illustrative_Overleaf.zip` is a separately disclosed AI-generated educational example. It is not submission material.
+
+## Integration, 9 Dec
+
+- Branch `phase2-integration`, from `origin/phase2-final-extensions` (`0a7e649`).
+- The adapter's SQLite option moved out of `capauth/tools/adapter_app.py` into `capauth/adapter_persistence.py`. The recording hash `record.CODE_SHA` is back at `dd4828b5…` (the value on `main` and in the pinned recordings), so the archived recordings still replay (`docs/DECISIONS.md` item 56).
+- C3+ is a replay condition, run on the recorded corpus only (`docs/DECISIONS.md` item 57). No model was called.
+- SPEC change proposals for step-up, durable replay state and C3+ are in `docs/proposals/` (P1–P3). `docs/SPEC.md` is unchanged.
+- C3+ corpus results: see the integration worklog.
+- Test results for this branch: see the integration worklog. The "83 passed" figure above is from 4 Dec and is not a result for this branch.
 
 ## Continue safely
 

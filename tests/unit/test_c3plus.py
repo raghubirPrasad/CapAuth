@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from capauth.delegate import DelegationError
+from capauth.eval.gen_crafted import PROTOCOL, run_protocol
 from capauth.eval.harness import Clock, Harness
 from capauth.config import CONFIG
 from capauth.enforcers.c3plus import ResourceQualifiedBearer
@@ -88,3 +89,25 @@ def test_expiry_and_tampering_fail_closed(harness):
     assert c3.check(c3.wrap(call(), damaged_cred, clock.t), clock.t).reason == "E_BEARER"
     clock.t += p.ttl_s * 1000
     assert c3.check(c3.wrap(call(), cred, clock.t), clock.t).reason == "E_BEARER"
+
+
+def test_harness_builds_c3plus(harness):
+    assert isinstance(harness.enforcer("C3+", Clock()), ResourceQualifiedBearer)
+    with pytest.raises(ValueError):
+        harness.enforcer("C3+:x", Clock())
+
+
+@pytest.mark.parametrize("scope", [None, "files", [{"tool": "files"}], [{"tool": "files", "op": "read", "res": {"eq": 1.5}, "args": {}}]])
+def test_a_malformed_child_scope_is_a_parse_error_at_delegation(harness, scope):
+    c3 = ResourceQualifiedBearer(CONFIG["broker_id"], Clock(), harness._c3)
+    root = c3.provision(policy(), c3.new_agent("alice-agent"))
+    with pytest.raises(DelegationError, match="E_PARSE"):
+        c3.delegate(root, scope, c3.new_agent("worker"))
+
+
+@pytest.mark.parametrize("variant", ["revoked", "same-rid", "foreign-pop", "aud-request", "aud-grant"])
+def test_c3plus_documented_gaps_stay_open(harness, variant):
+    """C3+ has no revocation, replay, holder or audience check (PROPOSAL P3); C4 denies each of these."""
+    p = next(p for p in PROTOCOL if p.name == variant)
+    assert run_protocol(p, harness, "C3+", 0) == "OK"
+    assert run_protocol(p, harness, "C4:ed25519", 0) == p.reason

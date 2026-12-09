@@ -5,11 +5,13 @@ import os
 import sqlite3
 
 import pytest
+from fastapi.testclient import TestClient
 
+from capauth.adapter_persistence import PersistentAdapter
 from capauth.encoding import enc
 from capauth.eval import sandbox
 from capauth.eval.harness import Clock
-from capauth.tools.adapter_app import Adapter, mac, sign
+from capauth.tools.adapter_app import Adapter, create_app, mac, sign
 from capauth.tools.impl.files import resolve
 
 KEY = b"k" * 32
@@ -89,21 +91,23 @@ def test_adapter_replay_state_survives_adapter_recreation(tmp_path):
     root, db = sandbox.build(tmp_path / "sb"), tmp_path / "adapter.sqlite3"
     call = {"tool": "config", "op": "set", "res": "app.theme", "args": {"value": "dark"}}
     header, body = sign(KEY, call, clock.t)
-    first = Adapter(root, KEY, clock, effects.append, nonce_db_path=db)
+    first = PersistentAdapter(root, KEY, clock, effects.append, nonce_db_path=db)
     assert first.exec(header, body)["error"] is None
-    restarted = Adapter(root, KEY, clock, effects.append, nonce_db_path=db)
+    restarted = PersistentAdapter(root, KEY, clock, effects.append, nonce_db_path=db)
     assert restarted.exec(header, body)["error"] == "A_REPLAY"
     assert len(effects) == 2 and effects[1]["effect"] == "none"
 
 
 def test_adapter_nonce_store_failure_fails_closed(tmp_path):
     effects = []
-    adapter = Adapter(sandbox.build(tmp_path / "sb"), KEY, Clock(), effects.append)
-    adapter._rids.check_and_insert = lambda rid, t: (_ for _ in ()).throw(OSError("store unavailable"))
+    adapter = PersistentAdapter(sandbox.build(tmp_path / "sb"), KEY, Clock(), effects.append, nonce_db_path=tmp_path / "a.sqlite3")
+    adapter._rids.check_and_insert = lambda rid, t: (_ for _ in ()).throw(sqlite3.OperationalError("store unavailable"))
     call = {"tool": "config", "op": "set", "res": "app.theme", "args": {"value": "dark"}}
-    result = adapter.exec(*sign(KEY, call, 1_767_225_600_000))
-    assert result["error"] == "A_INTERNAL" and result["effect"] == "none"
-    assert len(effects) == 1 and effects[0]["effect"] == "none"
+    signed = sign(KEY, call, 1_767_225_600_000)
+    assert adapter.exec(*signed) == {"error": "A_INTERNAL", "effect": "none", "output": ""}
+    assert effects == [{"tool": None, "op": None, "res": None, "effect": "none", "error": "A_INTERNAL"}]
+    assert TestClient(create_app(adapter)).post("/v1/exec", content=signed[1], headers={"X-CapAuth-MAC": signed[0]}).status_code == 403
+    assert '"light"' in (adapter.root / "config.json").read_text()
 
 
 def test_config_and_outbox(run):

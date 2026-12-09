@@ -146,3 +146,12 @@ def test_only_the_repeat_abort_is_survived():
     for ask in (lambda m: m.agent(1, [])([], []), lambda m: m.judge([], {})):
         with pytest.raises(ollama.ResponseError):
             ask(model_with(FakeClient("out of memory")))
+
+
+@pytest.mark.parametrize("split", ["dev", "test"])
+def test_recording_code_hash_matches_the_pinned_recordings(split):
+    """An edit under the hashed paths voids every pinned recording; catch it here, not at replay time."""
+    path = manifest.RESULTS / CONFIG["recordings"][split] / "manifest.json"
+    if not path.exists():
+        pytest.skip("results archive is not present")
+    assert record.CODE_SHA == json.loads(path.read_text())["recording_code_sha256"]

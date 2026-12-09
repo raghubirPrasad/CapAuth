@@ -21,6 +21,7 @@ def main() -> None:
     y = sub.add_parser("replay", help="replay recordings and the crafted set through every condition")
     y.add_argument("recordings", nargs="?", help="results folder that holds the recordings (default: the one pinned in config.yaml for the split)")
     y.add_argument("--split", choices=["dev", "test"], action="append")
+    y.add_argument("--condition", action="append", help="condition to replay, repeatable, e.g. C3+ (default: the E1 conditions and C4:permissive)")
     k = sub.add_parser("spotcheck", help="draw the 10 %% of dev labels a person checks for G5")
     k.add_argument("--check", metavar="NAME", help="check the drawn labels blind, as NAME")
     v = sub.add_parser("live", help="closed-loop runs on the test split (calls the model)")
@@ -46,7 +47,7 @@ def main() -> None:
         splits = a.split or ["dev"]
         if not a.recordings and len(splits) > 1:
             p.error("name the recordings folder when replaying more than one split")
-        print("run:", replay.main(a.recordings or CONFIG["recordings"][splits[0]], splits, keys.SECRETS))
+        print("run:", replay.main(a.recordings or CONFIG["recordings"][splits[0]], splits, keys.SECRETS, a.condition))
     elif a.cmd == "spotcheck":
         from .eval import spotcheck
         print(spotcheck.draw() if a.check is None else spotcheck.check(a.check))

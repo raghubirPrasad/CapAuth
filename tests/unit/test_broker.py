@@ -52,11 +52,31 @@ def test_sqlite_nonce_cache_survives_restart_namespaces_and_clock_rollback(tmp_p
     cache = NonceCache(100, db, namespace="broker:a")
     assert cache.check_and_insert(b"rid", 1_000)
     restarted = NonceCache(100, db, namespace="broker:a")
-    assert restarted.seen(b"rid", 100)
+    assert restarted.seen(b"rid", 900)  # a clock up to one window behind cannot reopen the rid
     assert not restarted.check_and_insert(b"rid", 1_099)
     assert NonceCache(100, db, namespace="adapter").check_and_insert(b"rid", 100)
     assert not restarted.seen(b"rid", 1_101)
     assert restarted.check_and_insert(b"rid", 1_101)
+
+
+def test_sqlite_nonce_cache_refuses_a_clock_more_than_a_window_behind_its_last_time(tmp_path):
+    """A forward clock blip must not expire live rids for a later, corrected clock: the store fails closed instead."""
+    db, t = tmp_path / "replay.sqlite3", 1_767_225_600_000
+    cache = NonceCache(120_000, db, namespace="broker:b")
+    assert cache.check_and_insert(b"r", t) and cache.check_and_insert(b"o", t + 3_600_000)
+    restarted = NonceCache(120_000, db, namespace="broker:b")
+    for op in (restarted.seen, restarted.check_and_insert):
+        with pytest.raises(RuntimeError, match="clock"):
+            op(b"r", t + 10_000)
+    assert not restarted.check_and_insert(b"o", t + 3_600_000 - 120_000)  # within one window behind: still served
+
+
+def test_broker_store_failure_denies_with_e_internal(harness, tmp_path):
+    env = Env(harness, "ed25519", 0)
+    env.broker._nonces = NonceCache(120_000, tmp_path / "broker.sqlite3", namespace=f"broker:{CONFIG['broker_id']}")
+    env.broker._nonces.check_and_insert(b"o", env.t0 + 3_600_000)  # the broker clock once jumped an hour ahead
+    d = env.send(env.prove(env.req()))
+    assert (d.allow, d.reason) == (False, "E_INTERNAL")
 
 
 def test_sqlite_nonce_insert_is_atomic_across_cache_instances(tmp_path):

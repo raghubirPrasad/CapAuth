@@ -24,7 +24,9 @@ Where the code had to interpret the SPEC: `docs/DECISIONS.md`.
     make all                                      # test, replay, bench, stats, figures into one results folder; never calls the model
     make demo                                     # the demo as a local web page on http://127.0.0.1:8720/; only its Live agent step calls the model, on Run
 
-Shortcut debt (`/ponytail-debt`, 4 Dec freeze baseline): none. No `shortcut:` marker was left in the code at that checkpoint. A `v1.0` tag is not present in the current local or remote tag list.
+Release status. There is no `v1.0` release and no `v1.0` tag; the only tag is `prerun-freeze`. The run of record is `results/20261129-1310-e6b0d11` (commit `e6b0d11`, source hash `fc7aca2a`), the same source hash as the 4 Dec freeze commit `d70c65d`. The 4 Dec `make all` attempt (`results/20261204-1211-d70c65d`) holds replay tables only, with no bench results or figures. `v1.0` waits for a full `make all` on mains power with Low Power Mode off.
+
+Shortcut debt (`/ponytail-debt`, 4 Dec freeze baseline): none. No `shortcut:` marker was left in the code at that checkpoint.
 
 Open items recorded at the freeze baseline. The later extension adds opt-in SQLite replay persistence, but the default remains in-memory and revocation state remains process-local:
 - Without configuring durable replay storage, a captured request may be replayed after a broker or adapter restart while its timestamp remains acceptable.
@@ -32,4 +34,4 @@ Open items recorded at the freeze baseline. The later extension adds opt-in SQLi
 - The adapter decodes the whole body before its MAC check and has no size cap; it follows symlinks inside its sandbox; policy `eq` file paths are not canonicalised.
 - Audit items 10-19 (28 Nov `/ponytail-audit`): the recording hash misses `constraints.py`, `grant.py`, `encoding.py` and `broker/decide.py`; `CAPAUTH_PROPERTY_EXAMPLES` can lower property-test sizes inside G2; `live.tables` repeats replay's labelling rules; `dl.BACKEND` is never read; `policy.py` hard-codes the integer arguments; no test ties the adapter's `TOOLS` to `registry.OPS`; the decide-purity test checks imports only; `gen_crafted` repeats its path walk; E4's timing loop copies E3's; the throwaway-key Harness fixture is copied across the test files.
 
-The current `phase2-final-extensions` branch contains an opt-in C3+ comparator, exact-call step-up approval, and optional SQLite-backed replay state. These are post-freeze extensions; they do not change or retroactively validate the frozen E1–E7 run. See the handover and evidence documents for current implementation limits and the recorded verification status.
+The `phase2-final-extensions` branch, integrated on `phase2-integration`, adds an opt-in C3+ comparator, exact-call step-up approval, and optional SQLite-backed replay state. These are post-freeze extensions; they do not change or retroactively validate the frozen E1–E7 run. None of them is in `docs/SPEC.md` yet: the proposed SPEC text is in `docs/proposals/`, and the engineering choices are in `docs/DECISIONS.md` items 53 onward. See the handover and evidence documents for current implementation limits and the recorded verification status.

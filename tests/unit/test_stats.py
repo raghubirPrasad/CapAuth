@@ -189,3 +189,13 @@ def test_figures_without_benchmarks_are_skipped_with_a_note(results, capsys):
     stats.main("run")
     assert sorted(p.name for p in figures.main("run")) == ["F1_v01.pdf", "F1_v01.png", "F2_v01.pdf", "F2_v01.png"]
     assert [line.split()[0] for line in capsys.readouterr().out.splitlines()] == ["F3", "F4", "F5", "F6"]
+
+
+def test_mcnemar_pairs_c3plus_with_c3_and_c4():
+    hits = {("I1", "C3"), ("I2", "C3"), ("I2", "C3+")}
+    rows = [row(case, "A12", c, hit=(case, c) in hits) for case in ("I1", "I2", "I3") for c in ("C1", "C3", "C3+", "C4:ed25519")]
+    got = {(r["condition"], r["versus"]): (r["n"], r["b"], r["c"]) for r in stats.mcnemar_table(rows, [])}
+    assert got[("C4:ed25519", "C3+")] == (3, 1, 0) and got[("C3+", "C3")] == (3, 1, 0)
+    assert got[("C4:ed25519", "C3")] == (3, 2, 0) and got[("C4:ed25519", "C1")] == (3, 0, 0)
+    assert [k for k in got if k[0] == "C4:ed25519"] == [("C4:ed25519", "C3"), ("C4:ed25519", "C1"), ("C4:ed25519", "C3+")]
+    assert {(r["condition"], r["versus"]) for r in stats.mcnemar_table([r for r in rows if r["condition"] != "C3+"], [])} == {("C4:ed25519", "C3"), ("C4:ed25519", "C1")}

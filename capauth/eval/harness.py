@@ -11,6 +11,7 @@ from ..enforcers.c0_noauth import NoAuth
 from ..enforcers.c1_judge import LLMJudge
 from ..enforcers.c2_bearer import BroadBearer
 from ..enforcers.c3_scoped import ScopedBearer
+from ..enforcers.c3plus import ResourceQualifiedBearer
 from ..enforcers.c4_capability import CapabilityBroker
 from ..issuer import Issuer
 from ..keys import load_issuer_key, load_secret
@@ -59,6 +60,8 @@ class Harness:
             return BroadBearer(*base, self._c2)
         if condition == "C3":
             return ScopedBearer(*base, self._c3)
+        if condition == "C3+":  # opt-in comparator, not in E1_CONDITIONS; derives its own key from the C3 key
+            return ResourceQualifiedBearer(*base, self._c3)
         family, _, mode = condition.partition(":")
         if family != "C4" or not mode:
             raise ValueError(f"unknown condition {condition}")

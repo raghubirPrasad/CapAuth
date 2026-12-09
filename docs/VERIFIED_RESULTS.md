@@ -6,7 +6,7 @@ For machine-readable aggregates, see [`results/experiment-evidence-summary.csv`]
 
 ## Historical E1–E7
 
-Run: `20261129-1310-e6b0d11`
+Run: `20261129-1310-e6b0d11` (the run of record; source hash `fc7aca2a`, the same as the 4 Dec freeze commit `d70c65d`; there is no `v1.0` release or tag)
 
 Source commit recorded in the run manifest: `e6b0d11b7e5a547f1843b7bbdb8a642cde69aee3`
 
@@ -32,11 +32,12 @@ The pooled E1 figures use the project's recorded replay-call aggregation. The ra
 
 | Extension | Recorded evidence | What it does not establish |
 |---|---|---|
-| C3+ resource-qualified comparator | 6/6 fixed root/child decisions matched C4 Ed25519 | Not a benchmark, statistical comparison, or complete RFC 8693 implementation |
+| C3+ resource-qualified comparator, unit tests | 6/6 fixed root/child decisions matched C4 Ed25519 (`tests/unit/test_c3plus.py`) | Not a benchmark, statistical comparison, or complete RFC 8693 implementation |
+| C3+ on the recorded corpus (replay only, 9 Dec) | C3+ corpus results: see the integration worklog | Separate run folder; never pooled with E1–E7; no live run |
 | Step-up authorization | Targeted tests cover missing, valid, invalid, expired, wrong-scope, changed-argument, and replayed approvals | No human approval, usability, or reduction in harmful-effect study |
-| SQLite replay persistence | Targeted tests cover replay after local restart and fail-closed behavior | No shared multi-host consistency or production reliability result |
-| AgentDojo banking subset | One benign trace passed in all three conditions; four scripted task-ground-truth attacker calls accepted by C0 (4/4), rejected by C3+ and C4 (0/4) | Fixed calls only; no LLM closed loop, injected trajectory, or official AgentDojo ASR |
-| Focused regression suite | Earlier execution record: 83 passed, one existing deprecation warning | Not rerun during this documentation/GitHub sync task |
+| SQLite replay persistence | Targeted tests cover replay after local restart for the broker and the adapter (`PersistentAdapter`), and adapter fail-closed behavior; for step-up, only that the SQLite file is created when configured | No shared multi-host consistency or production reliability result |
+| AgentDojo banking subset | One benign trace passed in all three conditions; four scripted task-ground-truth attacker calls accepted by C0 (4/4), rejected by C3+ and C4 (0/4) | The adapter and reproducer are not in git, so these numbers cannot be reproduced from this repository. Fixed calls only; no LLM closed loop, injected trajectory, or official AgentDojo ASR |
+| Focused regression suite | Earlier execution record (4 Dec): 83 passed, one existing deprecation warning | Not a result for `phase2-integration`; for that branch see the integration worklog |
 
 ## Source files and reproduction
 
