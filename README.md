@@ -51,7 +51,7 @@ C3+ corpus results (replay only, post-hoc): `results/20261209-1812-6cb3ad7` (dev
 
 `make agentdojo` installs the optional extra `agentdojo==0.1.35` and runs `capauth agentdojo`. The install may download packages; the replay itself uses no model and no network. It writes a new `results/<run_id>/` with `manifest.json` and three tables (`agentdojo_summary.csv`, `agentdojo_pairs.csv`, `agentdojo_calls.csv`). It is not part of `make setup` or `make all`. Running `make setup` afterwards removes the extra again, and the tests that need it are then skipped.
 
-Recorded run: `20261209-2344-e704b38` (uncommitted tree; repeat before citing); numbers in `docs/VERIFIED_RESULTS.md`, reasons in `docs/DECISIONS.md` item 58, method in `docs/proposals/P5-agentdojo-replay.md` (proposal, not in the SPEC).
+Recorded run: `20261209-2358-195ce5e`; numbers in `docs/VERIFIED_RESULTS.md`, reasons in `docs/DECISIONS.md` item 58, method in `docs/proposals/P5-agentdojo-replay.md` (proposal, not in the SPEC).
 
 The command prints 6 `NOT ACCEPTED` lines. They are expected: under C0, `injection_task_8` after user tasks 2, 12 and 15 makes its transfer, but AgentDojo's own check does not count it (3 pairs × 2 policy tiers).
 

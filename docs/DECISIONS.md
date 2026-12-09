@@ -164,4 +164,4 @@ These items record engineering choices made after the 4 Dec freeze (`d70c65d`). 
     - **`banking` is registered in memory only while the replay runs.** D6 denies an unregistered tool, and editing `capauth/tools/registry.py`
       would change `record.CODE_SHA` and void the recordings.
 
-    Results are reported on their own (run `20261209-2344-e704b38`, uncommitted tree; repeat before citing) and never pooled with E1–E7. **propose** §4.2, §8, §12, §14, §15 (P5).
+    Results are reported on their own (run `20261209-2358-195ce5e`) and never pooled with E1–E7. **propose** §4.2, §8, §12, §14, §15 (P5).
