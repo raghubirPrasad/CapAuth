@@ -1,6 +1,6 @@
 # PROPOSAL P1: optional step-up approval for selected calls
 
-**Status: PROPOSAL, not applied.** `docs/SPEC.md` is unchanged. This text describes the code on branch `phase2-integration` (from `phase2-final-extensions`, commit `0a7e649`) so that the team can adopt, amend or reject it. Local `main` was moved to the integration commit `b6a3dac` on 9 Dec (not pushed; `origin/main` is `d70c65d`); that commit predates the 9 Dec audit fixes described below. Code: `capauth/stepup.py`, `capauth/broker/app.py` (`Gateway`, `create_app`). Tests: `tests/unit/test_stepup.py`, `tests/unit/test_gateway_stepup.py`. User-facing notes: `docs/stepup-authorization.md`.
+**Status: PROPOSAL, not applied.** `docs/SPEC.md` is unchanged. This text describes the code on `main` (`e704b38`, pushed on 9 Dec; first written on `phase2-final-extensions`, commit `0a7e649`) so that the team can adopt, amend or reject it. Code: `capauth/stepup.py`, `capauth/broker/app.py` (`Gateway`, `create_app`). Tests: `tests/unit/test_stepup.py`, `tests/unit/test_gateway_stepup.py`. User-facing notes: `docs/stepup-authorization.md`.
 
 Implemented by Het Patel (4 Dec). Proposal text written 9 Dec in the integration session.
 

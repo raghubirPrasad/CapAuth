@@ -2,13 +2,13 @@
 PY := .venv/bin/python
 CLI := .venv/bin/capauth
 
-.PHONY: setup test corpus record replay live bench stats figures all demo
+.PHONY: setup test corpus record replay live bench stats figures all demo agentdojo
 SPLIT ?= dev
 
 # PyNaCl is built against the system libsodium: the macOS arm64 wheel is about 12x slower
 # on point multiplication, which would distort every ch-ec number in E3 and E4.
 setup:
-	SODIUM_INSTALL=system CFLAGS=-I/opt/homebrew/include LDFLAGS=-L/opt/homebrew/lib uv sync --locked --python 3.12 --all-extras --no-binary-package pynacl
+	SODIUM_INSTALL=system CFLAGS=-I/opt/homebrew/include LDFLAGS=-L/opt/homebrew/lib uv sync --locked --python 3.12 --extra dev --extra gmp --no-binary-package pynacl
 	ollama pull $(shell awk '/^model:/ {print $$2}' config.yaml)
 	$(CLI) init
 
@@ -48,3 +48,8 @@ all: test
 # only its Live agent step calls the model, through Ollama, each time its Run button is pressed
 demo:
 	$(PY) demo/app.py
+
+# AgentDojo banking ground truths through C0-C4 into a new results folder; no model calls, not part of make all
+agentdojo:
+	SODIUM_INSTALL=system CFLAGS=-I/opt/homebrew/include LDFLAGS=-L/opt/homebrew/lib uv sync --locked --python 3.12 --extra dev --extra gmp --extra agentdojo --no-binary-package pynacl
+	$(CLI) agentdojo

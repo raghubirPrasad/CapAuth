@@ -1,6 +1,6 @@
 # PROPOSAL P2: durable replay state for the broker, the adapter and step-up
 
-**Status: PROPOSAL, not applied.** `docs/SPEC.md` is unchanged. This text describes the code on branch `phase2-integration`. Local `main` was moved to the integration commit `b6a3dac` on 9 Dec (not pushed; `origin/main` is `d70c65d`); that commit predates the 9 Dec audit fixes described below. Code: `capauth/broker/nonce_cache.py` (`NonceCache`), `capauth/enforcers/c4_capability.py` (`nonce_db_path`), `capauth/adapter_persistence.py` (`PersistentAdapter`), `capauth/stepup.py` (namespace `stepup`, PROPOSAL P1). Tests: `tests/unit/test_broker.py`, `tests/unit/test_tools.py`.
+**Status: PROPOSAL, not applied.** `docs/SPEC.md` is unchanged. This text describes the code on `main` (`e704b38`, pushed on 9 Dec). Code: `capauth/broker/nonce_cache.py` (`NonceCache`), `capauth/enforcers/c4_capability.py` (`nonce_db_path`), `capauth/adapter_persistence.py` (`PersistentAdapter`), `capauth/stepup.py` (namespace `stepup`, PROPOSAL P1). Tests: `tests/unit/test_broker.py`, `tests/unit/test_tools.py`.
 
 `NonceCache` SQLite mode and the broker option were implemented by Het Patel (4 Dec). On 9 Dec, during integration, the adapter option was moved out of `capauth/tools/adapter_app.py` into `capauth/adapter_persistence.py`. It now lives outside the recording hash, and the archived recordings stay valid (`docs/DECISIONS.md` item 56).
 

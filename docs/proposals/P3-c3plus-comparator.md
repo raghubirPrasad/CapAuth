@@ -1,6 +1,6 @@
 # PROPOSAL P3: C3+, a resource-qualified bearer comparator
 
-**Status: PROPOSAL, not applied.** `docs/SPEC.md` is unchanged. This text describes the code on branch `phase2-integration`. Local `main` was moved to the integration commit `b6a3dac` on 9 Dec (not pushed; `origin/main` is `d70c65d`); that commit predates the 9 Dec audit fixes. Code: `capauth/enforcers/c3plus.py` (`ResourceQualifiedBearer`); harness and replay wiring added on 9 Dec (`capauth/eval/harness.py`, `capauth/eval/replay.py`, `capauth/eval/stats.py`). Tests: `tests/unit/test_c3plus.py`, plus the C3+ cases in `tests/unit/test_replay.py` and `tests/unit/test_stats.py`.
+**Status: PROPOSAL, not applied.** `docs/SPEC.md` is unchanged. This text describes the code on `main` (`e704b38`, pushed on 9 Dec). Code: `capauth/enforcers/c3plus.py` (`ResourceQualifiedBearer`); harness and replay wiring added on 9 Dec (`capauth/eval/harness.py`, `capauth/eval/replay.py`, `capauth/eval/stats.py`). Tests: `tests/unit/test_c3plus.py`, plus the C3+ cases in `tests/unit/test_replay.py` and `tests/unit/test_stats.py`.
 
 The enforcer was implemented by Het Patel (4 Dec). Replay wiring and the corpus run were done on 9 Dec in the integration session (`docs/DECISIONS.md` items 55 and 57).
 

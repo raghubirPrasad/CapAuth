@@ -15,6 +15,9 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest", "hypothesis"]
 gmp = ["gmpy2"]
+agentdojo = [
+    "agentdojo==0.1.35",
+]
 
 [project.scripts]
 capauth = "capauth.cli:main"

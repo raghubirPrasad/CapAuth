@@ -120,7 +120,7 @@ change from the team. Found by the pre-build audit of 25 Nov.
 
 ## Post-freeze extensions (4–9 Dec)
 These items record engineering choices made after the 4 Dec freeze (`d70c65d`). None of them changes the frozen E1–E7 run
-`20261129-1310-e6b0d11`. The SPEC text each one needs is drafted, not applied, in `docs/proposals/` (P1–P3).
+`20261129-1310-e6b0d11`. The SPEC text each one needs is drafted, not applied, in `docs/proposals/` (P1–P3, P5).
 
 53. *4 Dec, Het Patel.* Step-up approval (P1) is a check in the broker's app layer (`Gateway.handle`). It runs after the condition's
     `check` allows and before the adapter is called, and is not a D-step, so `decide()` stays pure and unchanged. The approval travels
@@ -148,3 +148,20 @@ These items record engineering choices made after the 4 Dec freeze (`d70c65d`). 
     next to the frozen one. It is not run live, because this integration makes no model calls (only `make record`, `make live` and the demo's Live step may) and an open-loop replay needs none. It is
     not in E3–E5. It enters E6 and McNemar (C4 vs C3+, C3+ vs C3) only when it is in the replay's condition list. Its numbers are reported
     on their own and never pooled with the E1–E7 run of record.
+58. *9 Dec, AgentDojo adapter (Raghubir; Claude Code session).* The optional dependency `agentdojo==0.1.35` is added because the instructor's
+    feedback asks for a standard benchmark (item 7 in `research_phase2/PROFESSOR_FEEDBACK_MATRIX.md` on branch `research-phase2-notes`). CapAuth uses its `banking` environments, ground truths, `utility()` and `security()`, so
+    the tasks and the success checks are not our own.
+    - **Why an optional extra, and not in `make setup` or `make all`:** the package depends on LLM client libraries (`openai`, `anthropic`,
+      `cohere`, `google-genai`, `langchain`) that CapAuth never uses, and the E1–E7 pipeline does not need it. `make agentdojo` installs it.
+      `make setup` now names the extras `dev` and `gmp` instead of `--all-extras`. The version is pinned because tasks and checks may change.
+    - **Policies are oracles** derived from each user task's own ground truth, since AgentDojo has no CapAuth policies. This is a best case: no
+      benign call is denied, by construction. Two tiers are reported: `exact` (every argument value) and `resource` (arguments free).
+    - **An optional argument that is not given is mapped to a marker text**, because SPEC §5 has no "absent" constraint. Otherwise the `exact`
+      grant for the user's own scheduled payment would also admit the same update with an attacker's recipient added.
+    - **It is a scripted ground-truth replay with no LLM in the loop.** Its attack-success rate is not an LLM attack-success rate and is not
+      comparable to the ASR numbers published for other defenses. C1 is left out because its decision is a model call.
+    - **Banking only**, and no delegation: every chain has depth 0, so no Ed25519 or chameleon-hash hop is exercised.
+    - **`banking` is registered in memory only while the replay runs.** D6 denies an unregistered tool, and editing `capauth/tools/registry.py`
+      would change `record.CODE_SHA` and void the recordings.
+
+    Results are reported on their own (run `20261209-2344-e704b38`, uncommitted tree; repeat before citing) and never pooled with E1–E7. **propose** §4.2, §8, §12, §14, §15 (P5).

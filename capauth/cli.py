@@ -30,6 +30,8 @@ def main() -> None:
     b.add_argument("--run", required=True, help="replay run to add the benchmarks to")
     for name in ("stats", "figures"):
         sub.add_parser(name, help=f"write the {name} of one results folder").add_argument("--run", required=True)
+    d = sub.add_parser("agentdojo", help="replay AgentDojo ground-truth calls through C0-C4 without a model (needs the agentdojo extra)")
+    d.add_argument("--suite", choices=["banking"], default="banking")
     sub.add_parser("all", help="replay the pinned test recording, then bench, stats and figures into one new run; never calls the model")
     a = p.parse_args()
     if a.cmd == "init":
@@ -61,6 +63,9 @@ def main() -> None:
         from .eval import figures, stats
         for path in (stats if a.cmd == "stats" else figures).main(a.run):
             print("wrote", path)
+    elif a.cmd == "agentdojo":
+        from .eval import agentdojo_replay
+        print("run:", agentdojo_replay.main(keys.SECRETS, a.suite))
     elif a.cmd == "all":
         _all()
 

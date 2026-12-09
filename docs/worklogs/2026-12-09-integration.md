@@ -2,7 +2,7 @@
 
 Branch `phase2-integration` (from `0a7e649`). Nothing committed.
 
-> Status note (9 Dec, later): the line above describes the start of this session. The work was then committed (`6cb3ad7`, `6ce3293`, `b6a3dac`), and local `main` was moved to `b6a3dac`; `origin/main` is still `d70c65d` (not pushed). Gates: see `gates/G*.ok` for the commit and source hash.
+> Status note (9 Dec, later): the line above describes the start of this session. The work was then committed (`6cb3ad7`, `6ce3293`, `b6a3dac`), and local `main` was moved to `b6a3dac`; `origin/main` was then still `d70c65d`. Later on 9 Dec `main` and `origin/main` moved to `e704b38` (pushed). Gates: see `gates/G*.ok` for the commit and source hash.
 
 ## 1. Adapter replay persistence outside the recording hash
 
