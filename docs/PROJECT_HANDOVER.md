@@ -1,10 +1,10 @@
 # CapAuth project handover
 
-**Snapshot date:** 4 December 2026 (Asia/Dubai); status lines updated 9 December 2026
+**Snapshot date:** 9 December 2026 (Asia/Dubai)
 
 **Repository:** `raghubirPrasad/CapAuth`
 
-**Working branch:** `phase2-integration` (integrated on 9 Dec from `phase2-final-extensions`; see "Integration, 9 Dec" below). On 9 Dec local `main` was moved to the integration commit `b6a3dac`; `origin/main` is still `d70c65d`, so the integration is not pushed.
+**Working branch:** `phase2-final-extensions`. On 9 Dec, GitHub `main` advanced through the extension commit `0a7e649` to `e704b38`; the working branch was fast-forwarded to that history. This preserved both histories without a conflict-resolution merge. The AgentDojo adapter and reproducer remain absent from Git; its documented numbers are explicitly non-reproducible from this repository.
 
 There is no `v1.0` release and no `v1.0` tag; the only tag, locally and on `origin`, is `prerun-freeze`. The run of record is `results/20261129-1310-e6b0d11` (source hash `fc7aca2a`, the same as the 4 Dec freeze commit `d70c65d`). `v1.0` waits for a full `make all` on mains power with Low Power Mode off; the 4 Dec attempt ran on battery in Low Power Mode and has replay tables only.
 
@@ -32,6 +32,8 @@ The implementation entry points are `capauth/enforcers/c3plus.py`, `capauth/step
 - `docs/educational-reference/CapAuth_IEEE_Illustrative_Overleaf.zip` is a separately disclosed AI-generated educational example. It is not submission material.
 
 ## Integration, 9 Dec
+
+The following records the earlier local integration sequence; the sync status above supersedes its temporary branch and push status.
 
 - Branch `phase2-integration`, from `origin/phase2-final-extensions` (`0a7e649`); committed on 9 Dec; local `main` was moved to `b6a3dac` (not pushed).
 - The adapter's SQLite option moved out of `capauth/tools/adapter_app.py` into `capauth/adapter_persistence.py`. The recording hash `record.CODE_SHA` is back at `dd4828b5…` (the value on `main` and in the pinned recordings), so the archived recordings still replay (`docs/DECISIONS.md` item 56).
