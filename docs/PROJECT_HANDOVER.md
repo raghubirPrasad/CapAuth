@@ -37,8 +37,9 @@ The implementation entry points are `capauth/enforcers/c3plus.py`, `capauth/step
 - The adapter's SQLite option moved out of `capauth/tools/adapter_app.py` into `capauth/adapter_persistence.py`. The recording hash `record.CODE_SHA` is back at `dd4828b5…` (the value on `main` and in the pinned recordings), so the archived recordings still replay (`docs/DECISIONS.md` item 56).
 - C3+ is a replay condition, run on the recorded corpus only (`docs/DECISIONS.md` item 57). No model was called.
 - SPEC change proposals for step-up, durable replay state and C3+ are in `docs/proposals/` (P1–P3). `docs/SPEC.md` is unchanged.
-- C3+ corpus results: see the integration worklog.
-- Test results for this branch: see the integration worklog. The "83 passed" figure above is from 4 Dec and is not a result for this branch.
+- C3+ corpus results (replay only, post-hoc extension; design frozen on dev before the single test replay): test run `20261209-1813-6cb3ad7` R_unauth LLM C0 120/120, C3 50/120, C3+ 0/120 [0, .031], C4 Ed25519 0/120; crafted 144/144, 104/144, 0/144, 0/144; TSR 108/108 for all four; FRR 6/204 for C3+ and C4, 0/204 for C0 and C3; C3+ and C4 decide the same on all 1081 paired rows. Dev run `20261209-1812-6cb3ad7`: LLM 79/79, 26/79, 0/79, 0/79; 805 paired rows the same. Details and McNemar values: `docs/VERIFIED_RESULTS.md`.
+- Regression: replaying the pinned dev recording with the G5 conditions (C0, C3, C4:ed25519, C4:ch-ec) on this branch (`20261209-1809-0a7e649`) gives `cases`, `case_outcomes` and `e6` identical to the G5 run `20261204-1127-83c58b1`.
+- Test results for this branch: 1155 passed, 2 skipped, 0 failed (9 Dec). The "83 passed" figure above is from 4 Dec and is not a result for this branch.
 
 ## Continue safely
 

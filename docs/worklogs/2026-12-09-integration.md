@@ -92,6 +92,8 @@ The CLI now has the same route: `capauth replay --split test --condition C0 --co
 
 The review fixes of 9 Dec (below) changed the source after these runs (`src_sha256` is now `38377dc3…` before commit). They do not touch the in-memory replay path of C0, C3, C3+ or C4, so the decisions should be the same; the `e6_matrix.csv` column order changes (C3+ now sits before `any`). **Before citing:** commit, then replay both splits again with the command above and check that `cases.csv`, `case_outcomes.csv` and `e6.csv` equal the runs above as multisets.
 
+Done after commit `6cb3ad7` (`src_sha256 38377dc3…`, `git_dirty: false`): `20261209-1812-6cb3ad7` (dev) and `20261209-1813-6cb3ad7` (test). `cases`, `case_outcomes`, `e6`, `e1`, `e2`, `e7`, `mcnemar` and `e6_matrix` equal the two runs above as multisets (`run_id` ignored). These are the runs to cite.
+
 ## Review fixes (9 Dec)
 
 - Step-up config: a typo (`enable`, `enabled: "true"`, `enabled: 1`) now refuses the configuration instead of turning step-up off. The approver key must pass the D9 point check (not small-order, not the identity); OpenSSL accepts forged signatures under the identity key.
