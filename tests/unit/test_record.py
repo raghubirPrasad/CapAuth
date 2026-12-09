@@ -65,8 +65,10 @@ def test_truncated_and_looping_generations_are_marked(setup):
         assert all(r["truncated"] for r in record.load(setup(model), "dev"))
 
 
-def test_server_failure_skips_the_case_and_a_resume_records_it(setup):
+def test_server_failure_skips_the_case_and_a_resume_records_it(setup, capsys):
     run = setup(FakeModel(fail_on=(3, 5)))
+    out = capsys.readouterr().out
+    assert "FAILED ResponseError" in out and "server went away" not in out  # an error's text may quote the call
     assert len(record.load(run, "dev")) == 70
     setup(FakeModel(), run)
     assert len(record.load(run, "dev")) == 72

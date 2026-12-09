@@ -1,4 +1,5 @@
 """Replay state with process-local or SQLite-backed persistence (SPEC §7)."""
+import os
 import sqlite3
 import threading
 from contextlib import closing
@@ -16,7 +17,17 @@ class NonceCache:
         self._last_t = -1
         self._lock = threading.Lock()
         if self._db_path is not None:
-            self._db_path.parent.mkdir(parents=True, exist_ok=True)
+            # Replay state is security state, kept like secrets/: 0600 file in a folder only the owner can write (P2 §6.6).
+            self._db_path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            # fail closed: whoever can write the folder can unlink the file (or plant a link) and reopen consumed rids
+            if self._db_path.parent.stat().st_mode & 0o022:
+                raise PermissionError(f"replay state folder of {self._db_path.name} is writable by group or others; make it 0700")
+            fd = os.open(self._db_path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+            try:
+                if os.fstat(fd).st_mode & 0o077:  # fail closed: refuse a file others can read or write, do not change it
+                    raise PermissionError(f"replay state {self._db_path.name} is open to group or others; make it 0600")
+            finally:
+                os.close(fd)
             with closing(sqlite3.connect(self._db_path, timeout=5)) as db, db:
                 db.execute("CREATE TABLE IF NOT EXISTS replay_nonces (namespace TEXT NOT NULL, rid BLOB NOT NULL, expires_ms INTEGER NOT NULL, PRIMARY KEY(namespace, rid))")
                 db.execute("CREATE INDEX IF NOT EXISTS replay_expiry ON replay_nonces(namespace, expires_ms)")

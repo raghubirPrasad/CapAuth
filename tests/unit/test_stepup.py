@@ -91,6 +91,14 @@ def test_only_an_empty_or_explicitly_disabled_config_turns_stepup_off():
         runtime_from_config(config(enabled=False, nonce_db="x"))
 
 
+def test_a_non_empty_block_without_enabled_refuses_the_configuration():
+    """P1: step-up is off only for an empty block or `enabled: false`, never by leaving the key out."""
+    cfg = config()
+    del cfg["enabled"]
+    with pytest.raises(ValueError, match="enabled"):
+        runtime_from_config(cfg)
+
+
 @pytest.mark.parametrize("pk", ["01" + "00" * 31, "ec" + "ff" * 30 + "7f"])
 def test_identity_and_small_order_approver_keys_are_refused(pk):
     """OpenSSL accepts signatures under the identity key, so anyone could forge approvals with it (D9 rule)."""

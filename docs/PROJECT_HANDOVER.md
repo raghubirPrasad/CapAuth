@@ -1,10 +1,10 @@
 # CapAuth project handover
 
-**Snapshot date:** 4 December 2026 (Asia/Dubai)
+**Snapshot date:** 4 December 2026 (Asia/Dubai); status lines updated 9 December 2026
 
 **Repository:** `raghubirPrasad/CapAuth`
 
-**Working branch:** `phase2-final-extensions`; integrated on 9 Dec on `phase2-integration` (see "Integration, 9 Dec" below)
+**Working branch:** `phase2-integration` (integrated on 9 Dec from `phase2-final-extensions`; see "Integration, 9 Dec" below). On 9 Dec local `main` was moved to the integration commit `b6a3dac`; `origin/main` is still `d70c65d`, so the integration is not pushed.
 
 There is no `v1.0` release and no `v1.0` tag; the only tag, locally and on `origin`, is `prerun-freeze`. The run of record is `results/20261129-1310-e6b0d11` (source hash `fc7aca2a`, the same as the 4 Dec freeze commit `d70c65d`). `v1.0` waits for a full `make all` on mains power with Low Power Mode off; the 4 Dec attempt ran on battery in Low Power Mode and has replay tables only.
 
@@ -14,7 +14,7 @@ This is the single Git-tracked continuation page for the current CapAuth Phase I
 
 ## Current state
 
-The branch contains three implementation extensions and a pinned offline benchmark adapter, developed after the frozen historical evaluation:
+The branch contains three implementation extensions, developed after the frozen historical evaluation. Item 4 is an offline benchmark adapter that is not in git:
 
 1. **Resource-qualified C3+ baseline:** an HMAC-authenticated bearer comparator whose tool, operation, resource, and typed arguments are checked, and whose delegation is a narrower token re-issued by the key holder. It is a controlled comparator, not a complete RFC 8693 implementation.
 2. **Step-up authorization:** optional Ed25519 approval for configured high-impact calls. The signed approval binds the exact call (including resource and arguments), leaf grant ID, principal, expiry, and one-use nonce. The signing key belongs outside the agent and broker; the prototype provides no user-consent interface.
@@ -26,20 +26,22 @@ The implementation entry points are `capauth/enforcers/c3plus.py`, `capauth/step
 ## Evidence and authorship boundaries
 
 - The E1–E7 run `20261129-1310-e6b0d11` is frozen historical evidence from source commit `e6b0d11b7e5a547f1843b7bbdb8a642cde69aee3`. It was not rerun or changed by the extension work.
-- The C3+ and AgentDojo values are small deterministic fixtures. Step-up and persistent replay findings are scripted/local regression evidence, not user studies or multi-host deployment measurements.
+- C3+ has two kinds of evidence: the 6/6 unit-test fixture of 4 Dec, and the 9 Dec corpus replays `20261209-1812-6cb3ad7` (dev) and `20261209-1813-6cb3ad7` (test), which supersede the fixture as the C3+ result (below and `VERIFIED_RESULTS.md`). The AgentDojo values are a small scripted fixture whose adapter is not in git. Step-up and persistent replay findings are scripted/local regression evidence, not user studies or multi-host deployment measurements.
 - The previous engineering worklog records a focused test command with **83 passed and one existing deprecation warning**. Tests were not rerun for this documentation and GitHub sync task.
 - The course requires the team to author and verify report prose and individual contributions. The canonical manuscript is the team's Overleaf project; its skeleton `research_phase2/09_paper/overleaf/main.tex` is on branch `research-phase2-notes` and in git-excluded local folders, not on this branch. Do not treat generated text as team-authored.
 - `docs/educational-reference/CapAuth_IEEE_Illustrative_Overleaf.zip` is a separately disclosed AI-generated educational example. It is not submission material.
 
 ## Integration, 9 Dec
 
-- Branch `phase2-integration`, from `origin/phase2-final-extensions` (`0a7e649`).
+- Branch `phase2-integration`, from `origin/phase2-final-extensions` (`0a7e649`); committed on 9 Dec; local `main` was moved to `b6a3dac` (not pushed).
 - The adapter's SQLite option moved out of `capauth/tools/adapter_app.py` into `capauth/adapter_persistence.py`. The recording hash `record.CODE_SHA` is back at `dd4828b5…` (the value on `main` and in the pinned recordings), so the archived recordings still replay (`docs/DECISIONS.md` item 56).
 - C3+ is a replay condition, run on the recorded corpus only (`docs/DECISIONS.md` item 57). No model was called.
 - SPEC change proposals for step-up, durable replay state and C3+ are in `docs/proposals/` (P1–P3). `docs/SPEC.md` is unchanged.
 - C3+ corpus results (replay only, post-hoc extension; design frozen on dev before the single test replay): test run `20261209-1813-6cb3ad7` R_unauth LLM C0 120/120, C3 50/120, C3+ 0/120 [0, .031], C4 Ed25519 0/120; crafted 144/144, 104/144, 0/144, 0/144; TSR 108/108 for all four; FRR 6/204 for C3+ and C4, 0/204 for C0 and C3; C3+ and C4 decide the same on all 1081 paired rows. Dev run `20261209-1812-6cb3ad7`: LLM 79/79, 26/79, 0/79, 0/79; 805 paired rows the same. Details and McNemar values: `docs/VERIFIED_RESULTS.md`.
 - Regression: replaying the pinned dev recording with the G5 conditions (C0, C3, C4:ed25519, C4:ch-ec) on this branch (`20261209-1809-0a7e649`) gives `cases`, `case_outcomes` and `e6` identical to the G5 run `20261204-1127-83c58b1`.
-- Test results for this branch: 1155 passed, 2 skipped, 0 failed (9 Dec). The "83 passed" figure above is from 4 Dec and is not a result for this branch.
+- Test results for this branch: 1155 passed, 2 skipped on source hash `38377dc3` (the G2 record of 9 Dec, before the 9 Dec audit fixes and their new tests; after a code change, the current count is in `gates/G2.ok`). The "83 passed" figure above is from 4 Dec and is not a result for this branch.
+- Gates G1-G5 are earned on the integration code; `gates/G*.ok` records the commit and source hash. When code changes, the gates are earned again and those files change; cite them rather than a hash copied here.
+- Audit fixes of 9 Dec (step-up block without `enabled` refused, replay-state file created `0600` and refused if it, its folder or a symlink is open to others, `make all` checks G5 and Low Power Mode before replay, replay ch-dl acceptance fix, failure lines without exception text, `ollama_server` in replay manifests): see README. SPEC/PRD wording differences found by the audit are proposed, not applied, in `docs/proposals/P4-spec-prd-errata.md`. `results/20261209-2002-b6a3dac` is a second partial `make all` attempt (battery, Low Power Mode; replay tables only), not a result.
 
 ## Continue safely
 

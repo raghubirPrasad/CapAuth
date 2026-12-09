@@ -40,9 +40,9 @@ def runtime_from_config(config: Mapping) -> StepUpRuntime | None:
     if set(config) - {"enabled", "required_calls", "approver_public_key_hex", "nonce_db_path",
                       "nonce_window_ms", "max_ttl_ms"}:
         raise ValueError("unknown step-up configuration field")
-    if type(config.get("enabled", False)) is not bool:
+    if type(config.get("enabled")) is not bool:  # a non-empty block must say enabled: true or false (P1)
         raise ValueError("step-up `enabled` must be true or false")
-    if not config.get("enabled", False):
+    if not config["enabled"]:
         return None
     calls = config.get("required_calls")
     if type(calls) is not list or not calls:

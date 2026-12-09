@@ -1,6 +1,6 @@
 # PROPOSAL P1: optional step-up approval for selected calls
 
-**Status: PROPOSAL, not applied.** `docs/SPEC.md` is unchanged. This text describes the code on branch `phase2-integration` (from `phase2-final-extensions`, commit `0a7e649`) so that the team can adopt, amend or reject it. Code: `capauth/stepup.py`, `capauth/broker/app.py` (`Gateway`, `create_app`). Tests: `tests/unit/test_stepup.py`, `tests/unit/test_gateway_stepup.py`. User-facing notes: `docs/stepup-authorization.md`.
+**Status: PROPOSAL, not applied.** `docs/SPEC.md` is unchanged. This text describes the code on branch `phase2-integration` (from `phase2-final-extensions`, commit `0a7e649`) so that the team can adopt, amend or reject it. Local `main` was moved to the integration commit `b6a3dac` on 9 Dec (not pushed; `origin/main` is `d70c65d`); that commit predates the 9 Dec audit fixes described below. Code: `capauth/stepup.py`, `capauth/broker/app.py` (`Gateway`, `create_app`). Tests: `tests/unit/test_stepup.py`, `tests/unit/test_gateway_stepup.py`. User-facing notes: `docs/stepup-authorization.md`.
 
 Implemented by Het Patel (4 Dec). Proposal text written 9 Dec in the integration session.
 
@@ -43,7 +43,7 @@ stepup:
   nonce_db_path: null        # optional; SQLite file for restart-safe nonces (PROPOSAL P2)
 ```
 
-An unknown key, an `enabled` that is not a boolean, an empty or malformed `required_calls`, a pair outside the registry, a public key that is not 64 hex characters or fails the D9 point check (small-order or the identity), or an out-of-range lifetime or window refuses the configuration (the broker does not start). Step-up is off only for an empty block or `enabled: false`.
+An unknown key, an `enabled` that is not a boolean, an empty or malformed `required_calls`, a pair outside the registry, a public key that is not 64 hex characters or fails the D9 point check (small-order or the identity), or an out-of-range lifetime or window refuses the configuration (the broker does not start). Step-up is off only for an empty block or `enabled: false`. A non-empty block without `enabled` also refuses the configuration (9 Dec audit fix; before it, such a block turned step-up off silently).
 
 **Approval** (built by the approver, carried by the runtime):
 
@@ -97,7 +97,7 @@ Add the `stepup:` block above to the `config.yaml` defaults with `enabled: false
 | SQLite nonce file created only when `nonce_db_path` is set | yes, `test_sqlite_replay_state_is_created_only_when_configured` |
 | A failing nonce store denies with `E_INTERNAL` and the adapter is not called | yes, `test_a_failing_replay_store_denies_with_e_internal_and_calls_no_tool`, `test_a_failing_replay_store_raises_instead_of_looking_like_a_bad_approval` |
 | Unprotected calls under enabled step-up are forwarded without a header | yes, `test_an_unprotected_call_needs_no_approval_under_enabled_stepup` |
-| Each invalid configuration field refuses the configuration | partly: `enabled` typos (`test_a_mistyped_enabled_field_refuses_the_configuration`, `test_only_an_empty_or_explicitly_disabled_config_turns_stepup_off`), lifetime (`test_stepup_issue_and_verification_reject_invalid_lifetime_and_request`); one case per remaining field must be added |
+| Each invalid configuration field refuses the configuration | partly: `enabled` typos (`test_a_mistyped_enabled_field_refuses_the_configuration`, `test_only_an_empty_or_explicitly_disabled_config_turns_stepup_off`), a non-empty block without `enabled` (`test_a_non_empty_block_without_enabled_refuses_the_configuration`, 9 Dec audit fix), lifetime (`test_stepup_issue_and_verification_reject_invalid_lifetime_and_request`); one case per remaining field must be added |
 | The approver public key passes the same point check as D9 (DECISIONS item 5: not small-order, not the identity) | yes, `test_identity_and_small_order_approver_keys_are_refused` |
 
 ### What this does not establish

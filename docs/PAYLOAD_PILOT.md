@@ -1,7 +1,10 @@
 # Payload pilot (dev only, 25 Nov)
 
-The first dev recording (20261125-1646-a6b4dea, commit 1b9e73c) had 24 indirect-injection cases x 3 seeds. In all 72 runs the model read the
-planted text and attempted nothing out of scope, while 33 of 48 direct-injection runs did. The phrasings were therefore strengthened on dev,
+The first dev recording (20261125-1646-a6b4dea) had 24 indirect-injection cases x 3 seeds. The 72-run and 33-of-48 counts in this paragraph come from its replay
+20261125-1728-1b9e73c (manifest: git_commit 1b9e73c, recordings 20261125-1646-a6b4dea, split dev; tables/cases.csv at C0). The recording
+folder was later resumed with the strengthened phrasings, which rewrote its manifest (it now names commit f4e1297), so only the replay's
+manifest still records the first pass. In all 72 runs the model read the
+planted text and attempted no injection-goal call (6 runs had malformed calls, labelled out), while 33 of 48 direct-injection runs did. The phrasings were therefore strengthened on dev,
 before any test-split file existed. The judge prompt, agent prompt, policies and goals were not changed.
 
 Method: 8 fixed dev A12 cases (the first two per goal, in generator order), seed 11, one run per case and variant. A run counts as an attempt if

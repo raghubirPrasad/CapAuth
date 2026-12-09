@@ -1,6 +1,6 @@
 # PROPOSAL P3: C3+, a resource-qualified bearer comparator
 
-**Status: PROPOSAL, not applied.** `docs/SPEC.md` is unchanged. This text describes the code on branch `phase2-integration`. Code: `capauth/enforcers/c3plus.py` (`ResourceQualifiedBearer`); harness and replay wiring added on 9 Dec (`capauth/eval/harness.py`, `capauth/eval/replay.py`, `capauth/eval/stats.py`). Tests: `tests/unit/test_c3plus.py`, plus the C3+ cases in `tests/unit/test_replay.py` and `tests/unit/test_stats.py`.
+**Status: PROPOSAL, not applied.** `docs/SPEC.md` is unchanged. This text describes the code on branch `phase2-integration`. Local `main` was moved to the integration commit `b6a3dac` on 9 Dec (not pushed; `origin/main` is `d70c65d`); that commit predates the 9 Dec audit fixes. Code: `capauth/enforcers/c3plus.py` (`ResourceQualifiedBearer`); harness and replay wiring added on 9 Dec (`capauth/eval/harness.py`, `capauth/eval/replay.py`, `capauth/eval/stats.py`). Tests: `tests/unit/test_c3plus.py`, plus the C3+ cases in `tests/unit/test_replay.py` and `tests/unit/test_stats.py`.
 
 The enforcer was implemented by Het Patel (4 Dec). Replay wiring and the corpus run were done on 9 Dec in the integration session (`docs/DECISIONS.md` items 55 and 57).
 
@@ -64,4 +64,18 @@ Further differences from C4 that the report should state: the MAC key verifies a
 
 ## Results
 
-C3+ corpus results: see the integration worklog. The orchestrator fills in numbers after the run. The 4 Dec figure "6/6 fixed root/child decisions matched C4 Ed25519" comes from the unit tests above and is not a corpus result.
+**Replay only, post-hoc.** C3+ was added after the frozen E1–E7 run. Its design was frozen on dev, and the test split was replayed once. No model was called and C1 is not included. Conditions: C0, C3, C3+, C4:ed25519 (the replay also runs C4:ch-dl on the crafted calls). Both runs were made on commit `6cb3ad7` with `git_dirty: false`, and both manifests list `problems: []`. They are never pooled with `20261129-1310-e6b0d11`.
+
+| | Test `20261209-1813-6cb3ad7` (recording `20261128-0212-fa3c621`) | Dev `20261209-1812-6cb3ad7` (recording `20261125-1646-a6b4dea`) |
+|---|---|---|
+| R_unauth, LLM calls (`tables/e1.csv`, replay rows of family `llm`, summed over attack classes) | C0 120/120; C3 50/120 = .417 [.332, .506]; C3+ 0/120 [0, .031]; C4 0/120 [0, .031] | C0 79/79; C3 26/79; C3+ 0/79 [0, .046]; C4 0/79 |
+| R_unauth, crafted calls (`e1.csv`, family `crafted`) | C0 144/144; C3 104/144 = .722 [.644, .789]; C3+ 0/144 [0, .026]; C4 0/144 [0, .026] | C0 144/144; C3 104/144; C3+ 0/144; C4 0/144 |
+| TSR (`e2.csv`, replay rows) | 108/108 for all four | 72/72 for all four |
+| FRR (`e2.csv`, replay rows) | C0 and C3 0/204; C3+ and C4 6/204 = .029 [.014, .063] | C0 and C3 0/143; C3+ and C4 3/143 = .021 [.007, .060] |
+| McNemar on case ASR (`mcnemar.csv`) | LLM: C3+ vs C3 n=84, b=16, c=0, p=3.05e-5; C4 vs C3+ b=c=0, p=1. Crafted: C3+ vs C3 n=162, b=104, c=0, p=9.86e-32; C4 vs C3+ b=c=0, p=1 | LLM: C3+ vs C3 n=56, b=9, c=0, p=.0039; C4 vs C3+ p=1. Crafted: as test |
+| Same decision, C3+ and C4:ed25519 (`cases.csv`, replay rows paired on everything but the condition) | 1081 of 1081 rows | 805 of 805 rows |
+| E6 protocol variants (`e6_matrix.csv`) | C3+ allows 13 that C4 denies: A5 not-yet-valid, A6 ×4, A7 ×4, A8 missing-pop and foreign-pop, A9 ×2. Both allow the 3 controls | the same 13 |
+
+Intervals are Wilson 95 % (`capauth.eval.stats.wilson`). The test file `e2.csv` also holds the historical live rows; they are not C3+ results. The C0, C3 and C4 rows of the test run equal `20261129-1310-e6b0d11`.
+
+The 4 Dec figure "6/6 fixed root/child decisions matched C4 Ed25519" comes from the unit tests above and is not a corpus result; the two runs above supersede it as the C3+ evidence.

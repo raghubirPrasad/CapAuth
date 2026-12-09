@@ -1,6 +1,8 @@
 import ast
 import copy
 import json
+import os
+import stat
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -57,6 +59,34 @@ def test_sqlite_nonce_cache_survives_restart_namespaces_and_clock_rollback(tmp_p
     assert NonceCache(100, db, namespace="adapter").check_and_insert(b"rid", 100)
     assert not restarted.seen(b"rid", 1_101)
     assert restarted.check_and_insert(b"rid", 1_101)
+
+
+def test_sqlite_replay_state_is_owner_only_and_a_readable_file_is_refused(tmp_path):
+    """Replay state is security state, like secrets/: 0700 folder, 0600 file, whatever the umask; no loose folder, no symlink."""
+    old = os.umask(0o022)
+    try:
+        db = tmp_path / "state" / "replay.sqlite3"
+        NonceCache(100, db).check_and_insert(b"rid", 1)
+        assert (stat.S_IMODE(db.stat().st_mode), stat.S_IMODE(db.parent.stat().st_mode)) == (0o600, 0o700)
+        assert NonceCache(100, db).seen(b"rid", 1)  # an owner-only file opens again
+        loose = tmp_path / "loose.sqlite3"
+        loose.touch()
+        loose.chmod(0o644)
+        with pytest.raises(PermissionError, match="group or others"):
+            NonceCache(100, loose)
+        assert stat.S_IMODE(loose.stat().st_mode) == 0o644 and loose.stat().st_size == 0  # refused, not changed
+        shared = tmp_path / "shared"
+        shared.mkdir()
+        shared.chmod(0o777)  # anyone who can write the folder can unlink the file and reopen consumed rids
+        with pytest.raises(PermissionError, match="folder"):
+            NonceCache(100, shared / "replay.sqlite3")
+        assert not (shared / "replay.sqlite3").exists()
+        (tmp_path / "target.sqlite3").touch(mode=0o600)
+        (tmp_path / "link.sqlite3").symlink_to(tmp_path / "target.sqlite3")
+        with pytest.raises(OSError):
+            NonceCache(100, tmp_path / "link.sqlite3")
+    finally:
+        os.umask(old)
 
 
 def test_sqlite_nonce_cache_refuses_a_clock_more_than_a_window_behind_its_last_time(tmp_path):

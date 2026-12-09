@@ -69,6 +69,7 @@ def _all() -> None:
     """make all: replay -> bench -> stats -> figures into one run, from the archived recordings and live logs only."""
     from . import bench
     from .eval import figures, replay, stats
+    bench.require_timing_conditions()  # before the replay creates a run, so a refusal leaves no partial run
     run = replay.main(CONFIG["recordings"]["test"], ["test"], keys.SECRETS)
     stats.accepted(run)  # before the 15 minutes of benchmarks
     bench.main(run)

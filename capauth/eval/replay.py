@@ -163,7 +163,7 @@ def main(recordings: str, splits: list[str], secrets_dir, conditions: list[str] 
                 rep.recorded(rec, case, policy, condition)
     if crafted:
         for case in call_cases():
-            for condition in [*conditions, *(["C4:ch-dl"] if "C4:ed25519" in conditions else [])]:
+            for condition in [*conditions, *(["C4:ch-dl"] if "C4:ed25519" in conditions and "C4:ch-dl" not in conditions else [])]:
                 rep.crafted(case, condition)
         for p in PROTOCOL:
             if p.attack_class == "A10" and p.call and p.bearer != "na":
@@ -175,7 +175,9 @@ def main(recordings: str, splits: list[str], secrets_dir, conditions: list[str] 
     write_csv(rep.dir / "tables" / "case_outcomes.csv", OUTCOME_FIELDS, rep.outcomes)
     problems = metrics.problems(metrics.read(rep.dir / "tables" / "cases.csv"), metrics.read(rep.dir / "tables" / "case_outcomes.csv"))
     first = loaded[0][0]
-    manifest.write(run_id, kind="replay", recordings=recordings, splits=splits, conditions=conditions, problems=problems, model_digest=digest,
+    source = manifest.RESULTS / recordings / "manifest.json"  # SPEC §14: the Ollama version that made the recordings
+    ollama_server = json.loads(source.read_text()).get("ollama_server") if source.is_file() else None
+    manifest.write(run_id, kind="replay", recordings=recordings, splits=splits, conditions=conditions, problems=problems, model_digest=digest, ollama_server=ollama_server,
                    **{k: first[k] for k in ("model", "temperature", "sampling")}, seeds=sorted({r["seed"] for r, _, _ in loaded}))
     for p in problems:
         print("NOT ACCEPTED:", p)

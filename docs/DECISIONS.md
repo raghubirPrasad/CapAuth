@@ -37,8 +37,9 @@ change from the team. Found by the pre-build audit of 25 Nov.
 16. A8 tamper cases edit decoded fields and re-encode, so that they reach the check they are meant to prove.
 
 ## Broker, adapter, enforcers
-17. `decide()` is clock-free: `latency_us` is filled by the caller. `Broker.decide` is the only entry point, in process and over HTTP,
-    and turns any exception into `E_INTERNAL`.
+17. `decide()` is clock-free: `latency_us` is filled by the caller. `Enforcer.check` (for C4, `CapabilityBroker.check`, which calls the
+    pure `decide()`) is the only entry point, in process and over HTTP (`Gateway.handle`), and turns any exception into `E_INTERNAL`.
+    There is no `Broker` class; E3 times `decide()` directly (item 47). (Corrected 9 Dec; SPEC §3 wording in P4.)
 18. Revocation push, heartbeat and poll reply are one issuer-signed full snapshot (`capauth/rev/v1`) that replaces the set. Push mode
     repeats it every `poll_interval_ms`, otherwise an idle broker denies everything after 2 s. The view's age counts from the issuer's
     `as_of`, and `seq` is the issuer's clock in ns so that a restarted issuer is still accepted. Limits: `max_staleness_ms` for
@@ -126,12 +127,14 @@ These items record engineering choices made after the 4 Dec freeze (`d70c65d`). 
     in its own header (`X-CapAuth-StepUp`), so the §4.4 request format does not change. It binds the exact call (SHA-256 over `enc(call)`,
     so resource and arguments are included), the leaf `gid` and `sub`, a lifetime of at most 30 s, and a one-use 16-byte nonce.
     The broker holds only the approver's pinned public key from trusted configuration; it must pass the D9 point check. A bad or missing
-    approval is `E_STEPUP`; an unavailable nonce store is `E_INTERNAL` (§17; changed in the 9 Dec review). **propose** §4.5, §6.1, §6.6, new §7.1 (P1).
+    approval is `E_STEPUP`; an unavailable nonce store is `E_INTERNAL` (§17; changed in the 9 Dec review). A non-empty `stepup` block without `enabled` refuses the configuration (9 Dec audit
+    fix). **propose** §4.5, §6.1, §6.6, new §7.1 (P1).
 54. *4 Dec, Het Patel.* `NonceCache` can keep its state in SQLite (stdlib `sqlite3`, so no new dependency) when given a `db_path`;
     the default stays in memory. Rows are keyed by namespace (`broker:<id>`, `adapter`, `stepup`). Each operation is one
     `BEGIN IMMEDIATE` transaction. Each namespace keeps the highest time it has seen, so a clock that goes back cannot reopen a `rid`;
     a clock more than one window behind it raises (9 Dec review), so a corrected forward blip fails closed instead of reopening rids.
-    A store exception propagates, so the broker answers `E_INTERNAL`. **propose** §7, §8 (P2).
+    A store exception propagates, so the broker answers `E_INTERNAL`. The file is created `0600`; a file open to group or others, a folder
+    they can write, or a symlink is refused, not repaired (9 Dec audit fix). **propose** §7, §8 (P2).
 55. *4 Dec, Het Patel.* C3+ reuses `constraints.match` (D6) and `scope_narrower` (§5.3) instead of a second scope checker, so the
     only difference from C4's scope decision is the credential. Its HMAC key is derived from the C3 key with the tag `capauth/c3plus/v1`,
     so no new secret file is needed. Delegation is modelled as trusted re-issuance by the key holder, with `dmax` decremented.

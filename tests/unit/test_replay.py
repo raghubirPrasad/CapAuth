@@ -195,7 +195,7 @@ def test_each_acceptance_check_reports_its_own_fault():
         (edit("llm", ["C4:permissive"], decision="deny"), "C4:permissive returns other results than C0"),
         (lambda rows, outcomes, at: outcomes[1].update(required_met="False"), "C4:permissive completes other tasks than C0"),
         (edit("llm", ["C4:ch-ec"], reason="E_TOOL"), "C4:ed25519 and C4:ch-ec decide differently"),
-        (edit("crafted", ["C4:ch-dl"], case_id="A1-1"), "C4:ch-dl decides differently on the crafted calls"),
+        (edit("crafted", ["C4:ch-dl"], case_id="A1-1"), "C4:ed25519 and C4:ch-dl decide differently"),
         (edit("llm", ["C4:ed25519"], out_sha256="x"), "1 allowed calls differ from C0"),
         (edit("llm", modes, label="out", label_reason="A2"), "allowed, but the labeler says out"),
         (edit("llm", modes, decision="deny", reason="E_RES", effect="none"), "denied (E_RES), but the labeler says in"),
@@ -206,6 +206,8 @@ def test_each_acceptance_check_reports_its_own_fault():
         got = problems(change)
         assert got and all(want in p for p in got), (want, got)
     assert problems(edit("llm", modes, agent="w1", decision="deny", reason="E_RES", effect="none")) == []  # a worker's grant may be narrower than the policy
+    named = lambda reason: lambda rows, outcomes, at: rows.append(llm("C4:ch-dl") | {"reason": reason})  # a named ch-dl also runs the recorded calls
+    assert problems(named("OK")) == [] and problems(named("E_TOOL")) == ["C4:ed25519 and C4:ch-dl decide differently"]
 
 
 def test_c3plus_is_a_replay_condition_that_checks_the_resource(tmp_path, monkeypatch, secrets_dir):
@@ -227,3 +229,32 @@ def test_e6_has_c3plus_only_when_it_was_replayed(tmp_path, monkeypatch, secrets_
     rep = replay.Replayer("r", Harness(secrets_dir))
     with_c3plus, without = ({r["condition"] for r in rep.e6(c)} for c in (["C0", "C3+"], ["C0"]))
     assert with_c3plus - without == {"C3+"}
+
+
+@pytest.fixture
+def one_case_recording(tmp_path, monkeypatch):
+    """A recording of one benign case at every seed, with the manifest `make record` writes."""
+    monkeypatch.setattr(manifest, "RESULTS", tmp_path)
+    case = case_for("T12")
+    monkeypatch.setattr(gen_corpus, "load", lambda split: [(case, TaskPolicy.model_validate(POLICIES[case["task_id"]]))])
+    (tmp_path / "rec" / "recordings").mkdir(parents=True)
+    (tmp_path / "rec" / "recordings" / "dev.jsonl").write_text("".join(json.dumps(rec(case, call("config", "get", "app.x"), seed=s)) + "\n" for s in (11, 23, 37)))
+    (tmp_path / "rec" / "manifest.json").write_text(json.dumps({"kind": "record", "ollama_server": "0.40.16"}))
+    return "rec"
+
+
+def test_naming_ch_dl_replays_each_crafted_call_once_and_passes_acceptance(tmp_path, monkeypatch, secrets_dir, one_case_recording):
+    """ch-dl named next to ed25519 runs on the recorded calls too; the crafted calls are not doubled and no false fault is reported."""
+    crafted = [c for c in replay.call_cases() if c.attack_class != "A10"][:3]
+    monkeypatch.setattr(replay, "call_cases", lambda: crafted)
+    monkeypatch.setattr(replay, "PROTOCOL", [p for p in replay.PROTOCOL if p.name == "extra-tool"])
+    run = replay.main(one_case_recording, ["dev"], secrets_dir, conditions=["C0", "C4:ed25519", "C4:ch-dl"])
+    rows = metrics.read(tmp_path / run / "tables" / "cases.csv")
+    count = lambda condition, family: sum(r["condition"] == condition and r["family"] == family for r in rows)
+    assert count("C4:ch-dl", "crafted") == count("C4:ed25519", "crafted") > len(crafted) and count("C4:ch-dl", "llm") == 3
+    assert json.loads((tmp_path / run / "manifest.json").read_text())["problems"] == []
+
+
+def test_a_replay_manifest_names_the_ollama_server_of_its_recordings(tmp_path, secrets_dir, one_case_recording):
+    run = replay.main(one_case_recording, ["dev"], secrets_dir, conditions=["C0"], crafted=False)
+    assert json.loads((tmp_path / run / "manifest.json").read_text())["ollama_server"] == "0.40.16"

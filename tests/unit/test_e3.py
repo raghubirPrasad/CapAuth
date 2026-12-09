@@ -95,3 +95,19 @@ def test_benchmarks_go_into_a_replay_run_only(tmp_path, monkeypatch):
     for run, why in (("typo", "no manifest"), ("live", "kind")):  # stats makes tables only from a replay run
         with pytest.raises(SystemExit, match=why):
             bench.main(run)
+
+
+def test_make_all_checks_timing_conditions_before_it_creates_a_run(tmp_path, monkeypatch):
+    """A refused `make all` leaves no replay-only results folder behind."""
+    from capauth import cli
+    from capauth.eval import gates, replay
+    monkeypatch.setattr(gates, "DIR", tmp_path / "gates")
+    monkeypatch.setattr(replay, "main", lambda *a, **k: pytest.fail("replay ran before the timing check"))
+    monkeypatch.setattr(bench, "power", lambda: {"low_power": False})
+    with pytest.raises(SystemExit, match="after gate G5"):
+        cli._all()
+    (tmp_path / "gates").mkdir()
+    (tmp_path / "gates" / "G5.ok").write_text("{}")
+    monkeypatch.setattr(bench, "power", lambda: {"low_power": True})
+    with pytest.raises(SystemExit, match="Low Power Mode"):
+        cli._all()

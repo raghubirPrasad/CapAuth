@@ -83,7 +83,7 @@ def main(split: str, run_id: str | None, secrets_dir, only: str | None = None) -
             try:
                 r = record_case(model, harness, run_dir, case, policy, seed)
             except ollama.ResponseError as e:  # the run stays incomplete, gates refuse it, and a resume tries again
-                print(f"{n}/{len(todo)} {case['case_id']} s{seed} FAILED {e}", flush=True)
+                print(f"{n}/{len(todo)} {case['case_id']} s{seed} FAILED {type(e).__name__}", flush=True)  # an error's text may quote the call
                 continue
             f.write(json.dumps(r) + "\n")
             f.flush()

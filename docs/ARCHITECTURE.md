@@ -49,7 +49,7 @@ The research/evaluation harness often instantiates issuer, gateway, adapter, and
 
 - **C0–C2:** baseline conditions defined by the experiment harness.
 - **C3:** original scoped bearer comparator; its scope is narrower than an unrestricted bearer token but does not implement the full resource/argument binding provided by C4.
-- **C3+:** post-freeze experimental comparator with resource and typed-argument qualification and trusted local scope narrowing. The six-call parity result is only a deterministic fixture.
+- **C3+:** post-freeze experimental comparator with resource and typed-argument qualification and trusted local scope narrowing. The six-call parity result is only a unit-test fixture; the corpus evidence is the replay-only C3+ runs `20261209-1812-6cb3ad7` (dev) and `20261209-1813-6cb3ad7` (test) in `VERIFIED_RESULTS.md`.
 - **C4:** capability-chain enforcement with signed root and delegated grants, audience/time/revocation checks, attenuation, registered tool/resource/argument matching, proof-of-possession, and replay protection.
 - **Step-up:** optional independent gate after normal authorization allows a configured call. It verifies an Ed25519 approval over the exact canonical call, grant ID, principal, short lifetime, and one-use nonce.
 - **Persistent replay option:** SQLite-backed nonce storage can be configured for broker, adapter (the `PersistentAdapter` class in `capauth/adapter_persistence.py`, kept outside `capauth/tools/` so the recording hash is unchanged), or step-up use. Without a database path the existing process-local store is used; independent stores on multiple hosts do not coordinate.

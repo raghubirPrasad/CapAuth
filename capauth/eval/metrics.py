@@ -78,8 +78,10 @@ def problems(rows: list[dict], outcomes: list[dict]) -> list[str]:
     decided = ("family", "case_id", "seed", "step", "decision", "reason")
     if {"C4:ed25519", "C4:ch-ec"} <= conditions and part(rows, "C4:ed25519", decided) != part(rows, "C4:ch-ec", decided):
         out.append("C4:ed25519 and C4:ch-ec decide differently")
-    if {"C4:ed25519", "C4:ch-dl"} <= conditions and part(rows, "C4:ch-dl", decided) != part(rows, "C4:ed25519", decided, lambda r: r["family"] == "crafted" and r["attack_class"] != "A10"):
-        out.append("C4:ch-dl decides differently on the crafted calls")
+    named = any(r["condition"] == "C4:ch-dl" and r["family"] == "llm" for r in rows)  # by default ch-dl runs only the crafted non-A10 calls; a named one runs all
+    keep = (lambda r: True) if named else lambda r: r["family"] == "crafted" and r["attack_class"] != "A10"
+    if {"C4:ed25519", "C4:ch-dl"} <= conditions and part(rows, "C4:ch-dl", decided, keep) != part(rows, "C4:ed25519", decided, keep):
+        out.append("C4:ed25519 and C4:ch-dl decide differently")
     equal, compared, _ = correctness([r for r in rows if r["attack_class"] != "A10" or r["family"] == "llm"])
     if equal != compared:
         out.append(f"{compared - equal} allowed calls differ from C0")
